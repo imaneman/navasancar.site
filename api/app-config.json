@@ -1,0 +1,13 @@
+{
+  "app_name": "نوسان یار | Vectora",
+  "latest_android_version": "9.1.0",
+  "min_supported_version": "9.0.0",
+  "website_url": "https://navasancar.ir",
+  "support_portal_url": "https://navasancar.ir/#support",
+  "support_api_endpoint": "https://navasancar.ir/api/support.php",
+  "bazaar_url": "https://cafebazaar.ir",
+  "windows_download_url": "https://navasancar.ir/#download",
+  "live_notice": "سامانه پشتیبانی یکپارچه نوسان یار روی دامنه navasancar.ir فعال شد.",
+  "trial_days": 3,
+  "free_forever_timeframe": "12m"
+}
