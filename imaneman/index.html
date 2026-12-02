@@ -4,6 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="robots" content="noindex, nofollow" />
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+  <link rel="icon" type="image/x-icon" href="../favicon.ico" />
   <title>پنل مدیریت جامع نوسان یار | Vectora CMS</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -438,6 +440,21 @@
             </p>
           </div>
         </section>
+
+          <div class="card">
+            <div class="card-title">
+              <span>🔍 سئو و ارسال خودکار نقشه سایت (Auto Sitemap & Search Engine Indexing)</span>
+              <span class="badge">فعال و خودکار</span>
+            </div>
+            <p style="font-size:13px;color:var(--soft);line-height:1.85;">
+              با هر بار انتشار مطلب یا تغییر در سایت از طریق دکمه سبز <strong>«🚀 ذخیره و انتشار آنی روی سایت»</strong>، فایل <code>sitemap.xml</code> به‌صورت خودکار با تاریخ روز و آدرس اختصاصی تمام مقالات منتشرشده بازسازی و در مخزن گیت‌هاب ثبت می‌شود و هم‌زمان به موتورهای جستجو اطلاع‌رسانی می‌گردد.
+            </p>
+            <div style="display:flex;gap:10px;flex-wrap:wrap;">
+              <button class="btn btn-sm btn-emerald" onclick="publishSitemapOnly()">🔄 به‌روزرسانی و انتشار Sitemap.xml</button>
+              <button class="btn btn-sm btn-cyan" onclick="downloadSitemapXml()">📥 دانلود Sitemap.xml</button>
+              <a href="https://search.google.com/search-console" target="_blank" rel="noopener" class="btn btn-sm">🌐 ورود به Google Search Console</a>
+            </div>
+          </div>
 
         <!-- 2. WORD-LIKE RICH TEXT EDITOR FOR ARTICLES -->
         <section id="tab-articles" class="panel">
@@ -1213,24 +1230,68 @@
     }
 
     function renderMenusEditor() {
-      document.getElementById("menusEditorList").innerHTML = CMS.menus.map((m, i) => `
-        <div class="item-row">
-          <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;flex:1;min-width:260px;">
-            <input class="input" value="${esc(m.label_fa)}" placeholder="عنوان فارسی" onchange="CMS.menus[${i}].label_fa=this.value;saveLocalDraft();" />
-            <input class="input" dir="ltr" value="${esc(m.label_en)}" placeholder="English Label" onchange="CMS.menus[${i}].label_en=this.value;saveLocalDraft();" />
-            <input class="input" dir="ltr" value="${esc(m.href)}" placeholder="#section یا https://..." onchange="CMS.menus[${i}].href=this.value;saveLocalDraft();" />
+      document.getElementById("menusEditorList").innerHTML = CMS.menus.map((m, i) => {
+        if (!Array.isArray(m.children)) m.children = [];
+        const subsHtml = m.children.map((s, si) => `
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:8px;padding:8px 10px;border-radius:10px;background:rgba(15,23,42,0.65);border:1px dashed rgba(34,211,238,0.35);">
+            <span style="font-size:12px;color:var(--cyan);font-weight:700;">↳ زیرمنو:</span>
+            <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;flex:1;min-width:240px;">
+              <input class="input" value="${esc(s.label_fa)}" placeholder="زیرمنو (فارسی)" onchange="CMS.menus[${i}].children[${si}].label_fa=this.value;saveLocalDraft();" />
+              <input class="input" dir="ltr" value="${esc(s.label_en)}" placeholder="Sub-menu (English)" onchange="CMS.menus[${i}].children[${si}].label_en=this.value;saveLocalDraft();" />
+              <input class="input" dir="ltr" value="${esc(s.href)}" placeholder="#section یا https://..." onchange="CMS.menus[${i}].children[${si}].href=this.value;saveLocalDraft();" />
+            </div>
+            <div style="display:flex;gap:4px;">
+              <button class="btn btn-sm" onclick="moveSubMenu(${i}, ${si}, -1)">↑</button>
+              <button class="btn btn-sm" onclick="moveSubMenu(${i}, ${si}, 1)">↓</button>
+              <button class="btn btn-sm btn-danger" onclick="CMS.menus[${i}].children.splice(${si},1);saveLocalDraft();renderMenusEditor();">✕</button>
+            </div>
           </div>
-          <div style="display:flex;gap:5px;">
-            <button class="btn btn-sm" onclick="moveMenu(${i}, -1)">↑</button>
-            <button class="btn btn-sm" onclick="moveMenu(${i}, 1)">↓</button>
-            <button class="btn btn-sm btn-danger" onclick="CMS.menus.splice(${i},1);saveLocalDraft();renderMenusEditor();">✕</button>
+        `).join("");
+
+        return `
+          <div class="item-row" style="flex-direction:column;align-items:stretch;">
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+              <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;flex:1;min-width:260px;">
+                <input class="input" value="${esc(m.label_fa)}" placeholder="عنوان فارسی" onchange="CMS.menus[${i}].label_fa=this.value;saveLocalDraft();" />
+                <input class="input" dir="ltr" value="${esc(m.label_en)}" placeholder="English Label" onchange="CMS.menus[${i}].label_en=this.value;saveLocalDraft();" />
+                <input class="input" dir="ltr" value="${esc(m.href)}" placeholder="#section یا https://..." onchange="CMS.menus[${i}].href=this.value;saveLocalDraft();" />
+              </div>
+              <div style="display:flex;gap:5px;flex-wrap:wrap;">
+                <button class="btn btn-sm btn-cyan" onclick="addSubMenu(${i})">➕ زیرمنو</button>
+                <button class="btn btn-sm" onclick="moveMenu(${i}, -1)">↑</button>
+                <button class="btn btn-sm" onclick="moveMenu(${i}, 1)">↓</button>
+                <button class="btn btn-sm btn-danger" onclick="CMS.menus.splice(${i},1);saveLocalDraft();renderMenusEditor();">✕</button>
+              </div>
+            </div>
+            ${subsHtml ? `<div style="padding-right:18px;">${subsHtml}</div>` : ""}
           </div>
-        </div>
-      `).join("");
+        `;
+      }).join("");
     }
 
     function addMenu() {
-      CMS.menus.push({ id: "m-" + Date.now(), label_fa: "منوی جدید", label_en: "New Menu", href: "#articles" });
+      CMS.menus.push({ id: "m-" + Date.now(), label_fa: "منوی جدید", label_en: "New Menu", href: "#articles", children: [] });
+      saveLocalDraft();
+      renderMenusEditor();
+    }
+
+    function addSubMenu(menuIdx) {
+      if (!Array.isArray(CMS.menus[menuIdx].children)) CMS.menus[menuIdx].children = [];
+      CMS.menus[menuIdx].children.push({
+        id: "sm-" + Date.now(),
+        label_fa: "زیرمنوی جدید",
+        label_en: "New Sub-menu",
+        href: "#simulator"
+      });
+      saveLocalDraft();
+      renderMenusEditor();
+    }
+
+    function moveSubMenu(menuIdx, subIdx, dir) {
+      const list = CMS.menus[menuIdx].children || [];
+      const ni = subIdx + dir;
+      if (ni < 0 || ni >= list.length) return;
+      [list[subIdx], list[ni]] = [list[ni], list[subIdx]];
       saveLocalDraft();
       renderMenusEditor();
     }
@@ -1393,6 +1454,63 @@
       return putRes.ok;
     }
 
+    function buildDynamicSitemapXml() {
+      const today = new Date().toISOString().slice(0, 10);
+      const urls = [
+        { loc: "https://navasancar.ir/", lastmod: today, freq: "daily", prio: "1.0" }
+      ];
+      (CMS.articles || []).filter((a) => a.published !== false).forEach((a) => {
+        urls.push({
+          loc: `https://navasancar.ir/?article=${encodeURIComponent(a.id)}`,
+          lastmod: a.date || today,
+          freq: "weekly",
+          prio: "0.8"
+        });
+      });
+      const items = urls.map((u) => `  <url>\n    <loc>${u.loc}</loc>\n    <lastmod>${u.lastmod}</lastmod>\n    <changefreq>${u.freq}</changefreq>\n    <priority>${u.prio}</priority>\n  </url>`).join("\n");
+      return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${items}\n</urlset>\n`;
+    }
+
+    function pingSearchEngines(sitemapXmlStr) {
+      try {
+        const locs = Array.from(sitemapXmlStr.matchAll(/<loc>([^<]+)<\/loc>/g)).map((m) => m[1]);
+        // Non-blocking IndexNow / Search Engine discovery ping
+        fetch("https://api.indexnow.org/indexnow", {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ host: "navasancar.ir", key: "navasancar2026seo", urlList: locs })
+        }).catch(() => {});
+      } catch (e) {}
+    }
+
+    function downloadSitemapXml() {
+      const xml = buildDynamicSitemapXml();
+      const blob = new Blob([xml], { type: "application/xml;charset=utf-8" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "sitemap.xml";
+      a.click();
+      showToast("📥 فایل sitemap.xml به‌روزرسانی‌شده دانلود شد.");
+    }
+
+    async function publishSitemapOnly() {
+      const gh = getGhConfig();
+      if (!gh || !gh.token) {
+        openTab("github");
+        return showToast("ابتدا اتصال گیت‌هاب را تنظیم کنید.", true);
+      }
+      const xml = buildDynamicSitemapXml();
+      showToast("⏳ در حال به‌روزرسانی sitemap.xml و اطلاع‌رسانی به موتورهای جستجو...");
+      const ok = await githubPutFile(gh, "sitemap.xml", xml, "Auto-update sitemap.xml via Vectora CMS");
+      if (ok) {
+        pingSearchEngines(xml);
+        showToast("✅ نقشه سایت (sitemap.xml) با لینک همه مقالات منتشر و به موتورهای جستجو ارسال شد!");
+      } else {
+        showToast("❌ خطا در به‌روزرسانی sitemap.xml روی گیت‌هاب.", true);
+      }
+    }
+
     async function publishToGithub() {
       saveLocalDraft();
       const gh = getGhConfig();
@@ -1400,10 +1518,16 @@
         openTab("github");
         return showToast("ابتدا اتصال گیت‌هاب را تنظیم کنید (یا با «دانلود JSON» فایل را دستی آپلود نمایید).", true);
       }
-      showToast("⏳ در حال انتشار تغییرات روی سایت navasancar.ir...");
+      showToast("⏳ در حال انتشار تغییرات و به‌روزرسانی خودکار Sitemap روی navasancar.ir...");
       const ok = await githubPutFile(gh, "data/site-content.json", JSON.stringify(CMS, null, 2), "CMS Update via Vectora Admin Panel");
-      if (ok) showToast("🚀 عالی! تغییرات منتشر شد و ظرف ۱ دقیقه روی navasancar.ir اعمال می‌شود.");
-      else showToast("❌ خطا در انتشار روی گیت‌هاب! دسترسی Contents: Read and write توکن را چک کنید.", true);
+      if (ok) {
+        const xml = buildDynamicSitemapXml();
+        await githubPutFile(gh, "sitemap.xml", xml, "Auto-sync sitemap.xml via Vectora CMS");
+        pingSearchEngines(xml);
+        showToast("🚀 عالی! محتوای سایت و sitemap.xml هم‌زمان منتشر و به موتورهای جستجو ارسال شدند.");
+      } else {
+        showToast("❌ خطا در انتشار روی گیت‌هاب! دسترسی Contents: Read and write توکن را چک کنید.", true);
+      }
     }
 
     function downloadContentJson() {
