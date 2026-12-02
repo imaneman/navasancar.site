@@ -1,0 +1,1569 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+  <link rel="icon" type="image/x-icon" href="../favicon.ico" />
+  <title>پنل مدیریت جامع نوسان یار | Vectora CMS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #060b16;
+      --surface: #0b1324;
+      --card: #101b33;
+      --input: #070e1d;
+      --border: rgba(148, 163, 184, 0.16);
+      --glow: rgba(34, 211, 238, 0.4);
+      --text: #f8fafc;
+      --soft: #cbd5e1;
+      --muted: #94a3b8;
+      --cyan: #06b6d4;
+      --cyan-b: #22d3ee;
+      --orange: #f97316;
+      --gold: #facc15;
+      --emerald: #10b981;
+      --rose: #f43f5e;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Vazirmatn", Tahoma, sans-serif;
+      background:
+        radial-gradient(circle at 85% 10%, rgba(6, 182, 212, 0.12), transparent 36%),
+        radial-gradient(circle at 12% 85%, rgba(249, 115, 22, 0.08), transparent 36%),
+        var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+    }
+    .hidden { display: none !important; }
+
+    /* ==================== LOGIN GATE ==================== */
+    .login-screen {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .login-card {
+      width: 100%;
+      max-width: 440px;
+      background: var(--surface);
+      border: 1px solid var(--glow);
+      border-radius: 22px;
+      padding: 28px 26px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .login-logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      justify-content: center;
+    }
+    .field { display: flex; flex-direction: column; gap: 6px; }
+    .field label { font-size: 12.5px; font-weight: 700; color: var(--soft); }
+    .input, select, textarea {
+      width: 100%;
+      padding: 10px 13px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      background: var(--input);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 13.5px;
+      outline: none;
+    }
+    .input:focus, select:focus, textarea:focus { border-color: var(--cyan-b); }
+    textarea { min-height: 82px; resize: vertical; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 10px 16px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.16s ease;
+      white-space: nowrap;
+    }
+    .btn:hover { border-color: var(--glow); color: var(--cyan-b); }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--orange), #fb923c);
+      border: none;
+      color: #fff;
+      box-shadow: 0 8px 22px rgba(249, 115, 22, 0.34);
+    }
+    .btn-primary:hover { color: #fff; transform: translateY(-1px); }
+    .btn-cyan {
+      background: linear-gradient(135deg, var(--cyan), #0284c7);
+      border: none;
+      color: #fff;
+    }
+    .btn-cyan:hover { color: #fff; opacity: 0.94; }
+    .btn-emerald {
+      background: linear-gradient(135deg, var(--emerald), #059669);
+      border: none;
+      color: #fff;
+    }
+    .btn-emerald:hover { color: #fff; opacity: 0.94; }
+    .btn-danger {
+      background: rgba(244, 63, 94, 0.16);
+      border-color: rgba(244, 63, 94, 0.4);
+      color: #fda4af;
+    }
+    .btn-sm { padding: 6px 11px; font-size: 12px; border-radius: 8px; }
+
+    /* ==================== ADMIN SHELL ==================== */
+    .admin-shell {
+      display: grid;
+      grid-template-rows: 66px 1fr;
+      height: 100vh;
+      overflow: hidden;
+    }
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 0 20px;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+    }
+    .admin-body {
+      display: grid;
+      grid-template-columns: 250px 1fr;
+      min-height: 0;
+      overflow: hidden;
+    }
+    .sidebar {
+      background: var(--surface);
+      border-inline-end: 1px solid var(--border);
+      padding: 16px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      overflow-y: auto;
+    }
+    .nav-btn {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      width: 100%;
+      padding: 11px 13px;
+      border-radius: 11px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--soft);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: start;
+      transition: all 0.15s ease;
+    }
+    .nav-btn:hover { background: rgba(6, 182, 212, 0.1); color: #fff; }
+    .nav-btn.active {
+      background: linear-gradient(135deg, rgba(6, 182, 212, 0.22), rgba(2, 132, 199, 0.12));
+      border-color: var(--glow);
+      color: var(--cyan-b);
+    }
+    .main-area {
+      padding: 22px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    .panel { display: none; flex-direction: column; gap: 18px; }
+    .panel.active { display: flex; }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .card-title {
+      font-size: 15.5px;
+      font-weight: 800;
+      color: var(--cyan-b);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+    .kpi {
+      padding: 16px;
+      border-radius: 14px;
+      background: var(--input);
+      border: 1px solid var(--border);
+    }
+    .kpi small { color: var(--muted); font-size: 12px; display: block; }
+    .kpi strong { font-size: 22px; font-weight: 900; color: var(--cyan-b); }
+
+    /* ==================== WORD-LIKE WYSIWYG EDITOR ==================== */
+    .word-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 5px;
+      padding: 9px 10px;
+      border-radius: 12px 12px 0 0;
+      background: #0d172c;
+      border: 1px solid var(--glow);
+      border-bottom: none;
+    }
+    .tb-btn {
+      height: 32px;
+      min-width: 32px;
+      padding: 0 8px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .tb-btn:hover { border-color: var(--cyan-b); color: var(--cyan-b); }
+    .tb-sep { width: 1px; height: 22px; background: var(--border); margin: 0 3px; }
+    .word-canvas {
+      min-height: 290px;
+      max-height: 460px;
+      overflow-y: auto;
+      padding: 18px 20px;
+      border-radius: 0 0 12px 12px;
+      border: 1px solid var(--glow);
+      background: #070e1d;
+      color: #f8fafc;
+      line-height: 1.95;
+      font-size: 14.5px;
+      outline: none;
+    }
+    .word-canvas h1, .word-canvas h2, .word-canvas h3 { color: var(--cyan-b); margin: 10px 0 6px; }
+    .word-canvas blockquote {
+      border-inline-start: 4px solid var(--orange);
+      padding: 8px 14px;
+      margin: 10px 0;
+      background: rgba(249, 115, 22, 0.08);
+      border-radius: 8px;
+    }
+    .word-canvas img { max-width: 100%; border-radius: 12px; margin: 10px 0; }
+    .word-canvas table { width: 100%; border-collapse: collapse; margin: 10px 0; }
+    .word-canvas td, .word-canvas th { border: 1px solid var(--border); padding: 8px; }
+
+    /* Media Dropzone */
+    .dropzone {
+      border: 2px dashed var(--glow);
+      border-radius: 16px;
+      padding: 28px;
+      text-align: center;
+      background: rgba(6, 182, 212, 0.06);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .dropzone:hover { background: rgba(6, 182, 212, 0.13); }
+    .media-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+      gap: 12px;
+    }
+    .media-item {
+      padding: 10px;
+      border-radius: 12px;
+      background: var(--input);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .media-preview {
+      height: 120px;
+      border-radius: 9px;
+      background: var(--surface);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      font-size: 32px;
+    }
+    .media-preview img { width: 100%; height: 100%; object-fit: cover; }
+
+    /* Item Rows */
+    .item-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: var(--input);
+      border: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      left: 22px;
+      z-index: 200;
+      padding: 12px 18px;
+      border-radius: 12px;
+      background: #065f46;
+      border: 1px solid #34d399;
+      color: #ecfdf5;
+      font-size: 13px;
+      font-weight: 700;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
+      display: none;
+    }
+    .toast.error { background: #881337; border-color: #fb7185; }
+    .toast.show { display: block; }
+
+    .badge {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 99px;
+      font-size: 11.5px;
+      font-weight: 700;
+      background: rgba(16, 185, 129, 0.16);
+      color: var(--emerald);
+    }
+    .badge.warn { background: rgba(250, 204, 21, 0.16); color: var(--gold); }
+
+    @media (max-width: 900px) {
+      .admin-body { grid-template-columns: 1fr; }
+      .sidebar { flex-direction: row; overflow-x: auto; border-inline-end: none; border-bottom: 1px solid var(--border); }
+      .nav-btn { width: auto; white-space: nowrap; }
+      .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <!-- ==================== SECURE LOGIN SCREEN (USER + COMBINED PASS + GOOGLE AUTHENTICATOR) ==================== -->
+  <div id="loginScreen" class="login-screen">
+    <form class="login-card" onsubmit="handleLogin(event)">
+      <div class="login-logo">
+        <div style="width:44px;height:44px;border-radius:12px;background:#0d1c3d;border:1px solid var(--glow);display:flex;align-items:center;justify-content:center;font-size:22px;">🔐</div>
+        <div>
+          <h1 style="font-size:18px;color:var(--cyan-b);">پنل مدیریت جامع نوسان یار</h1>
+          <small style="color:var(--muted);">Vectora CMS — ورود امن دو مرحله‌ای</small>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="loginUser">نام کاربری مدیریت:</label>
+        <input id="loginUser" class="input" type="text" required autocomplete="username" placeholder="navasan_admin" />
+      </div>
+      <div class="field">
+        <label for="loginPass">رمز عبور ترکیبی:</label>
+        <input id="loginPass" class="input" type="password" required autocomplete="current-password" placeholder="••••••••••••" />
+      </div>
+      <div id="totpLoginField" class="field hidden">
+        <label for="loginTotp" style="color:var(--gold);">📱 کد ۶ رقمی Google Authenticator:</label>
+        <input id="loginTotp" class="input" type="text" inputmode="numeric" maxlength="6" placeholder="123456" style="text-align:center;font-size:18px;letter-spacing:6px;font-weight:800;" />
+      </div>
+
+      <div id="loginError" style="color:#fda4af;font-size:12.5px;text-align:center;" class="hidden"></div>
+      <button type="submit" class="btn btn-primary" style="width:100%;padding:12px;">ورود به اتاق فرمان سایت</button>
+
+      <div id="defaultCredHint" style="font-size:11.5px;color:var(--muted);text-align:center;background:var(--input);padding:10px;border-radius:10px;border:1px solid var(--border);">
+        ورود نخستین‌بار: نام کاربری <code style="color:var(--cyan-b)">navasan_admin</code> و رمز <code style="color:var(--gold)">Vectora@2026#Pro</code><br/>
+        بلافاصله پس از ورود، در تب <strong>«امنیت و Google Authenticator»</strong> رمز خود را تغییر دهید و ورود دومرحله‌ای را فعال کنید.
+      </div>
+    </form>
+  </div>
+
+  <!-- ==================== ADMIN CMS DASHBOARD ==================== -->
+  <div id="adminShell" class="admin-shell hidden">
+    <header class="topbar">
+      <div style="display:flex;align-items:center;gap:12px;">
+        <strong style="font-size:16px;color:var(--cyan-b);">⚙️ پنل مدیریت سایت navasancar.ir</strong>
+        <span id="ghBadge" class="badge warn">حالت پیش‌نویس محلی</span>
+      </div>
+      <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+        <a href="../index.html" target="_blank" class="btn btn-sm">👁️ مشاهده سایت</a>
+        <button class="btn btn-sm btn-cyan" onclick="downloadContentJson()">💾 دانلود JSON</button>
+        <button class="btn btn-sm btn-emerald" onclick="publishToGithub()">🚀 ذخیره و انتشار آنی روی سایت</button>
+        <button class="btn btn-sm btn-danger" onclick="logout()">خروج</button>
+      </div>
+    </header>
+
+    <div class="admin-body">
+      <aside class="sidebar">
+        <button class="nav-btn active" data-tab="overview" onclick="openTab('overview')">📊 داشبورد و وضعیت</button>
+        <button class="nav-btn" data-tab="articles" onclick="openTab('articles')">📝 ویرایشگر مطالب (Word)</button>
+        <button class="nav-btn" data-tab="slides" onclick="openTab('slides')">🎞️ اسلایدها و سرعت</button>
+        <button class="nav-btn" data-tab="menus" onclick="openTab('menus')">🧭 مدیریت منوها</button>
+        <button class="nav-btn" data-tab="media" onclick="openTab('media')">📁 آپلود عکس و فایل</button>
+        <button class="nav-btn" data-tab="commerce" onclick="openTab('commerce')">💎 تعرفه‌ها، دانلود و درگاه</button>
+        <button class="nav-btn" data-tab="github" onclick="openTab('github')">☁️ اتصال انتشار گیت‌هاب</button>
+        <button class="nav-btn" data-tab="security" onclick="openTab('security')">🔐 امنیت و Google Authenticator</button>
+      </aside>
+
+      <main class="main-area">
+        <!-- 1. OVERVIEW -->
+        <section id="tab-overview" class="panel active">
+          <div class="grid-4">
+            <div class="kpi"><small>تعداد اسلایدهای صفحه اول</small><strong id="statSlides">0</strong></div>
+            <div class="kpi"><small>تعداد منوهای فعال</small><strong id="statMenus">0</strong></div>
+            <div class="kpi"><small>تعداد مقالات و مطالب</small><strong id="statArticles">0</strong></div>
+            <div class="kpi"><small>فایل‌ها و تصاویر آپلودی</small><strong id="statMedia">0</strong></div>
+          </div>
+          <div class="card">
+            <div class="card-title">راهنمای سریع کار بدون نیاز به برنامه‌نویسی</div>
+            <p style="font-size:13.5px;color:var(--soft);line-height:1.9;">
+              ۱. در بخش <strong>«ویرایشگر مطالب (Word)»</strong> می‌توانید مقاله یا اطلاعیه جدید بنویسید، عکس و جدول درج کنید و هر دو نسخه فارسی و انگلیسی آن را بسازید.<br/>
+              ۲. در بخش <strong>«مدیریت منوها»</strong> و <strong>«اسلایدها»</strong> بدون دست زدن به کد، منوی جدید اضافه کنید یا متن و سرعت اسلایدها را تغییر دهید.<br/>
+              ۳. برای اینکه دکمه سبز <strong>«🚀 ذخیره و انتشار آنی روی سایت»</strong> تغییرات را مستقیماً روی <code>navasancar.ir</code> منتشر کند، یک‌بار در تب <strong>«☁️ اتصال انتشار گیت‌هاب»</strong> توکن گیت‌هاب خود را وارد کنید (یا با دکمه «💾 دانلود JSON» فایل <code>data/site-content.json</code> را جایگزین نمایید).
+            </p>
+          </div>
+        </section>
+
+          <div class="card">
+            <div class="card-title">
+              <span>🔍 سئو و ارسال خودکار نقشه سایت (Auto Sitemap & Search Engine Indexing)</span>
+              <span class="badge">فعال و خودکار</span>
+            </div>
+            <p style="font-size:13px;color:var(--soft);line-height:1.85;">
+              با هر بار انتشار مطلب یا تغییر در سایت از طریق دکمه سبز <strong>«🚀 ذخیره و انتشار آنی روی سایت»</strong>، فایل <code>sitemap.xml</code> به‌صورت خودکار با تاریخ روز و آدرس اختصاصی تمام مقالات منتشرشده بازسازی و در مخزن گیت‌هاب ثبت می‌شود و هم‌زمان به موتورهای جستجو اطلاع‌رسانی می‌گردد.
+            </p>
+            <div style="display:flex;gap:10px;flex-wrap:wrap;">
+              <button class="btn btn-sm btn-emerald" onclick="publishSitemapOnly()">🔄 به‌روزرسانی و انتشار Sitemap.xml</button>
+              <button class="btn btn-sm btn-cyan" onclick="downloadSitemapXml()">📥 دانلود Sitemap.xml</button>
+              <a href="https://search.google.com/search-console" target="_blank" rel="noopener" class="btn btn-sm">🌐 ورود به Google Search Console</a>
+            </div>
+          </div>
+
+        <!-- 2. WORD-LIKE RICH TEXT EDITOR FOR ARTICLES -->
+        <section id="tab-articles" class="panel">
+          <div class="card">
+            <div class="card-title">
+              <span>📝 مدیریت مطالب، مقالات و اخبار (ویرایشگر حرفه‌ای شبیه Word)</span>
+              <button class="btn btn-sm btn-primary" onclick="newArticle()">➕ ایجاد مطلب جدید</button>
+            </div>
+            <div id="articlesListWrap" style="display:flex;flex-direction:column;gap:8px;"></div>
+          </div>
+
+          <div id="articleEditorCard" class="card">
+            <div class="card-title">
+              <span id="editorModeTitle">✏️ ویرایش مطلب</span>
+              <div style="display:flex;gap:8px;">
+                <button class="btn btn-sm btn-cyan" id="btnEdLangFa" onclick="switchEditorLang('fa')">نسخه فارسی (RTL)</button>
+                <button class="btn btn-sm" id="btnEdLangEn" onclick="switchEditorLang('en')">English Version (LTR)</button>
+              </div>
+            </div>
+
+            <div class="grid-3">
+              <div class="field">
+                <label>عنوان مطلب (فارسی):</label>
+                <input id="artTitleFa" class="input" placeholder="عنوان جذاب مقاله..." />
+              </div>
+              <div class="field">
+                <label>Title (English):</label>
+                <input id="artTitleEn" class="input" dir="ltr" placeholder="Article title in English..." />
+              </div>
+              <div class="field">
+                <label>دسته‌بندی (فارسی / انگلیسی):</label>
+                <div style="display:flex;gap:6px;">
+                  <input id="artCatFa" class="input" placeholder="آموزش" />
+                  <input id="artCatEn" class="input" dir="ltr" placeholder="Guide" />
+                </div>
+              </div>
+            </div>
+
+            <div class="grid-2">
+              <div class="field">
+                <label>خلاصه کوتاه (فارسی):</label>
+                <input id="artExcFa" class="input" />
+              </div>
+              <div class="field">
+                <label>Short Excerpt (English):</label>
+                <input id="artExcEn" class="input" dir="ltr" />
+              </div>
+            </div>
+
+            <div class="grid-2">
+              <div class="field">
+                <label>تصویر شاخص (آدرس عکس یا انتخاب از فایل‌های آپلودی):</label>
+                <div style="display:flex;gap:6px;">
+                  <input id="artImg" class="input" dir="ltr" placeholder="uploads/photo.jpg یا لینک عکس" />
+                  <button type="button" class="btn btn-sm" onclick="openTab('media')">📁 آپلود عکس</button>
+                </div>
+              </div>
+              <div class="field">
+                <label>تاریخ انتشار و وضعیت نمایش:</label>
+                <div style="display:flex;gap:8px;align-items:center;">
+                  <input id="artDate" class="input" type="date" style="flex:1;" />
+                  <label style="display:flex;align-items:center;gap:6px;white-space:nowrap;cursor:pointer;">
+                    <input id="artPublished" type="checkbox" checked /> منتشر شده روی سایت
+                  </label>
+                </div>
+              </div>
+            </div>
+
+            <!-- WORD-LIKE TOOLBAR -->
+            <div>
+              <div class="word-toolbar">
+                <select class="tb-btn" style="width:auto;" onchange="execFmt('formatBlock', this.value); this.selectedIndex=0;">
+                  <option value="">قالب تیتر</option>
+                  <option value="p">متن عادی</option>
+                  <option value="h1">تیتر بزرگ (H1)</option>
+                  <option value="h2">تیتر متوسط (H2)</option>
+                  <option value="h3">تیتر کوچک (H3)</option>
+                  <option value="blockquote">نقل‌قول</option>
+                </select>
+                <select class="tb-btn" style="width:auto;" onchange="execFmt('fontSize', this.value); this.selectedIndex=0;">
+                  <option value="">سایز</option>
+                  <option value="2">کوچک</option>
+                  <option value="3">معمولی</option>
+                  <option value="4">درشت</option>
+                  <option value="5">بسیار درشت</option>
+                </select>
+                <span class="tb-sep"></span>
+                <button type="button" class="tb-btn" onclick="execFmt('bold')" title="ضخیم"><b>B</b></button>
+                <button type="button" class="tb-btn" onclick="execFmt('italic')" title="کج"><i>I</i></button>
+                <button type="button" class="tb-btn" onclick="execFmt('underline')" title="زیرخط"><u>U</u></button>
+                <button type="button" class="tb-btn" onclick="execFmt('strikeThrough')" title="خط‌خورده"><s>S</s></button>
+                <span class="tb-sep"></span>
+                <label class="tb-btn" style="display:inline-flex;align-items:center;gap:4px;" title="رنگ متن">🎨<input type="color" value="#22d3ee" style="width:18px;height:18px;border:none;background:none;cursor:pointer;" onchange="execFmt('foreColor', this.value)" /></label>
+                <label class="tb-btn" style="display:inline-flex;align-items:center;gap:4px;" title="رنگ هایلایت">🖍️<input type="color" value="#f97316" style="width:18px;height:18px;border:none;background:none;cursor:pointer;" onchange="execFmt('hiliteColor', this.value)" /></label>
+                <span class="tb-sep"></span>
+                <button type="button" class="tb-btn" onclick="execFmt('justifyRight')" title="راست‌چین">⫸</button>
+                <button type="button" class="tb-btn" onclick="execFmt('justifyCenter')" title="وسط‌چین">≡</button>
+                <button type="button" class="tb-btn" onclick="execFmt('justifyLeft')" title="چپ‌چین">⫷</button>
+                <button type="button" class="tb-btn" onclick="execFmt('insertUnorderedList')" title="لیست نقطه‌ای">• لیست</button>
+                <button type="button" class="tb-btn" onclick="execFmt('insertOrderedList')" title="لیست شماره‌دار">۱. لیست</button>
+                <span class="tb-sep"></span>
+                <button type="button" class="tb-btn" onclick="insertEditorLink()">🔗 لینک</button>
+                <button type="button" class="tb-btn" onclick="insertEditorImage()">🖼️ درج عکس</button>
+                <button type="button" class="tb-btn" onclick="insertEditorTable()">📊 درج جدول</button>
+                <button type="button" class="tb-btn" onclick="execFmt('insertHorizontalRule')">━ خط</button>
+                <span class="tb-sep"></span>
+                <button type="button" class="tb-btn" onclick="execFmt('undo')" title="بازگشت">↩️</button>
+                <button type="button" class="tb-btn" onclick="execFmt('redo')" title="جلو">↪️</button>
+                <button type="button" class="tb-btn" onclick="execFmt('removeFormat')" title="پاک کردن قالب">🧹</button>
+              </div>
+              <div id="wordCanvas" class="word-canvas" contenteditable="true"></div>
+            </div>
+
+            <div style="display:flex;gap:10px;justify-content:flex-end;">
+              <button class="btn btn-primary" onclick="saveCurrentArticle()">💾 ذخیره این مطلب در پیش‌نویس</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- 3. SLIDES & SPEED -->
+        <section id="tab-slides" class="panel">
+          <div class="card">
+            <div class="card-title">
+              <span>🎞️ تنظیمات اسلایدر عریض صفحه اول و نوار انتشار زیر اسلاید</span>
+              <button class="btn btn-sm btn-primary" onclick="addSlide()">➕ افزودن اسلاید جدید</button>
+            </div>
+            <div class="grid-3">
+              <div class="field">
+                <label>زمان مکث هر اسلاید (میلی‌ثانیه — پیش‌فرض ۱۰۰۰۰ = ۱۰ ثانیه):</label>
+                <input id="cfgSliderMs" class="input" type="number" min="4000" step="1000" onchange="CMS.sliderIntervalMs = Number(this.value)||10000; saveLocalDraft();" />
+              </div>
+              <div class="field">
+                <label>متن نوار انتشار زیر اسلاید (فارسی):</label>
+                <input id="cfgRelFa" class="input" onchange="CMS.releaseBadge_fa = this.value; saveLocalDraft();" />
+              </div>
+              <div class="field">
+                <label>Release Ribbon Below Slider (English):</label>
+                <input id="cfgRelEn" class="input" dir="ltr" onchange="CMS.releaseBadge_en = this.value; saveLocalDraft();" />
+              </div>
+            </div>
+            <div id="slidesEditorList" style="display:flex;flex-direction:column;gap:14px;"></div>
+          </div>
+        </section>
+
+        <!-- 4. MENUS -->
+        <section id="tab-menus" class="panel">
+          <div class="card">
+            <div class="card-title">
+              <span>🧭 مدیریت منوهای نوار بالای سایت (دوزبانه)</span>
+              <button class="btn btn-sm btn-primary" onclick="addMenu()">➕ افزودن منوی جدید</button>
+            </div>
+            <div id="menusEditorList" style="display:flex;flex-direction:column;gap:10px;"></div>
+          </div>
+        </section>
+
+        <!-- 5. MEDIA & FILE UPLOADER -->
+        <section id="tab-media" class="panel">
+          <div class="card">
+            <div class="card-title">📁 آپلود عکس و فایل (ارسال مستقیم به مخزن گیت‌هاب در پوشه uploads)</div>
+            <div class="dropzone" onclick="document.getElementById('fileUploadInput').click()">
+              <input id="fileUploadInput" type="file" multiple class="hidden" onchange="handleFilesSelected(this.files)" />
+              <div style="font-size:34px;margin-bottom:8px;">☁️📤</div>
+              <strong>برای انتخاب عکس (JPG, PNG, WebP) یا فایل (PDF, ZIP, EXE) کلیک کنید</strong>
+              <p style="font-size:12px;color:var(--muted);margin-top:6px;">در صورت اتصال به گیت‌هاب، فایل مستقیماً در پوشه <code>uploads/</code> سایت ذخیره شده و لینک مستقیم دائمی دریافت می‌کنید.</p>
+            </div>
+            <div id="mediaGrid" class="media-grid"></div>
+          </div>
+        </section>
+
+        <!-- 6. DOWNLOADS, PRICING & PAYMENT GATEWAY -->
+        <section id="tab-commerce" class="panel">
+          <div class="card">
+            <div class="card-title">⬇️ لینک‌های دانلود و وضعیت درگاه پرداخت لایسنس ویندوز</div>
+            <div class="grid-2">
+              <div class="field">
+                <label>لینک اختصاصی اپلیکیشن در کافه‌بازار:</label>
+                <input id="cfgBazaarUrl" class="input" dir="ltr" onchange="CMS.downloads.bazaarUrl = this.value; saveLocalDraft();" />
+              </div>
+              <div class="field">
+                <label>لینک دانلود مستقیم نسخه ویندوز (Setup.exe یا #license-checkout):</label>
+                <input id="cfgWinUrl" class="input" dir="ltr" onchange="CMS.downloads.windowsUrl = this.value; saveLocalDraft();" />
+              </div>
+            </div>
+            <div class="grid-2">
+              <div class="field">
+                <label>تیتر پنجره درگاه پرداخت (فارسی):</label>
+                <input id="cfgPayTitleFa" class="input" onchange="CMS.paymentPendingTitle_fa = this.value; saveLocalDraft();" />
+              </div>
+              <div class="field">
+                <label>Payment Modal Title (English):</label>
+                <input id="cfgPayTitleEn" class="input" dir="ltr" onchange="CMS.paymentPendingTitle_en = this.value; saveLocalDraft();" />
+              </div>
+            </div>
+            <div class="grid-2">
+              <div class="field">
+                <label>توضیحات پنجره «به زودی فعال می‌شود» (فارسی):</label>
+                <textarea id="cfgPayMsgFa" onchange="CMS.paymentPendingMsg_fa = this.value; saveLocalDraft();"></textarea>
+              </div>
+              <div class="field">
+                <label>Payment Coming Soon Text (English):</label>
+                <textarea id="cfgPayMsgEn" dir="ltr" onchange="CMS.paymentPendingMsg_en = this.value; saveLocalDraft();"></textarea>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-title">💎 ویرایش قیمت‌ها و پلن‌های اشتراک</div>
+            <div id="pricingEditorList" style="display:flex;flex-direction:column;gap:10px;"></div>
+          </div>
+        </section>
+
+        <!-- 7. GITHUB DIRECT PUBLISH -->
+        <section id="tab-github" class="panel">
+          <div class="card">
+            <div class="card-title">☁️ اتصال مستقیم به مخزن گیت‌هاب برای انتشار آنی (۱۰۰٪ رایگان و امن)</div>
+            <p style="font-size:13px;color:var(--soft);line-height:1.85;">
+              با وارد کردن اطلاعات مخزن سایت و یک <strong>Personal Access Token</strong> (از مسیر GitHub ⬅️ Settings ⬅️ Developer settings ⬅️ Fine-grained tokens با دسترسی <code>Contents: Read and write</code> فقط برای مخزن سایت)، هر زمان دکمه <strong>«🚀 ذخیره و انتشار آنی روی سایت»</strong> را بزنید یا عکسی آپلود کنید، مستقیماً روی <code>navasancar.ir</code> منتشر می‌شود.
+            </p>
+            <div class="grid-3">
+              <div class="field">
+                <label>نام کاربری گیت‌هاب (Owner):</label>
+                <input id="ghOwner" class="input" dir="ltr" placeholder="imaneman" />
+              </div>
+              <div class="field">
+                <label>نام مخزن سایت (Repository):</label>
+                <input id="ghRepo" class="input" dir="ltr" placeholder="مثلاً navasancar-site" />
+              </div>
+              <div class="field">
+                <label>شاخه (Branch):</label>
+                <input id="ghBranch" class="input" dir="ltr" value="main" />
+              </div>
+            </div>
+            <div class="field">
+              <label>توکن دسترسی گیت‌هاب (Personal Access Token — فقط در مرورگر شما ذخیره می‌شود):</label>
+              <input id="ghToken" class="input" dir="ltr" type="password" placeholder="github_pat_..." />
+            </div>
+            <div style="display:flex;gap:10px;">
+              <button class="btn btn-emerald" onclick="saveGithubConfig()">💾 ذخیره و تست اتصال به گیت‌هاب</button>
+              <button class="btn btn-danger" onclick="clearGithubConfig()">حذف توکن از مرورگر</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- 8. SECURITY & GOOGLE AUTHENTICATOR (REAL TOTP RFC 6238) -->
+        <section id="tab-security" class="panel">
+          <div class="grid-2">
+            <div class="card">
+              <div class="card-title">🔑 تغییر نام کاربری و رمز عبور ترکیبی</div>
+              <div class="field">
+                <label>نام کاربری جدید:</label>
+                <input id="secNewUser" class="input" dir="ltr" />
+              </div>
+              <div class="field">
+                <label>رمز عبور ترکیبی جدید (حداقل ۸ کاراکتر: حروف بزرگ، کوچک، عدد و نماد):</label>
+                <input id="secNewPass" class="input" dir="ltr" type="password" placeholder="مثلاً: Navasan@2026!Secure" />
+              </div>
+              <button class="btn btn-primary" onclick="updateCredentials()">ذخیره نام کاربری و رمز جدید</button>
+            </div>
+
+            <div class="card">
+              <div class="card-title">
+                <span>📱 ورود دومرحله‌ای با Google Authenticator</span>
+                <span id="totpStatusBadge" class="badge warn">غیرفعال</span>
+              </div>
+              <p style="font-size:12.5px;color:var(--soft);">
+                اپلیکیشن <strong>Google Authenticator</strong> را روی گوشی باز کنید، QR کد زیر را اسکن کنید (یا کد دستی را وارد کنید) و سپس کد ۶ رقمی نمایش‌داده‌شده را جهت تایید و قفل کردن پنل وارد نمایید.
+              </p>
+
+              <div style="display:flex;gap:10px;flex-wrap:wrap;">
+                <button class="btn btn-cyan" onclick="initTotpSetup()">📲 ساخت QR کد جدید Google Authenticator</button>
+                <button id="btnDisableTotp" class="btn btn-danger hidden" onclick="disableTotp()">غیرفعال کردن 2FA</button>
+              </div>
+
+              <div id="totpSetupBox" class="hidden" style="padding:16px;border-radius:14px;background:var(--input);border:1px solid var(--glow);display:flex;flex-direction:column;align-items:center;gap:12px;">
+                <canvas id="qrCanvas" width="222" height="222" style="background:#fff;padding:10px;border-radius:12px;"></canvas>
+                <div style="text-align:center;font-size:12px;">
+                  <span style="color:var(--muted);">کلید دستی (Manual Setup Key):</span><br/>
+                  <code id="totpSecretDisplay" style="color:var(--gold);font-size:14px;font-weight:800;letter-spacing:2px;"></code>
+                </div>
+                <div style="display:flex;gap:8px;width:100%;max-width:320px;">
+                  <input id="totpVerifyInput" class="input" inputmode="numeric" maxlength="6" placeholder="کد ۶ رقمی" style="text-align:center;font-size:16px;letter-spacing:4px;" />
+                  <button class="btn btn-emerald" onclick="confirmEnableTotp()">تایید و فعال‌سازی</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    /* ==================== CRYPTO, SHA-256 & REAL RFC 6238 TOTP (GOOGLE AUTHENTICATOR) ==================== */
+    const AUTH_KEY = "navasancar_cms_auth_v3";
+    const GH_KEY = "navasancar_cms_gh_v3";
+    const DRAFT_KEY = "navasancar_cms_draft_v3";
+
+    async function sha256Hex(str) {
+      const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(str));
+      return Array.from(new Uint8Array(buf)).map((b) => b.toString(16).padStart(2, "0")).join("");
+    }
+
+    const B32_ALPHA = "ABCDEFGHIJKLMNOPQRSTUVWXYZ234567";
+    function generateBase32Secret(len = 26) {
+      const rnd = new Uint8Array(len);
+      crypto.getRandomValues(rnd);
+      return Array.from(rnd).map((b) => B32_ALPHA[b % 32]).join("");
+    }
+
+    function base32ToBytes(b32) {
+      const clean = b32.toUpperCase().replace(/[^A-Z2-7]/g, "");
+      let bits = 0, val = 0;
+      const out = [];
+      for (const ch of clean) {
+        val = (val << 5) | B32_ALPHA.indexOf(ch);
+        bits += 5;
+        if (bits >= 8) {
+          out.push((val >>> (bits - 8)) & 0xff);
+          bits -= 8;
+        }
+      }
+      return new Uint8Array(out);
+    }
+
+    async function computeTotpAt(secretB32, counter) {
+      const keyBytes = base32ToBytes(secretB32);
+      const msg = new ArrayBuffer(8);
+      const view = new DataView(msg);
+      view.setUint32(0, Math.floor(counter / 0x100000000));
+      view.setUint32(4, counter >>> 0);
+      const cryptoKey = await crypto.subtle.importKey("raw", keyBytes, { name: "HMAC", hash: "SHA-1" }, false, ["sign"]);
+      const sig = new Uint8Array(await crypto.subtle.sign("HMAC", cryptoKey, msg));
+      const offset = sig[sig.length - 1] & 0x0f;
+      const code = (((sig[offset] & 0x7f) << 24) | (sig[offset + 1] << 16) | (sig[offset + 2] << 8) | sig[offset + 3]) % 1000000;
+      return String(code).padStart(6, "0");
+    }
+
+    async function verifyTotp(secretB32, userCode) {
+      const clean = String(userCode || "").replace(/\D/g, "");
+      if (clean.length !== 6) return false;
+      const nowStep = Math.floor(Date.now() / 1000 / 30);
+      for (const delta of [-1, 0, 1]) {
+        const expected = await computeTotpAt(secretB32, nowStep + delta);
+        if (expected === clean) return true;
+      }
+      return false;
+    }
+
+    /* ==================== PURE-JS OFFLINE ISO 18004 QR CODE V5-L (37x37) ==================== */
+    function renderQrV5L(canvas, text) {
+      const data = new TextEncoder().encode(text);
+      if (data.length > 106) return;
+      const N = 37;
+      // GF(256)
+      const exp = new Uint8Array(512), log = new Uint8Array(256);
+      let x = 1;
+      for (let i = 0; i < 255; i++) {
+        exp[i] = x; log[x] = i;
+        x <<= 1; if (x & 0x100) x ^= 0x11d;
+      }
+      for (let i = 255; i < 512; i++) exp[i] = exp[i - 255];
+      const gfMul = (a, b) => (a === 0 || b === 0 ? 0 : exp[log[a] + log[b]]);
+      // RS generator for 26 EC codewords
+      let g = [1];
+      for (let i = 0; i < 26; i++) {
+        const ng = new Array(g.length + 1).fill(0);
+        for (let j = 0; j < g.length; j++) {
+          ng[j] ^= g[j];
+          ng[j + 1] ^= gfMul(g[j], exp[i]);
+        }
+        g = ng;
+      }
+      // Bitstream
+      const bits = [];
+      const push = (v, n) => { for (let i = n - 1; i >= 0; i--) bits.push((v >> i) & 1); };
+      push(0b0100, 4); push(data.length, 8);
+      data.forEach((b) => push(b, 8));
+      for (let i = 0; i < Math.min(4, 108 * 8 - bits.length); i++) bits.push(0);
+      while (bits.length % 8 !== 0) bits.push(0);
+      const cw = [];
+      for (let i = 0; i < bits.length; i += 8) {
+        let v = 0; for (let j = 0; j < 8; j++) v = (v << 1) | bits[i + j];
+        cw.push(v);
+      }
+      let pi = 0;
+      while (cw.length < 108) { cw.push(pi ? 0x11 : 0xec); pi ^= 1; }
+      const rem = cw.concat(new Array(26).fill(0));
+      for (let i = 0; i < 108; i++) {
+        const coef = rem[i];
+        if (coef !== 0) for (let j = 1; j <= 26; j++) rem[i + j] ^= gfMul(g[j], coef);
+      }
+      const allCw = cw.concat(rem.slice(108));
+      const stream = [];
+      allCw.forEach((b) => { for (let i = 7; i >= 0; i--) stream.push((b >> i) & 1); });
+
+      // Build matrix
+      const mat = Array.from({ length: N }, () => new Int8Array(N).fill(-1));
+      const func = Array.from({ length: N }, () => new Uint8Array(N));
+      const setF = (r, c, v) => { if (r >= 0 && r < N && c >= 0 && c < N) { mat[r][c] = v; func[r][c] = 1; } };
+      const finder = (r0, c0) => {
+        for (let r = -1; r <= 7; r++) for (let c = -1; c <= 7; c++) {
+          const inB = r >= 0 && r <= 6 && c >= 0 && c <= 6;
+          const dark = inB && (r === 0 || r === 6 || c === 0 || c === 6 || (r >= 2 && r <= 4 && c >= 2 && c <= 4));
+          setF(r0 + r, c0 + c, dark ? 1 : 0);
+        }
+      };
+      finder(0, 0); finder(0, N - 7); finder(N - 7, 0);
+      // Alignment pattern at (30, 30)
+      for (let r = -2; r <= 2; r++) for (let c = -2; c <= 2; c++) {
+        setF(30 + r, 30 + c, Math.max(Math.abs(r), Math.abs(c)) !== 1 ? 1 : 0);
+      }
+      // Timing patterns
+      for (let i = 8; i < N - 8; i++) { setF(6, i, i % 2 === 0 ? 1 : 0); setF(i, 6, i % 2 === 0 ? 1 : 0); }
+      // Dark module & reserve format info
+      setF(N - 8, 8, 1);
+      for (let i = 0; i < 9; i++) { if (!func[8][i]) setF(8, i, 0); if (!func[i][8]) setF(i, 8, 0); }
+      for (let i = 0; i < 8; i++) { setF(8, N - 1 - i, 0); setF(N - 1 - i, 8, 0); }
+
+      // Place data bits with Mask 0: (r + c) % 2 === 0
+      let bitIdx = 0, up = true;
+      for (let col = N - 1; col >= 1; col -= 2) {
+        if (col === 6) col--;
+        for (let step = 0; step < N; step++) {
+          const r = up ? N - 1 - step : step;
+          for (let dx = 0; dx < 2; dx++) {
+            const c = col - dx;
+            if (!func[r][c]) {
+              const bit = bitIdx < stream.length ? stream[bitIdx++] : 0;
+              mat[r][c] = bit ^ ((r + c) % 2 === 0 ? 1 : 0);
+            }
+          }
+        }
+        up = !up;
+      }
+
+      // Write ISO format string 0x77C4 (EC L + Mask 0)
+      const fmt = 0x77c4;
+      const fBit = (i) => (fmt >> i) & 1;
+      const coords1 = [[8,0],[8,1],[8,2],[8,3],[8,4],[8,5],[8,7],[8,8],[7,8],[5,8],[4,8],[3,8],[2,8],[1,8],[0,8]];
+      const coords2 = [[N-1,8],[N-2,8],[N-3,8],[N-4,8],[N-5,8],[N-6,8],[N-7,8],[8,N-8],[8,N-7],[8,N-6],[8,N-5],[8,N-4],[8,N-3],[8,N-2],[8,N-1]];
+      for (let i = 0; i < 15; i++) {
+        mat[coords1[i][0]][coords1[i][1]] = fBit(14 - i);
+        mat[coords2[i][0]][coords2[i][1]] = fBit(14 - i);
+      }
+
+      const scale = 5, pad = 2;
+      canvas.width = (N + pad * 2) * scale;
+      canvas.height = (N + pad * 2) * scale;
+      const ctx = canvas.getContext("2d");
+      ctx.fillStyle = "#ffffff";
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.fillStyle = "#000000";
+      for (let r = 0; r < N; r++) for (let c = 0; c < N; c++) {
+        if (mat[r][c] === 1) ctx.fillRect((c + pad) * scale, (r + pad) * scale, scale, scale);
+      }
+    }
+
+    /* ==================== STATE & AUTH ==================== */
+    let CMS = null;
+    let activeArticleId = null;
+    let editorLang = "fa";
+    let draftBodyFa = "", draftBodyEn = "";
+    let pendingTotpSecret = "";
+
+    async function getAuthConfig() {
+      const saved = JSON.parse(localStorage.getItem(AUTH_KEY) || "null");
+      if (saved && saved.passHash) return saved;
+      const defHash = await sha256Hex("Vectora@2026#Pro");
+      const cfg = { username: "navasan_admin", passHash: defHash, totpEnabled: false, totpSecret: "", isDefault: true };
+      localStorage.setItem(AUTH_KEY, JSON.stringify(cfg));
+      return cfg;
+    }
+
+    async function initLoginGate() {
+      const auth = await getAuthConfig();
+      if (auth.totpEnabled) document.getElementById("totpLoginField").classList.remove("hidden");
+      if (!auth.isDefault) document.getElementById("defaultCredHint").classList.add("hidden");
+    }
+
+    async function handleLogin(e) {
+      e.preventDefault();
+      const auth = await getAuthConfig();
+      const u = document.getElementById("loginUser").value.trim();
+      const p = document.getElementById("loginPass").value;
+      const errEl = document.getElementById("loginError");
+      errEl.classList.add("hidden");
+
+      const h = await sha256Hex(p);
+      if (u !== auth.username || h !== auth.passHash) {
+        errEl.textContent = "❌ نام کاربری یا رمز عبور اشتباه است.";
+        errEl.classList.remove("hidden");
+        return;
+      }
+      if (auth.totpEnabled && auth.totpSecret) {
+        const code = document.getElementById("loginTotp").value.trim();
+        const ok = await verifyTotp(auth.totpSecret, code);
+        if (!ok) {
+          errEl.textContent = "❌ کد ۶ رقمی Google Authenticator نامعتبر یا منقضی شده است.";
+          errEl.classList.remove("hidden");
+          return;
+        }
+      }
+      document.getElementById("loginScreen").classList.add("hidden");
+      document.getElementById("adminShell").classList.remove("hidden");
+      await bootstrapAdmin();
+    }
+
+    function logout() {
+      location.reload();
+    }
+
+    function showToast(msg, isErr = false) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.className = "toast show" + (isErr ? " error" : "");
+      setTimeout(() => el.classList.remove("show"), 3600);
+    }
+
+    function openTab(name) {
+      document.querySelectorAll(".panel").forEach((p) => p.classList.remove("active"));
+      document.getElementById(`tab-${name}`).classList.add("active");
+      document.querySelectorAll(".nav-btn").forEach((b) => b.classList.toggle("active", b.dataset.tab === name));
+    }
+
+    /* ==================== LOAD & RENDER CMS ==================== */
+    async function bootstrapAdmin() {
+      // Load live data/site-content.json first, falling back to local draft
+      try {
+        const res = await fetch(`../data/site-content.json?t=${Date.now()}`, { cache: "no-store" });
+        if (res.ok) CMS = await res.json();
+      } catch (e) {}
+      const localDraft = JSON.parse(localStorage.getItem(DRAFT_KEY) || "null");
+      if (!CMS) CMS = localDraft;
+      if (!CMS) {
+        CMS = { sliderIntervalMs: 10000, paymentGatewayActive: false, downloads: {}, menus: [], slides: [], pricing: [], articles: [], media: [] };
+      }
+      CMS.media = CMS.media || [];
+      CMS.articles = CMS.articles || [];
+      CMS.menus = CMS.menus || [];
+      CMS.slides = CMS.slides || [];
+      CMS.pricing = CMS.pricing || [];
+      CMS.downloads = CMS.downloads || { bazaarUrl: "https://cafebazaar.ir", windowsUrl: "#license-checkout" };
+
+      loadGithubConfigToUI();
+      await loadSecurityToUI();
+      renderAllEditors();
+      if (CMS.articles.length) editArticle(CMS.articles[0].id); else newArticle();
+    }
+
+    function saveLocalDraft() {
+      localStorage.setItem(DRAFT_KEY, JSON.stringify(CMS));
+      updateStats();
+    }
+
+    function updateStats() {
+      document.getElementById("statSlides").textContent = (CMS.slides || []).length;
+      document.getElementById("statMenus").textContent = (CMS.menus || []).length;
+      document.getElementById("statArticles").textContent = (CMS.articles || []).length;
+      document.getElementById("statMedia").textContent = (CMS.media || []).length;
+    }
+
+    function renderAllEditors() {
+      updateStats();
+      renderArticlesList();
+      renderSlidesEditor();
+      renderMenusEditor();
+      renderMediaGrid();
+      renderCommerceEditor();
+    }
+
+    /* ==================== WORD-LIKE ARTICLE EDITOR ==================== */
+    function renderArticlesList() {
+      const wrap = document.getElementById("articlesListWrap");
+      if (!CMS.articles.length) {
+        wrap.innerHTML = `<div style="color:var(--muted);font-size:13px;">هنوز مطلبی ثبت نشده است. روی «ایجاد مطلب جدید» کلیک کنید.</div>`;
+        return;
+      }
+      wrap.innerHTML = CMS.articles.map((a) => `
+        <div class="item-row">
+          <div>
+            <strong>${a.title_fa || "بدون عنوان"}</strong>
+            <span class="badge ${a.published === false ? "warn" : ""}" style="margin-inline-start:8px;">${a.published === false ? "پیش‌نویس" : "منتشر شده"}</span>
+            <div style="font-size:11.5px;color:var(--muted);">${a.category_fa || ""} • ${a.date || ""}</div>
+          </div>
+          <div style="display:flex;gap:6px;">
+            <button class="btn btn-sm btn-cyan" onclick="editArticle('${a.id}')">✏️ ویرایش</button>
+            <button class="btn btn-sm btn-danger" onclick="deleteArticle('${a.id}')">🗑️ حذف</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function newArticle() {
+      activeArticleId = "art-" + Date.now();
+      document.getElementById("editorModeTitle").textContent = "✨ ایجاد مطلب جدید";
+      document.getElementById("artTitleFa").value = "";
+      document.getElementById("artTitleEn").value = "";
+      document.getElementById("artCatFa").value = "آموزش و تحلیل";
+      document.getElementById("artCatEn").value = "Guide & Analysis";
+      document.getElementById("artExcFa").value = "";
+      document.getElementById("artExcEn").value = "";
+      document.getElementById("artImg").value = "";
+      document.getElementById("artDate").value = new Date().toISOString().slice(0, 10);
+      document.getElementById("artPublished").checked = true;
+      draftBodyFa = "<p>متن فارسی مقاله خود را اینجا بنویسید...</p>";
+      draftBodyEn = "<p>Write your English article content here...</p>";
+      editorLang = "fa";
+      syncEditorCanvas();
+    }
+
+    function editArticle(id) {
+      const a = CMS.articles.find((x) => x.id === id);
+      if (!a) return;
+      activeArticleId = a.id;
+      document.getElementById("editorModeTitle").textContent = "✏️ ویرایش مطلب: " + (a.title_fa || "");
+      document.getElementById("artTitleFa").value = a.title_fa || "";
+      document.getElementById("artTitleEn").value = a.title_en || "";
+      document.getElementById("artCatFa").value = a.category_fa || "";
+      document.getElementById("artCatEn").value = a.category_en || "";
+      document.getElementById("artExcFa").value = a.excerpt_fa || "";
+      document.getElementById("artExcEn").value = a.excerpt_en || "";
+      document.getElementById("artImg").value = a.image || "";
+      document.getElementById("artDate").value = a.date || new Date().toISOString().slice(0, 10);
+      document.getElementById("artPublished").checked = a.published !== false;
+      draftBodyFa = a.body_fa || "";
+      draftBodyEn = a.body_en || "";
+      editorLang = "fa";
+      syncEditorCanvas();
+    }
+
+    function switchEditorLang(lang) {
+      const canvas = document.getElementById("wordCanvas");
+      if (editorLang === "fa") draftBodyFa = canvas.innerHTML;
+      else draftBodyEn = canvas.innerHTML;
+      editorLang = lang;
+      syncEditorCanvas();
+    }
+
+    function syncEditorCanvas() {
+      const canvas = document.getElementById("wordCanvas");
+      canvas.dir = editorLang === "en" ? "ltr" : "rtl";
+      canvas.innerHTML = editorLang === "en" ? draftBodyEn : draftBodyFa;
+      document.getElementById("btnEdLangFa").className = "btn btn-sm " + (editorLang === "fa" ? "btn-cyan" : "");
+      document.getElementById("btnEdLangEn").className = "btn btn-sm " + (editorLang === "en" ? "btn-cyan" : "");
+    }
+
+    function execFmt(cmd, val = null) {
+      document.getElementById("wordCanvas").focus();
+      document.execCommand(cmd, false, val);
+    }
+
+    function insertEditorLink() {
+      const url = prompt("آدرس لینک را وارد کنید (مثلاً https://navasancar.ir):");
+      if (url) execFmt("createLink", url);
+    }
+
+    function insertEditorImage() {
+      const url = prompt("آدرس عکس (مثلاً uploads/banner.jpg یا لینک مستقیم) را وارد کنید:");
+      if (url) execFmt("insertHTML", `<img src="${url}" alt="image" style="max-width:100%;border-radius:12px;" />`);
+    }
+
+    function insertEditorTable() {
+      const rows = parseInt(prompt("تعداد سطرهای جدول:", "3") || "3", 10);
+      const cols = parseInt(prompt("تعداد ستون‌های جدول:", "3") || "3", 10);
+      let html = `<table><tbody>`;
+      for (let r = 0; r < Math.min(10, Math.max(1, rows)); r++) {
+        html += "<tr>";
+        for (let c = 0; c < Math.min(8, Math.max(1, cols)); c++) {
+          html += r === 0 ? `<th>عنوان ${c + 1}</th>` : `<td>مقدار</td>`;
+        }
+        html += "</tr>";
+      }
+      html += "</tbody></table><p></p>";
+      execFmt("insertHTML", html);
+    }
+
+    function saveCurrentArticle() {
+      const canvas = document.getElementById("wordCanvas");
+      if (editorLang === "fa") draftBodyFa = canvas.innerHTML;
+      else draftBodyEn = canvas.innerHTML;
+
+      const obj = {
+        id: activeArticleId || "art-" + Date.now(),
+        published: document.getElementById("artPublished").checked,
+        date: document.getElementById("artDate").value,
+        category_fa: document.getElementById("artCatFa").value.trim(),
+        category_en: document.getElementById("artCatEn").value.trim(),
+        title_fa: document.getElementById("artTitleFa").value.trim() || "مطلب جدید",
+        title_en: document.getElementById("artTitleEn").value.trim() || "New Article",
+        excerpt_fa: document.getElementById("artExcFa").value.trim(),
+        excerpt_en: document.getElementById("artExcEn").value.trim(),
+        image: document.getElementById("artImg").value.trim(),
+        body_fa: draftBodyFa,
+        body_en: draftBodyEn
+      };
+      const idx = CMS.articles.findIndex((x) => x.id === obj.id);
+      if (idx >= 0) CMS.articles[idx] = obj; else CMS.articles.unshift(obj);
+      saveLocalDraft();
+      renderArticlesList();
+      showToast("✅ مطلب ذخیره شد! برای نمایش روی سایت دکمه سبز «انتشار آنی» را بزنید.");
+    }
+
+    function deleteArticle(id) {
+      if (!confirm("این مطلب حذف شود؟")) return;
+      CMS.articles = CMS.articles.filter((x) => x.id !== id);
+      saveLocalDraft();
+      renderArticlesList();
+      if (CMS.articles.length) editArticle(CMS.articles[0].id); else newArticle();
+    }
+
+    /* ==================== SLIDES & MENUS EDITORS ==================== */
+    function renderSlidesEditor() {
+      document.getElementById("cfgSliderMs").value = CMS.sliderIntervalMs || 10000;
+      document.getElementById("cfgRelFa").value = CMS.releaseBadge_fa || "";
+      document.getElementById("cfgRelEn").value = CMS.releaseBadge_en || "";
+
+      document.getElementById("slidesEditorList").innerHTML = CMS.slides.map((s, i) => `
+        <div class="card" style="background:var(--input);">
+          <div class="card-title">
+            <span>اسلاید شماره ${i + 1}</span>
+            <button class="btn btn-sm btn-danger" onclick="removeSlide(${i})">🗑️ حذف اسلاید</button>
+          </div>
+          <div class="grid-2">
+            <div class="field"><label>برچسب بالای تیتر (فارسی):</label><input class="input" value="${esc(s.badge_fa)}" onchange="CMS.slides[${i}].badge_fa=this.value;saveLocalDraft();" /></div>
+            <div class="field"><label>Badge (English):</label><input class="input" dir="ltr" value="${esc(s.badge_en)}" onchange="CMS.slides[${i}].badge_en=this.value;saveLocalDraft();" /></div>
+          </div>
+          <div class="grid-2">
+            <div class="field"><label>تیتر اصلی (فارسی):</label><input class="input" value="${esc(s.title_fa)}" onchange="CMS.slides[${i}].title_fa=this.value;saveLocalDraft();" /></div>
+            <div class="field"><label>Main Title (English):</label><input class="input" dir="ltr" value="${esc(s.title_en)}" onchange="CMS.slides[${i}].title_en=this.value;saveLocalDraft();" /></div>
+          </div>
+          <div class="grid-2">
+            <div class="field"><label>توضیحات تبلیغاتی (فارسی):</label><textarea onchange="CMS.slides[${i}].desc_fa=this.value;saveLocalDraft();">${esc(s.desc_fa)}</textarea></div>
+            <div class="field"><label>Description (English):</label><textarea dir="ltr" onchange="CMS.slides[${i}].desc_en=this.value;saveLocalDraft();">${esc(s.desc_en)}</textarea></div>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function addSlide() {
+      CMS.slides.push({
+        id: "s-" + Date.now(),
+        badge_fa: "✨ پیشنهاد ویژه نوسان یار",
+        badge_en: "✨ Vectora Special Feature",
+        title_fa: "عنوان اسلاید جدید",
+        title_en: "New Slide Headline",
+        desc_fa: "توضیحات جذاب اسلاید جدید را اینجا بنویسید...",
+        desc_en: "Write your compelling slide copy here...",
+        cta1_fa: "🎯 شروع رایگان",
+        cta1_en: "🎯 Start Free",
+        cta1_href: "#simulator",
+        cta2_fa: "⬇️ دانلودها",
+        cta2_en: "⬇️ Downloads",
+        cta2_href: "#downloads",
+        accent: "cyan",
+        stat1_label_fa: "پوشش بازار",
+        stat1_label_en: "Market Coverage",
+        stat1_val: "+260 Coins",
+        stat2_label_fa: "تحلیل هوشمند",
+        stat2_label_en: "Smart Analysis",
+        stat2_val: "5-Method"
+      });
+      saveLocalDraft();
+      renderSlidesEditor();
+    }
+
+    function removeSlide(idx) {
+      if (CMS.slides.length <= 1) return showToast("حداقل یک اسلاید باید وجود داشته باشد.", true);
+      CMS.slides.splice(idx, 1);
+      saveLocalDraft();
+      renderSlidesEditor();
+    }
+
+    function renderMenusEditor() {
+      document.getElementById("menusEditorList").innerHTML = CMS.menus.map((m, i) => `
+        <div class="item-row">
+          <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;flex:1;min-width:260px;">
+            <input class="input" value="${esc(m.label_fa)}" placeholder="عنوان فارسی" onchange="CMS.menus[${i}].label_fa=this.value;saveLocalDraft();" />
+            <input class="input" dir="ltr" value="${esc(m.label_en)}" placeholder="English Label" onchange="CMS.menus[${i}].label_en=this.value;saveLocalDraft();" />
+            <input class="input" dir="ltr" value="${esc(m.href)}" placeholder="#section یا https://..." onchange="CMS.menus[${i}].href=this.value;saveLocalDraft();" />
+          </div>
+          <div style="display:flex;gap:5px;">
+            <button class="btn btn-sm" onclick="moveMenu(${i}, -1)">↑</button>
+            <button class="btn btn-sm" onclick="moveMenu(${i}, 1)">↓</button>
+            <button class="btn btn-sm btn-danger" onclick="CMS.menus.splice(${i},1);saveLocalDraft();renderMenusEditor();">✕</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function addMenu() {
+      CMS.menus.push({ id: "m-" + Date.now(), label_fa: "منوی جدید", label_en: "New Menu", href: "#articles" });
+      saveLocalDraft();
+      renderMenusEditor();
+    }
+
+    function moveMenu(i, d) {
+      const ni = i + d;
+      if (ni < 0 || ni >= CMS.menus.length) return;
+      [CMS.menus[i], CMS.menus[ni]] = [CMS.menus[ni], CMS.menus[i]];
+      saveLocalDraft();
+      renderMenusEditor();
+    }
+
+    /* ==================== COMMERCE & PRICING ==================== */
+    function renderCommerceEditor() {
+      document.getElementById("cfgBazaarUrl").value = CMS.downloads.bazaarUrl || "";
+      document.getElementById("cfgWinUrl").value = CMS.downloads.windowsUrl || "";
+      document.getElementById("cfgPayTitleFa").value = CMS.paymentPendingTitle_fa || "";
+      document.getElementById("cfgPayTitleEn").value = CMS.paymentPendingTitle_en || "";
+      document.getElementById("cfgPayMsgFa").value = CMS.paymentPendingMsg_fa || "";
+      document.getElementById("cfgPayMsgEn").value = CMS.paymentPendingMsg_en || "";
+
+      document.getElementById("pricingEditorList").innerHTML = CMS.pricing.map((p, i) => `
+        <div class="item-row">
+          <div style="display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:8px;flex:1;">
+            <input class="input" value="${esc(p.name_fa)}" onchange="CMS.pricing[${i}].name_fa=this.value;saveLocalDraft();" />
+            <input class="input" dir="ltr" value="${esc(p.name_en)}" onchange="CMS.pricing[${i}].name_en=this.value;saveLocalDraft();" />
+            <input class="input" value="${esc(p.price_fa)}" onchange="CMS.pricing[${i}].price_fa=this.value;saveLocalDraft();" />
+            <input class="input" dir="ltr" value="${esc(p.price_en)}" onchange="CMS.pricing[${i}].price_en=this.value;saveLocalDraft();" />
+          </div>
+        </div>
+      `).join("");
+    }
+
+    /* ==================== MEDIA & FILE UPLOADER ==================== */
+    async function handleFilesSelected(files) {
+      const gh = getGhConfig();
+      for (const file of files) {
+        const cleanName = Date.now() + "_" + file.name.replace(/[^a-zA-Z0-9._-]/g, "_");
+        const isImg = file.type.startsWith("image/");
+        const b64Full = await readFileAsDataUrl(file);
+        const rawB64 = b64Full.split(",")[1];
+        let finalUrl = b64Full;
+
+        if (gh && gh.owner && gh.repo && gh.token) {
+          showToast(`⏳ در حال آپلود ${file.name} به گیت‌هاب...`);
+          const ok = await githubPutFile(gh, `uploads/${cleanName}`, rawB64, `Upload media ${cleanName}`, true);
+          if (ok) {
+            finalUrl = `uploads/${cleanName}`;
+            showToast(`✅ فایل ${file.name} با موفقیت در سایت آپلود شد!`);
+          }
+        } else if (file.size > 350000) {
+          showToast("⚠️ برای آپلود فایل‌های بالای ۳۵۰ کیلوبایت، ابتدا در تب «اتصال گیت‌هاب» توکن را ثبت کنید.", true);
+        }
+
+        CMS.media.unshift({ name: cleanName, origName: file.name, type: isImg ? "image" : "file", url: finalUrl, date: new Date().toLocaleDateString("fa-IR") });
+      }
+      saveLocalDraft();
+      renderMediaGrid();
+    }
+
+    function readFileAsDataUrl(file) {
+      return new Promise((resolve, reject) => {
+        const r = new FileReader();
+        r.onload = () => resolve(r.result);
+        r.onerror = reject;
+        r.readAsDataURL(file);
+      });
+    }
+
+    function renderMediaGrid() {
+      const wrap = document.getElementById("mediaGrid");
+      if (!CMS.media.length) {
+        wrap.innerHTML = `<div style="color:var(--muted);font-size:13px;">هنوز عکس یا فایلی آپلود نشده است.</div>`;
+        return;
+      }
+      wrap.innerHTML = CMS.media.map((m, i) => `
+        <div class="media-item">
+          <div class="media-preview">${m.type === "image" ? `<img src="${m.url.startsWith("data:") ? m.url : "../" + m.url}" />` : "📎"}</div>
+          <div style="font-size:11.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;" title="${esc(m.origName)}">${esc(m.origName)}</div>
+          <div style="display:flex;gap:5px;flex-wrap:wrap;">
+            <button class="btn btn-sm btn-cyan" onclick="copyText('${esc(m.url)}')">📋 کپی لینک</button>
+            ${m.type === "image" ? `<button class="btn btn-sm" onclick="useMediaInEditor('${esc(m.url)}')">➕ درج در مقاله</button>` : ""}
+            <button class="btn btn-sm btn-danger" onclick="CMS.media.splice(${i},1);saveLocalDraft();renderMediaGrid();">✕</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function copyText(txt) {
+      navigator.clipboard.writeText(txt);
+      showToast("✅ لینک فایل کپی شد.");
+    }
+
+    function useMediaInEditor(url) {
+      document.getElementById("artImg").value = url;
+      openTab("articles");
+      showToast("✅ به‌عنوان تصویر شاخص مقاله قرار گرفت (همچنین می‌توانید با دکمه درج عکس داخل متن بگذارید).");
+    }
+
+    /* ==================== GITHUB DIRECT PUBLISH API ==================== */
+    function getGhConfig() {
+      return JSON.parse(localStorage.getItem(GH_KEY) || "null");
+    }
+
+    function loadGithubConfigToUI() {
+      const gh = getGhConfig();
+      const badge = document.getElementById("ghBadge");
+      if (gh && gh.owner && gh.repo && gh.token) {
+        document.getElementById("ghOwner").value = gh.owner;
+        document.getElementById("ghRepo").value = gh.repo;
+        document.getElementById("ghBranch").value = gh.branch || "main";
+        document.getElementById("ghToken").value = gh.token;
+        badge.textContent = `🟢 متصل به گیت‌هاب (${gh.repo})`;
+        badge.className = "badge";
+      } else {
+        badge.textContent = "🟡 حالت پیش‌نویس محلی";
+        badge.className = "badge warn";
+      }
+    }
+
+    async function saveGithubConfig() {
+      const cfg = {
+        owner: document.getElementById("ghOwner").value.trim(),
+        repo: document.getElementById("ghRepo").value.trim(),
+        branch: document.getElementById("ghBranch").value.trim() || "main",
+        token: document.getElementById("ghToken").value.trim()
+      };
+      if (!cfg.owner || !cfg.repo || !cfg.token) return showToast("لطفاً همه فیلدهای گیت‌هاب را کامل کنید.", true);
+      const res = await fetch(`https://api.github.com/repos/${cfg.owner}/${cfg.repo}`, {
+        headers: { Authorization: `Bearer ${cfg.token}`, Accept: "application/vnd.github+json" }
+      });
+      if (!res.ok) return showToast("❌ خطا در اتصال به مخزن! نام مخزن یا توکن را بررسی کنید.", true);
+      localStorage.setItem(GH_KEY, JSON.stringify(cfg));
+      loadGithubConfigToUI();
+      showToast("✅ اتصال به گیت‌هاب با موفقیت تایید و ذخیره شد!");
+    }
+
+    function clearGithubConfig() {
+      localStorage.removeItem(GH_KEY);
+      document.getElementById("ghToken").value = "";
+      loadGithubConfigToUI();
+      showToast("توکن از مرورگر پاک شد.");
+    }
+
+    async function githubPutFile(gh, path, contentOrB64, message, isAlreadyBase64 = false) {
+      const apiBase = `https://api.github.com/repos/${gh.owner}/${gh.repo}/contents/${path}`;
+      const headers = { Authorization: `Bearer ${gh.token}`, Accept: "application/vnd.github+json", "Content-Type": "application/json" };
+      let sha = undefined;
+      try {
+        const getRes = await fetch(`${apiBase}?ref=${gh.branch}`, { headers });
+        if (getRes.ok) { const j = await getRes.json(); sha = j.sha; }
+      } catch (e) {}
+
+      const b64 = isAlreadyBase64 ? contentOrB64 : btoa(unescape(encodeURIComponent(contentOrB64)));
+      const putRes = await fetch(apiBase, {
+        method: "PUT",
+        headers,
+        body: JSON.stringify({ message, content: b64, branch: gh.branch, sha })
+      });
+      return putRes.ok;
+    }
+
+    function buildDynamicSitemapXml() {
+      const today = new Date().toISOString().slice(0, 10);
+      const urls = [
+        { loc: "https://navasancar.ir/", lastmod: today, freq: "daily", prio: "1.0" }
+      ];
+      (CMS.articles || []).filter((a) => a.published !== false).forEach((a) => {
+        urls.push({
+          loc: `https://navasancar.ir/?article=${encodeURIComponent(a.id)}`,
+          lastmod: a.date || today,
+          freq: "weekly",
+          prio: "0.8"
+        });
+      });
+      const items = urls.map((u) => `  <url>\n    <loc>${u.loc}</loc>\n    <lastmod>${u.lastmod}</lastmod>\n    <changefreq>${u.freq}</changefreq>\n    <priority>${u.prio}</priority>\n  </url>`).join("\n");
+      return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${items}\n</urlset>\n`;
+    }
+
+    function pingSearchEngines(sitemapXmlStr) {
+      try {
+        const locs = Array.from(sitemapXmlStr.matchAll(/<loc>([^<]+)<\/loc>/g)).map((m) => m[1]);
+        // Non-blocking IndexNow / Search Engine discovery ping
+        fetch("https://api.indexnow.org/indexnow", {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ host: "navasancar.ir", key: "navasancar2026seo", urlList: locs })
+        }).catch(() => {});
+      } catch (e) {}
+    }
+
+    function downloadSitemapXml() {
+      const xml = buildDynamicSitemapXml();
+      const blob = new Blob([xml], { type: "application/xml;charset=utf-8" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "sitemap.xml";
+      a.click();
+      showToast("📥 فایل sitemap.xml به‌روزرسانی‌شده دانلود شد.");
+    }
+
+    async function publishSitemapOnly() {
+      const gh = getGhConfig();
+      if (!gh || !gh.token) {
+        openTab("github");
+        return showToast("ابتدا اتصال گیت‌هاب را تنظیم کنید.", true);
+      }
+      const xml = buildDynamicSitemapXml();
+      showToast("⏳ در حال به‌روزرسانی sitemap.xml و اطلاع‌رسانی به موتورهای جستجو...");
+      const ok = await githubPutFile(gh, "sitemap.xml", xml, "Auto-update sitemap.xml via Vectora CMS");
+      if (ok) {
+        pingSearchEngines(xml);
+        showToast("✅ نقشه سایت (sitemap.xml) با لینک همه مقالات منتشر و به موتورهای جستجو ارسال شد!");
+      } else {
+        showToast("❌ خطا در به‌روزرسانی sitemap.xml روی گیت‌هاب.", true);
+      }
+    }
+
+    async function publishToGithub() {
+      saveLocalDraft();
+      const gh = getGhConfig();
+      if (!gh || !gh.token) {
+        openTab("github");
+        return showToast("ابتدا اتصال گیت‌هاب را تنظیم کنید (یا با «دانلود JSON» فایل را دستی آپلود نمایید).", true);
+      }
+      showToast("⏳ در حال انتشار تغییرات و به‌روزرسانی خودکار Sitemap روی navasancar.ir...");
+      const ok = await githubPutFile(gh, "data/site-content.json", JSON.stringify(CMS, null, 2), "CMS Update via Vectora Admin Panel");
+      if (ok) {
+        const xml = buildDynamicSitemapXml();
+        await githubPutFile(gh, "sitemap.xml", xml, "Auto-sync sitemap.xml via Vectora CMS");
+        pingSearchEngines(xml);
+        showToast("🚀 عالی! محتوای سایت و sitemap.xml هم‌زمان منتشر و به موتورهای جستجو ارسال شدند.");
+      } else {
+        showToast("❌ خطا در انتشار روی گیت‌هاب! دسترسی Contents: Read and write توکن را چک کنید.", true);
+      }
+    }
+
+    function downloadContentJson() {
+      saveLocalDraft();
+      const blob = new Blob([JSON.stringify(CMS, null, 2)], { type: "application/json;charset=utf-8" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "site-content.json";
+      a.click();
+      showToast("💾 فایل site-content.json دانلود شد (در پوشه data/ مخزن گیت‌هاب جایگزین کنید).");
+    }
+
+    /* ==================== SECURITY & GOOGLE AUTHENTICATOR ==================== */
+    async function loadSecurityToUI() {
+      const auth = await getAuthConfig();
+      document.getElementById("secNewUser").value = auth.username;
+      const badge = document.getElementById("totpStatusBadge");
+      const disBtn = document.getElementById("btnDisableTotp");
+      if (auth.totpEnabled) {
+        badge.textContent = "🟢 فعال و قفل‌شده";
+        badge.className = "badge";
+        disBtn.classList.remove("hidden");
+      } else {
+        badge.textContent = "🟡 غیرفعال";
+        badge.className = "badge warn";
+        disBtn.classList.add("hidden");
+      }
+    }
+
+    async function updateCredentials() {
+      const u = document.getElementById("secNewUser").value.trim();
+      const p = document.getElementById("secNewPass").value;
+      const strong = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[^A-Za-z0-9]).{8,}$/.test(p);
+      if (u.length < 4) return showToast("نام کاربری باید حداقل ۴ کاراکتر باشد.", true);
+      if (!strong) return showToast("❌ رمز عبور باید ترکیبی (حداقل ۸ کاراکتر شامل حرف بزرگ، کوچک، عدد و نماد مثل @ یا #) باشد.", true);
+      const auth = await getAuthConfig();
+      auth.username = u;
+      auth.passHash = await sha256Hex(p);
+      auth.isDefault = false;
+      localStorage.setItem(AUTH_KEY, JSON.stringify(auth));
+      document.getElementById("secNewPass").value = "";
+      showToast("✅ نام کاربری و رمز عبور ترکیبی با موفقیت تغییر کرد!");
+    }
+
+    function initTotpSetup() {
+      pendingTotpSecret = generateBase32Secret(26);
+      const uri = `otpauth://totp/Navasancar:Admin?secret=${pendingTotpSecret}&issuer=Navasancar`;
+      document.getElementById("totpSecretDisplay").textContent = pendingTotpSecret;
+      document.getElementById("totpSetupBox").classList.remove("hidden");
+      renderQrV5L(document.getElementById("qrCanvas"), uri);
+    }
+
+    async function confirmEnableTotp() {
+      const code = document.getElementById("totpVerifyInput").value.trim();
+      const ok = await verifyTotp(pendingTotpSecret, code);
+      if (!ok) return showToast("❌ کد ۶ رقمی اشتباه است؛ زمان گوشی را چک کرده و کد جدید را بزنید.", true);
+      const auth = await getAuthConfig();
+      auth.totpEnabled = true;
+      auth.totpSecret = pendingTotpSecret;
+      localStorage.setItem(AUTH_KEY, JSON.stringify(auth));
+      document.getElementById("totpSetupBox").classList.add("hidden");
+      await loadSecurityToUI();
+      showToast("🔐 ورود دومرحله‌ای Google Authenticator با موفقیت فعال شد!");
+    }
+
+    async function disableTotp() {
+      if (!confirm("ورود دومرحله‌ای Google Authenticator غیرفعال شود؟")) return;
+      const auth = await getAuthConfig();
+      auth.totpEnabled = false;
+      auth.totpSecret = "";
+      localStorage.setItem(AUTH_KEY, JSON.stringify(auth));
+      await loadSecurityToUI();
+      showToast("ورود دومرحله‌ای غیرفعال شد.");
+    }
+
+    function esc(s) {
+      return String(s || "").replace(/[&<>"']/g, (m) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
+    }
+
+    window.addEventListener("DOMContentLoaded", initLoginGate);
+  </script>
+</body>
+</html>
