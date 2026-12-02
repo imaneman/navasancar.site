@@ -1000,6 +1000,265 @@
       gap: 16px;
     }
 
+    
+    /* ==================== FLOATING AI ASSISTANT WIDGET ==================== */
+    .ai-launcher {
+      position: fixed;
+      bottom: 22px;
+      left: 22px;
+      z-index: 95;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 11px 16px;
+      border-radius: 99px;
+      border: 1px solid rgba(34, 211, 238, 0.55);
+      background: linear-gradient(135deg, #0d1d3a, #102a52);
+      color: #f8fafc;
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.55), 0 0 22px rgba(6, 182, 212, 0.3);
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    html[dir="ltr"] .ai-launcher {
+      left: auto;
+      right: 22px;
+    }
+
+    .ai-launcher:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.65), 0 0 28px rgba(34, 211, 238, 0.45);
+    }
+
+    .ai-avatar-badge {
+      position: relative;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--cyan), var(--orange));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      flex-shrink: 0;
+    }
+
+    .ai-online-dot {
+      position: absolute;
+      bottom: 0;
+      right: 0;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #10b981;
+      border: 2px solid #0d1d3a;
+    }
+
+    .ai-chat-window {
+      position: fixed;
+      bottom: 84px;
+      left: 22px;
+      z-index: 100;
+      width: 390px;
+      max-width: calc(100vw - 28px);
+      height: 550px;
+      max-height: calc(100vh - 110px);
+      border-radius: 22px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-glow);
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.68);
+      display: none;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    html[dir="ltr"] .ai-chat-window {
+      left: auto;
+      right: 22px;
+    }
+
+    .ai-chat-window.open {
+      display: flex;
+    }
+
+    .ai-chat-header {
+      padding: 14px 16px;
+      background: linear-gradient(135deg, #0b1c38, #132d56);
+      border-bottom: 1px solid rgba(34, 211, 238, 0.3);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      color: #f8fafc;
+    }
+
+    .ai-header-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(255, 255, 255, 0.08);
+      color: #f8fafc;
+      font-size: 14px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .ai-header-btn:hover {
+      background: rgba(34, 211, 238, 0.24);
+    }
+
+    .ai-messages {
+      flex: 1;
+      padding: 14px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      background: var(--bg-main);
+    }
+
+    .ai-msg-row {
+      display: flex;
+      flex-direction: column;
+      max-width: 88%;
+      gap: 4px;
+    }
+
+    .ai-msg-row.bot {
+      align-self: flex-start;
+    }
+
+    .ai-msg-row.user {
+      align-self: flex-end;
+    }
+
+    .ai-bubble {
+      padding: 11px 14px;
+      border-radius: 16px;
+      font-size: 13px;
+      line-height: 1.8;
+      word-break: break-word;
+    }
+
+    .ai-msg-row.bot .ai-bubble {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      border-start-start-radius: 4px;
+    }
+
+    .ai-msg-row.user .ai-bubble {
+      background: linear-gradient(135deg, var(--orange), #fb923c);
+      color: #ffffff;
+      font-weight: 600;
+      border-start-end-radius: 4px;
+    }
+
+    .ai-bubble ul, .ai-bubble ol {
+      padding-inline-start: 18px;
+      margin: 6px 0;
+    }
+
+    .ai-msg-meta {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 10.5px;
+      color: var(--text-muted);
+      padding: 0 4px;
+    }
+
+    .ai-mini-act {
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      cursor: pointer;
+      font-size: 12px;
+      padding: 1px 4px;
+    }
+
+    .ai-mini-act:hover {
+      color: var(--cyan-bright);
+    }
+
+    .ai-quick-chips {
+      display: flex;
+      gap: 6px;
+      padding: 8px 12px;
+      overflow-x: auto;
+      background: var(--bg-surface);
+      border-top: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+
+    .ai-chip {
+      padding: 5px 11px;
+      border-radius: 99px;
+      border: 1px solid var(--border-glow);
+      background: rgba(6, 182, 212, 0.1);
+      color: var(--cyan-bright);
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 700;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+
+    .ai-chip:hover {
+      background: rgba(6, 182, 212, 0.22);
+    }
+
+    .ai-input-bar {
+      padding: 10px 12px;
+      background: var(--bg-surface);
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .ai-input {
+      flex: 1;
+      height: 40px;
+      padding: 0 13px;
+      border-radius: 99px;
+      border: 1px solid var(--border);
+      background: var(--bg-input);
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 13px;
+      outline: none;
+    }
+
+    .ai-input:focus {
+      border-color: var(--cyan-bright);
+    }
+
+    .ai-send-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: none;
+      background: linear-gradient(135deg, var(--cyan), #0284c7);
+      color: #fff;
+      font-size: 16px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .ai-send-btn:hover {
+      opacity: 0.92;
+    }
+
     /* ==================== MOBILE RESPONSIVE ==================== */
     @media (max-width: 980px) {
       .nav-links { display: none; }
@@ -1470,6 +1729,38 @@
     </div>
   </div>
 
+
+  <!-- ==================== FLOATING AI ASSISTANT WIDGET ==================== -->
+  <button id="aiLauncherBtn" class="ai-launcher" onclick="toggleAiChat()" aria-label="AI Assistant">
+    <span class="ai-avatar-badge">🤖<span class="ai-online-dot"></span></span>
+    <span id="aiLauncherLabel">دستیار هوش مصنوعی نوسان یار</span>
+  </button>
+
+  <div id="aiChatWindow" class="ai-chat-window" role="dialog" aria-label="Vectora AI Assistant">
+    <div class="ai-chat-header">
+      <div style="display:flex;align-items:center;gap:10px;min-width:0;">
+        <span class="ai-avatar-badge">🤖<span class="ai-online-dot"></span></span>
+        <div style="min-width:0;">
+          <div id="aiHeaderTitle" style="font-size:14px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">دستیار هوش مصنوعی نوسان یار</div>
+          <div id="aiHeaderSub" style="font-size:11px;color:#93c5fd;">پاسخگویی آنی درباره امکانات، سبدچینی و کارمزد</div>
+        </div>
+      </div>
+      <div style="display:flex;align-items:center;gap:6px;flex-shrink:0;">
+        <button class="ai-header-btn" onclick="resetAiChat()" title="شروع گفتگوی جدید / Reset">↻</button>
+        <button class="ai-header-btn" onclick="toggleAiChat()" title="بستن / Close">✕</button>
+      </div>
+    </div>
+
+    <div id="aiMessagesBox" class="ai-messages"></div>
+
+    <div id="aiQuickChips" class="ai-quick-chips"></div>
+
+    <form class="ai-input-bar" onsubmit="handleAiFormSubmit(event)">
+      <input id="aiUserInput" class="ai-input" type="text" autocomplete="off" placeholder="سؤال خود را درباره نوسان یار بنویسید..." />
+      <button type="submit" class="ai-send-btn" aria-label="Send">➤</button>
+    </form>
+  </div>
+
   <script>
     /* ==================== 100% BILINGUAL DICTIONARY ==================== */
     const I18N = {
@@ -1835,6 +2126,7 @@
       renderPricing();
       renderArticles();
       runSimulator();
+      syncAiWidgetLanguage();
     }
 
     /* ==================== DYNAMIC MENUS ==================== */
@@ -2231,6 +2523,306 @@
       const bodyHtml = isEn ? (a.body_en || a.body_fa) : a.body_fa;
       document.getElementById("artModalBody").innerHTML = imgHtml + (bodyHtml || "");
       openModal("modalArticle");
+    }
+
+    
+    /* ==================== SMART AI ASSISTANT ENGINE (BILINGUAL) ==================== */
+    let aiChatHistory = [];
+
+    const AI_KB_FA = [
+      {
+        keys: ["سبد", "چیدمان", "بودجه", "سرمایه", "روزانه", "هفتگی", "ماهانه", "سپر", "تتر", "پرتفوی"],
+        answer: `<strong>نحوه کار سبدچینی هوشمند نوسان یار (Vectora):</strong>
+        <ol>
+          <li>مبلغ سرمایه‌گذاری و بازه زمانی دلخواه (<strong>روزانه، هفتگی، یک‌ماهه، سه‌ماهه یا ۱۲ ماهه</strong>) را وارد می‌کنید.</li>
+          <li>موتور تحلیلی بر اساس بودجه شما تعداد بهینه رمزارزها (۲ تا ۶ ارز برتر از میان +۲۶۰ رمزارز) را انتخاب کرده و <strong>۱۰٪ تا ۲۰٪ سپر نقدینگی تتر (USDT)</strong> برای شکار اصلاح‌ها کنار می‌گذارد.</li>
+          <li>در نسخه اپلیکیشن، نقاط دقیق <strong>ورود، حد سود (TP1/TP2) و حد ضرر</strong> هر ارز نمایش داده می‌شود.</li>
+        </ol>
+        می‌توانید همین الان در بخش <a href="#simulator" onclick="toggleAiChat()" style="color:var(--cyan-bright);text-decoration:underline;">شبیه‌ساز هوشمند سبد</a> آن را رایگان تست کنید.`
+      },
+      {
+        keys: ["۵ روش", "پنج روش", "تحلیل", "پرایس", "کلاسیک", "اسمارت", "بک تست", "ict", "smc", "rtm", "همگرایی"],
+        answer: `<strong>موتور تحلیل هم‌زمان ۵ سبک در نوسان یار:</strong>
+        هر رمزارز به‌طور هم‌زمان با ۵ مکتب معتبر جهانی بررسی می‌شود:
+        <ul>
+          <li><strong>تحلیل کلاسیک:</strong> روندها، الگوهای هندسی و اندیکاتورها</li>
+          <li><strong>پرایس‌اکشن (Price Action):</strong> رفتار کندل‌ها و نواحی عرضه و تقاضا</li>
+          <li><strong>ICT و اسمارت‌مانی (SMC):</strong> نقدینگی، Order Block و ردپای پول هوشمند</li>
+          <li><strong>سبک RTM:</strong> نواحی تصمیم‌گیری و برگشت قیمت</li>
+        </ul>
+        در نهایت <strong>نمودار رادار ۵ ضلعی</strong> و <strong>آمار بک‌تست تاریخی</strong> میزان همگرایی و احتمال موفقیت معامله را نشان می‌دهد.`
+      },
+      {
+        keys: ["کارمزد", "ماشین حساب", "سر به سر", "سود خالص", "صرافی", "محاسبه"],
+        answer: `<strong>محاسبه سود خالص واقعی و نقطه سر به سر:</strong>
+        بسیاری از معامله‌گران فراموش می‌کنند که کارمزد هم هنگام خرید و هم هنگام فروش کسر می‌شود. در <a href="#calculator" onclick="toggleAiChat()" style="color:var(--cyan-bright);text-decoration:underline;">ماشین‌حساب سود خالص ترید</a> همین سایت (و درون اپلیکیشن)، نرخ کارمزد صرافی ایرانی (۰.۲٪) یا بین‌المللی (۰.۱٪) به‌صورت رفت‌وبرگشت محاسبه شده و <strong>سود خالص واقعی</strong> و <strong>قیمت دقیق سر به سر</strong> را نشان می‌دهد.`
+      },
+      {
+        keys: ["اندروید", "موبایل", "کافه بازار", "بازار", "نصب", "دانلود", "گوشی"],
+        answer: `<strong>دریافت نسخه اندروید نوسان یار (نسخه ۹.۱):</strong>
+        <ol>
+          <li>از بخش <a href="#downloads" onclick="toggleAiChat()" style="color:var(--cyan-bright);text-decoration:underline;">مرکز دانلود رسمی</a> روی دکمه <strong>«دانلود و نصب از کافه‌بازار»</strong> کلیک کنید.</li>
+          <li>پس از نصب، بلافاصله <strong>۳ روز اشتراک رایگان کامل</strong> برای دسترسی به تمام امکانات و تحلیل‌های ۵-روشی فعال می‌شود.</li>
+          <li>پس از پایان ۳ روز نیز بخش <strong>تحلیل و سبدچینی ۱۲ ماهه برای همیشه رایگان</strong> باقی می‌ماند.</li>
+        </ol>`
+      },
+      {
+        keys: ["ویندوز", "دسکتاپ", "کامپیوتر", "لپ تاپ", "لایسنس", "درگاه", "پرداخت", "اینماد"],
+        answer: `<strong>نسخه دسکتاپ ویندوز و وضعیت درگاه پرداخت:</strong>
+        <ul>
+          <li>نسخه ویندوز ۱۰ و ۱۱ نوسان یار دارای محیط عریض حرفه‌ای، دیده‌بان زنده کنار صفحه و ابزارهای رسم تکنیکال است.</li>
+          <li>در حال حاضر مراحل نهایی اتصال به درگاه بانکی و اخذ <strong>اینماد (eNAMAD)</strong> در حال تکمیل است و به محض فعال‌سازی، امکان خرید آنلاین لایسنس در بخش <a href="#pricing" onclick="toggleAiChat()" style="color:var(--cyan-bright);text-decoration:underline;">تعرفه‌ها و لایسنس</a> باز می‌شود.</li>
+        </ul>`
+      },
+      {
+        keys: ["امنیت", "کیف پول", "کلید", "صرافی", "هک", "اطمینان", "قانونی", "ریسک"],
+        answer: `<strong>امنیت ۱۰۰٪ و عدم نیاز به دسترسی کیف‌پول:</strong>
+        نوسان یار یک سامانه <strong>۱۰۰٪ فقط-خواندنی (Read-Only)</strong> است:
+        <ul>
+          <li>هرگز درخواست کلید خصوصی کیف‌پول، رمز صرافی یا دسترسی برداشت وجه نمی‌کند.</li>
+          <li>رادار ریسک و اخبار کلان به‌صورت لحظه‌ای شاخص ترس و طمع و ریسک خاستگاه رمزارزها را رصد می‌کند تا در نوسانات شدید هشدار دهد.</li>
+        </ul>`
+      },
+      {
+        keys: ["قیمت", "تعرفه", "هزینه", "اشتراک", "رایگان", "خرید"],
+        answer: `<strong>پلن‌های اشتراک نوسان یار:</strong>
+        <ul>
+          <li><strong>۳ روز اول پس از نصب:</strong> کاملاً رایگان با دسترسی به همه امکانات.</li>
+          <li><strong>بازه ۱۲ ماهه:</strong> رایگان همیشگی برای تمام کاربران.</li>
+          <li><strong>اشتراک‌های حرفه‌ای:</strong> ۱ ماهه (۸۹۰ هزار تومان)، ۳ ماهه (۲ میلیون تومان)، ۶ ماهه (۳.۵ میلیون تومان) و ۱۲ ماهه (۶ میلیون تومان).</li>
+        </ul>`
+      },
+      {
+        keys: ["چارت", "نمودار", "اندیکاتور", "فیبوناچی", "تتر", "قیمت لحظه"],
+        answer: `<strong>امکانات نمودار و پایش زنده بازار:</strong>
+        در نوسان یار قیمت بیش از <strong>۲۶۰ رمزارز معتبر</strong> و نرخ لحظه‌ای تتر هر ۳۰ ثانیه به‌روزرسانی می‌شود و می‌توانید از چارت کندلی زنده، اندیکاتورهای EMA و بولینگر و ابزارهای رسم خط روند و فیبوناچی استفاده کنید.`
+      }
+    ];
+
+    const AI_KB_EN = [
+      {
+        keys: ["portfolio", "budget", "capital", "daily", "weekly", "monthly", "usdt", "shield", "allocate"],
+        answer: `<strong>How Vectora's Smart Portfolio Engine Works:</strong>
+        <ol>
+          <li>Enter your investment capital and preferred timeframe (<strong>Daily, Weekly, Monthly, Quarterly, or 12-Month</strong>).</li>
+          <li>The engine selects the optimal number of top cryptocurrencies (2–6 assets out of 260+) and reserves a <strong>10%–20% USDT liquidity shield</strong> for dip protection.</li>
+          <li>In the app, you get exact <strong>Entry zones, TP1/TP2 targets, and Stop-Loss levels</strong>.</li>
+        </ol>
+        Try it live in our <a href="#simulator" onclick="toggleAiChat()" style="color:var(--cyan-bright);text-decoration:underline;">Smart Portfolio Simulator</a>.`
+      },
+      {
+        keys: ["5-method", "five", "method", "analysis", "ict", "smc", "rtm", "price action", "classic", "backtest"],
+        answer: `<strong>Simultaneous 5-Method Technical Analysis:</strong>
+        Every coin is evaluated across 5 global methodologies at once: <strong>Classic TA, Price Action, ICT, Smart Money Concepts (SMC), and RTM</strong>, visualized on a 5-axis convergence radar alongside historical backtest win-rates.`
+      },
+      {
+        keys: ["fee", "calculator", "break-even", "net profit", "exchange"],
+        answer: `<strong>True Net Profit & Break-Even Calculator:</strong>
+        Use our <a href="#calculator" onclick="toggleAiChat()" style="color:var(--cyan-bright);text-decoration:underline;">Net Trade Profit Calculator</a> to deduct round-trip exchange fees (Buy + Sell) and find your true net return and exact break-even exit price before entering a trade.`
+      },
+      {
+        keys: ["android", "mobile", "cafebazaar", "download", "install", "app"],
+        answer: `<strong>Vectora Android Edition (v9.1):</strong>
+        Download directly from CafeBazaar via the <a href="#downloads" onclick="toggleAiChat()" style="color:var(--cyan-bright);text-decoration:underline;">Official Downloads</a> section. Includes a <strong>full 3-day free trial</strong> plus permanent free access to 12-month long-term analysis.`
+      },
+      {
+        keys: ["windows", "desktop", "pc", "license", "payment", "gateway"],
+        answer: `<strong>Windows Desktop & Licensing:</strong>
+        Vectora for Windows 10 & 11 features a wide-screen workspace, live sidebar watchlist, and chart drawing tools. Online payment gateway integration is currently being finalized.`
+      },
+      {
+        keys: ["security", "wallet", "private key", "safe", "read-only", "risk"],
+        answer: `<strong>100% Read-Only Security:</strong>
+        Vectora is strictly analytical and <strong>never asks for wallet private keys, exchange passwords, or withdrawal permissions</strong>.`
+      },
+      {
+        keys: ["price", "pricing", "plan", "free", "cost", "subscription"],
+        answer: `<strong>Transparent Plans:</strong>
+        Start with a <strong>3-day full free trial</strong> on Android, plus permanent free 12-month analysis. Paid plans cover 1-Month, 3-Month, 6-Month, and 12-Month full access.`
+      }
+    ];
+
+    function toggleAiChat() {
+      const win = document.getElementById("aiChatWindow");
+      win.classList.toggle("open");
+      if (win.classList.contains("open") && aiChatHistory.length === 0) {
+        resetAiChat();
+      }
+      if (win.classList.contains("open")) {
+        setTimeout(() => document.getElementById("aiUserInput").focus(), 80);
+      }
+    }
+
+    function syncAiWidgetLanguage() {
+      const isEn = currentLang === "en";
+      document.getElementById("aiLauncherLabel").textContent = isEn ? "Vectora AI Assistant" : "دستیار هوش مصنوعی نوسان یار";
+      document.getElementById("aiHeaderTitle").textContent = isEn ? "Vectora AI Assistant" : "دستیار هوش مصنوعی نوسان یار";
+      document.getElementById("aiHeaderSub").textContent = isEn ? "Instant answers on portfolios, 5-method TA & fees" : "پاسخگویی آنی درباره امکانات، سبدچینی و کارمزد";
+      document.getElementById("aiUserInput").placeholder = isEn ? "Ask anything about Vectora..." : "سؤال خود را درباره نوسان یار بنویسید...";
+
+      const chips = isEn
+        ? [
+            { label: "🎯 How does portfolio building work?", q: "How does smart portfolio building work?" },
+            { label: "📊 What is 5-Method analysis?", q: "Explain the 5-method technical analysis" },
+            { label: "🧮 Net profit & fee math", q: "How are exchange fees and break-even calculated?" },
+            { label: "📱 Download Android & Windows", q: "How do I download the Android and Windows versions?" }
+          ]
+        : [
+            { label: "🎯 سبدچینی هوشمند چطور کار می‌کند؟", q: "سبدچینی هوشمند نوسان یار چطور کار می‌کند؟" },
+            { label: "📊 تحلیل ۵-روشی چیست؟", q: "تحلیل هم‌زمان ۵ روش یعنی چه؟" },
+            { label: "🧮 محاسبه کارمزد و سود خالص", q: "محاسبه کارمزد و نقطه سر به سر چطور است؟" },
+            { label: "📱 دانلود نسخه اندروید و ویندوز", q: "چطور نسخه اندروید و ویندوز را دانلود و نصب کنم؟" }
+          ];
+
+      document.getElementById("aiQuickChips").innerHTML = chips
+        .map((c) => `<button type="button" class="ai-chip" onclick="askAiQuick('${escapeAttr(c.q)}')">${escapeHtml(c.label)}</button>`)
+        .join("");
+    }
+
+    function resetAiChat() {
+      const isEn = currentLang === "en";
+      aiChatHistory = [
+        {
+          role: "bot",
+          html: isEn
+            ? "Hello! I'm the <strong>Vectora AI Assistant</strong>. Ask me any question about smart crypto portfolio building, our 5-method analysis engine, net profit after fees, or downloading the Android & Windows apps!"
+            : "سلام! من <strong>دستیار هوش مصنوعی نوسان یار (Vectora)</strong> هستم. هر سؤالی درباره نحوه سبدچینی هوشمند، تحلیل ۵-روشی، محاسبه کارمزد و سود خالص یا نصب نسخه اندروید و ویندوز دارید بپرسید!",
+          time: isEn ? "Just now" : "همین الان"
+        }
+      ];
+      renderAiMessages();
+    }
+
+    function askAiQuick(q) {
+      document.getElementById("aiUserInput").value = q;
+      submitAiQuestion(q);
+    }
+
+    function handleAiFormSubmit(e) {
+      e.preventDefault();
+      const inp = document.getElementById("aiUserInput");
+      const q = inp.value.trim();
+      if (!q) return;
+      submitAiQuestion(q);
+    }
+
+    function generateSmartAiReply(question) {
+      const isEn = currentLang === "en";
+      const qLower = question.toLowerCase().replace(/[ي]/g, "ی").replace(/[ك]/g, "ک");
+      const kb = isEn ? AI_KB_EN : AI_KB_FA;
+
+      // 1. Check CMS published articles for matching topics
+      const matchedArticle = (CMS.articles || []).find((a) => {
+        if (a.published === false) return false;
+        const hay = `${a.title_fa || ""} ${a.title_en || ""} ${a.excerpt_fa || ""} ${a.excerpt_en || ""}`.toLowerCase();
+        return qLower.split(/\s+/).filter((w) => w.length > 2).some((w) => hay.includes(w));
+      });
+
+      // 2. Score knowledge base entries
+      let best = null;
+      let bestScore = 0;
+      for (const item of kb) {
+        let score = 0;
+        for (const k of item.keys) {
+          if (qLower.includes(k.toLowerCase())) score += k.length;
+        }
+        if (score > bestScore) {
+          bestScore = score;
+          best = item;
+        }
+      }
+
+      if (best && bestScore > 0) {
+        let reply = best.answer;
+        if (matchedArticle) {
+          const artTitle = isEn ? (matchedArticle.title_en || matchedArticle.title_fa) : matchedArticle.title_fa;
+          reply += isEn
+            ? `<div style="margin-top:8px;padding-top:8px;border-top:1px dashed var(--border);">📄 Related guide: <a href="?article=${escapeAttr(matchedArticle.id)}" onclick="openArticle('${escapeAttr(matchedArticle.id)}');toggleAiChat();" style="color:var(--gold);text-decoration:underline;">${escapeHtml(artTitle)}</a></div>`
+            : `<div style="margin-top:8px;padding-top:8px;border-top:1px dashed var(--border);">📄 مقاله مرتبط در سایت: <a href="?article=${escapeAttr(matchedArticle.id)}" onclick="openArticle('${escapeAttr(matchedArticle.id)}');toggleAiChat();" style="color:var(--gold);text-decoration:underline;">${escapeHtml(artTitle)}</a></div>`;
+        }
+        return reply;
+      }
+
+      if (matchedArticle) {
+        const artTitle = isEn ? (matchedArticle.title_en || matchedArticle.title_fa) : matchedArticle.title_fa;
+        const artExc = isEn ? (matchedArticle.excerpt_en || matchedArticle.excerpt_fa) : matchedArticle.excerpt_fa;
+        return isEn
+          ? `I found a relevant guide in our knowledge base: <strong>${escapeHtml(artTitle)}</strong> — ${escapeHtml(artExc)} <br/><a href="?article=${escapeAttr(matchedArticle.id)}" onclick="openArticle('${escapeAttr(matchedArticle.id)}');toggleAiChat();" style="color:var(--cyan-bright);text-decoration:underline;">Read full article →</a>`
+          : `مطلب مرتبطی در مقالات نوسان یار پیدا کردم: <strong>${escapeHtml(artTitle)}</strong> — ${escapeHtml(artExc)} <br/><a href="?article=${escapeAttr(matchedArticle.id)}" onclick="openArticle('${escapeAttr(matchedArticle.id)}');toggleAiChat();" style="color:var(--cyan-bright);text-decoration:underline;">مطالعه کامل مقاله ←</a>`;
+      }
+
+      // Greeting or general fallback with helpful navigation
+      if (/^(سلام|درود|خسته نباشی|hi|hello|hey)/.test(qLower)) {
+        return isEn
+          ? "Hello! Glad you're here. Ask me anything about <strong>smart portfolio building</strong>, <strong>5-method crypto analysis (ICT, SMC, RTM, Price Action, Classic)</strong>, <strong>after-fee net profit calculation</strong>, or <strong>downloading Vectora</strong>."
+          : "سلام و درود! خوش آمدید. می‌توانید درباره <strong>چیدمان هوشمند سبد رمزارز</strong>، <strong>تحلیل ۵-روشی (ICT، SMC، RTM، پرایس‌اکشن و کلاسیک)</strong>، <strong>محاسبه سود خالص و کارمزد</strong> یا <strong>دانلود اپلیکیشن اندروید و ویندوز</strong> از من بپرسید.";
+      }
+
+      return isEn
+        ? `Regarding your question about <strong>"${escapeHtml(question)}"</strong>: Vectora (navasancar.ir) is a 100% read-only crypto analysis and portfolio management platform featuring:
+        <ul>
+          <li><strong>Smart Portfolio Builder:</strong> Tailored to your budget and timeframe with a USDT shield.</li>
+          <li><strong>5-Method Engine:</strong> Simultaneous Classic, Price Action, ICT, SMC & RTM signals.</li>
+          <li><strong>Net Profit Calculator:</strong> Exact after-fee return and break-even price.</li>
+        </ul>
+        If you need direct human follow-up, you can also submit a tracking ticket in the <a href="#support" onclick="toggleAiChat()" style="color:var(--cyan-bright);text-decoration:underline;">Support section</a>.`
+        : `در ارتباط با پرسش شما درباره <strong>«${escapeHtml(question)}»</strong>، سامانه <strong>نوسان یار (navasancar.ir)</strong> امکانات زیر را به‌صورت یکپارچه ارائه می‌دهد:
+        <ul>
+          <li><strong>سبدچینی هوشمند:</strong> چیدمان بهینه رمزارزها متناسب با بودجه و بازه زمانی همراه با سپر نقدینگی تتر.</li>
+          <li><strong>تحلیل هم‌زمان ۵ سبک:</strong> ترکیب کلاسیک، پرایس‌اکشن، ICT، اسمارت‌مانی (SMC) و RTM با آمار بک‌تست.</li>
+          <li><strong>ماشین‌حساب سود خالص:</strong> محاسبه دقیق کارمزد رفت‌وبرگشت و قیمت سر به سر.</li>
+        </ul>
+        اگر سؤال تخصصی‌تری دارید بپرسید یا از بخش <a href="#support" onclick="toggleAiChat()" style="color:var(--cyan-bright);text-decoration:underline;">پشتیبانی و ثبت تیکت</a> پیام خود را برای تیم ما ثبت کنید.`;
+    }
+
+    function submitAiQuestion(q) {
+      const isEn = currentLang === "en";
+      document.getElementById("aiUserInput").value = "";
+      aiChatHistory.push({
+        role: "user",
+        html: escapeHtml(q),
+        time: new Date().toLocaleTimeString(isEn ? "en-US" : "fa-IR", { hour: "2-digit", minute: "2-digit" })
+      });
+      renderAiMessages();
+
+      setTimeout(() => {
+        const replyHtml = generateSmartAiReply(q);
+        aiChatHistory.push({
+          role: "bot",
+          html: replyHtml,
+          time: new Date().toLocaleTimeString(isEn ? "en-US" : "fa-IR", { hour: "2-digit", minute: "2-digit" })
+        });
+        renderAiMessages();
+      }, 280);
+    }
+
+    function copyAiBubble(idx) {
+      const item = aiChatHistory[idx];
+      if (!item) return;
+      const tmp = document.createElement("div");
+      tmp.innerHTML = item.html;
+      navigator.clipboard.writeText(tmp.textContent || "");
+    }
+
+    function renderAiMessages() {
+      const box = document.getElementById("aiMessagesBox");
+      box.innerHTML = aiChatHistory
+        .map((m, i) => {
+          const actions =
+            m.role === "bot"
+              ? `<button type="button" class="ai-mini-act" onclick="copyAiBubble(${i})" title="Copy">📋</button>
+                 <button type="button" class="ai-mini-act" onclick="this.style.color='var(--emerald)'" title="Helpful">👍</button>
+                 <button type="button" class="ai-mini-act" onclick="this.style.color='var(--rose)'" title="Not helpful">👎</button>`
+              : "";
+          return `
+            <div class="ai-msg-row ${m.role}">
+              <div class="ai-bubble">${m.html}</div>
+              <div class="ai-msg-meta">${actions}<span>${escapeHtml(m.time || "")}</span></div>
+            </div>
+          `;
+        })
+        .join("");
+      box.scrollTop = box.scrollHeight;
     }
 
     /* ==================== SUPPORT TICKETS ==================== */
