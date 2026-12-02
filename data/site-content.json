@@ -19,49 +19,57 @@
       "id": "m-home",
       "label_fa": "صفحه اصلی",
       "label_en": "Home",
-      "href": "#top"
+      "href": "#top",
+      "children": []
     },
     {
       "id": "m-sim",
       "label_fa": "شبیه‌ساز سبد",
       "label_en": "Portfolio Simulator",
-      "href": "#simulator"
-    },
-    {
-      "id": "m-1796207047534",
-      "label_fa": "ماشین‌ حساب هوشمند",
-      "label_en": "Smart Calculator",
-      "href": "#Smart Calculator"
+      "href": "#simulator",
+      "children": [
+        {
+          "id": "sm-1796209199104",
+          "label_fa": "ماشین حساب هوشمند",
+          "label_en": "Smart Calculator",
+          "href": "#Smart Calculator"
+        }
+      ]
     },
     {
       "id": "m-features",
       "label_fa": "تحلیل ۵-روشی",
       "label_en": "5-Method Engine",
-      "href": "#features"
+      "href": "#features",
+      "children": []
     },
     {
       "id": "m-download",
       "label_fa": "دانلودها",
       "label_en": "Downloads",
-      "href": "#downloads"
+      "href": "#downloads",
+      "children": []
     },
     {
       "id": "m-pricing",
       "label_fa": "تعرفه‌ها و لایسنس",
       "label_en": "Pricing & License",
-      "href": "#pricing"
+      "href": "#pricing",
+      "children": []
     },
     {
       "id": "m-articles",
       "label_fa": "مقالات و اخبار",
       "label_en": "Articles & News",
-      "href": "#articles"
+      "href": "#articles",
+      "children": []
     },
     {
       "id": "m-support",
       "label_fa": "پشتیبانی",
       "label_en": "Support",
-      "href": "#support"
+      "href": "#support",
+      "children": []
     }
   ],
   "slides": [
