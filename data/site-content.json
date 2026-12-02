@@ -1,0 +1,202 @@
+{
+  "version": "3.0.0",
+  "sliderIntervalMs": 10000,
+  "paymentGatewayActive": false,
+  "paymentPendingTitle_fa": "درگاه پرداخت، به زودی فعال می‌شود",
+  "paymentPendingMsg_fa": "کاربر گرامی، فرآیند اتصال رسمی به درگاه بانکی و تکمیل مراحل دریافت اینماد (eNAMAD) در حال انجام است. به همین دلیل در حال حاضر کد لایسنس صادر نمی‌شود و به محض فعال‌سازی درگاه پرداخت، امکان خرید آنلاین و دریافت آنی لایسنس فعال خواهد شد.",
+  "paymentPendingTitle_en": "Payment Gateway Coming Soon",
+  "paymentPendingMsg_en": "Official banking gateway integration and eNAMAD merchant verification are currently being finalized. Automated Windows license issuance is temporarily paused and will be activated shortly.",
+  "releaseBadge_fa": "نسخه رسمی اندروید (v9.1) و دسکتاپ ویندوز منتشر شد",
+  "releaseBadge_en": "Official Android (v9.1) & Windows Desktop Versions Released",
+  "downloads": {
+    "bazaarUrl": "https://cafebazaar.ir",
+    "windowsUrl": "#license-checkout",
+    "windowsVersion": "v9.1 / v5.5",
+    "androidVersion": "v9.1"
+  },
+  "menus": [
+    {
+      "id": "m-home",
+      "label_fa": "صفحه اصلی",
+      "label_en": "Home",
+      "href": "#top"
+    },
+    {
+      "id": "m-sim",
+      "label_fa": "شبیه‌ساز سبد",
+      "label_en": "Portfolio Simulator",
+      "href": "#simulator"
+    },
+    {
+      "id": "m-features",
+      "label_fa": "تحلیل ۵-روشی",
+      "label_en": "5-Method Engine",
+      "href": "#features"
+    },
+    {
+      "id": "m-download",
+      "label_fa": "دانلودها",
+      "label_en": "Downloads",
+      "href": "#downloads"
+    },
+    {
+      "id": "m-pricing",
+      "label_fa": "تعرفه‌ها و لایسنس",
+      "label_en": "Pricing & License",
+      "href": "#pricing"
+    },
+    {
+      "id": "m-articles",
+      "label_fa": "مقالات و اخبار",
+      "label_en": "Articles & News",
+      "href": "#articles"
+    },
+    {
+      "id": "m-support",
+      "label_fa": "پشتیبانی",
+      "label_en": "Support",
+      "href": "#support"
+    }
+  ],
+  "slides": [
+    {
+      "id": "s1",
+      "badge_fa": "🚀 سبدچینی هوشمند مبتنی بر سرمایه و زمان",
+      "badge_en": "🚀 Smart Capital & Timeframe Portfolio Engine",
+      "title_fa": "به ما اعتماد کن؛ بهترین سبد رمزارز رو دقیقاً برای بودجه خودت می‌چینیم!",
+      "title_en": "Trust the Engine — We Build Your Optimal Crypto Portfolio in Seconds!",
+      "desc_fa": "نوسان روزانه می‌خوای؟ هفتگی می‌خوای؟ یا سرمایه‌گذاری مطمئن ماهانه و سه‌ماهه؟ اصلاً سردرگم نشو! فقط میزان هزینه‌ت رو مشخص کن و بازه زمانی دلخواهت رو بزن؛ موتور ۵-روشی نوسان یار در چند ثانیه بهترین و کم‌ریسک‌ترین سبد رو با محاسبه سود خالص (پس از کسر کارمزد) و سپر نقدینگی تتر برات می‌چینه!",
+      "desc_en": "Want daily swings? Weekly momentum? Or disciplined monthly growth? Stop guessing! Just set your budget and choose your timeframe — Vectora's 5-Method Engine builds the smartest, risk-managed crypto portfolio with real net profit (after fees) and a built-in USDT shield.",
+      "cta1_fa": "🎯 همین الان سبدتو رایگان تست کن",
+      "cta1_en": "🎯 Try Free Portfolio Simulator",
+      "cta1_href": "#simulator",
+      "cta2_fa": "⬇️ دانلود اندروید و ویندوز",
+      "cta2_en": "⬇️ Download Android & Windows",
+      "cta2_href": "#downloads",
+      "accent": "cyan",
+      "stat1_label_fa": "تنوع‌بخشی هوشمند",
+      "stat1_label_en": "Smart Allocation",
+      "stat1_val": "2–6 Coins + USDT",
+      "stat2_label_fa": "محاسبه سود واقعی",
+      "stat2_label_en": "True Net Profit",
+      "stat2_val": "After-Fee Math"
+    },
+    {
+      "id": "s2",
+      "badge_fa": "🧠 تحلیل هم‌زمان با ۵ سبک معتبر جهانی",
+      "badge_en": "🧠 Simultaneous 5-Method Technical Engine",
+      "title_fa": "پنج تحلیلگر حرفه‌ای، یک خروجی شفاف و بدون هیجان",
+      "title_en": "Five Elite Trading Methodologies, One Clear Decision",
+      "desc_fa": "هر رمزارز به‌طور هم‌زمان با ۵ روش کلاسیک، پرایس‌اکشن (Price Action)، ICT، اسمارت‌مانی (SMC) و RTM بررسی می‌شود و برآیند آن با نمودار پنج‌ضلعی همگرایی، درصد تحقق و بک‌تست تاریخی پیش روی شماست.",
+      "desc_en": "Every asset is evaluated simultaneously through Classic TA, Price Action, ICT, Smart Money Concepts (SMC), and RTM — summarized in a clear 5-axis convergence radar with historical backtest win rates.",
+      "cta1_fa": "📊 مشاهده ماتریس ۵ سبک",
+      "cta1_en": "📊 Explore 5-Method Matrix",
+      "cta1_href": "#features",
+      "cta2_fa": "💎 مشاهده پلن‌های اشتراک",
+      "cta2_en": "💎 View Subscription Plans",
+      "cta2_href": "#pricing",
+      "accent": "orange",
+      "stat1_label_fa": "پوشش بازار زنده",
+      "stat1_label_en": "Live Market Coverage",
+      "stat1_val": "+260 Cryptos",
+      "stat2_label_fa": "همگام‌سازی خودکار",
+      "stat2_label_en": "Auto Live Sync",
+      "stat2_val": "Every 30s"
+    },
+    {
+      "id": "s3",
+      "badge_fa": "🛡️ امنیت ۱۰۰٪ و رادار زنده ریسک کلان",
+      "badge_en": "🛡️ 100% Read-Only Security & Macro Risk Radar",
+      "title_fa": "بدون اتصال به کیف‌پول؛ همیشه کنار سرمایه شما در طوفان بازار",
+      "title_en": "Zero Wallet Access Needed — Full Macro Risk Protection",
+      "desc_fa": "نوسان یار هرگز کلید خصوصی یا دسترسی برداشت نمی‌خواهد. رادار هوشمند اخبار کلان، شاخص ترس و طمع و سپر ابطال سبد، در لحظه‌های پرخطر و نوسانات شدید به شما هشدار حفاظتی می‌دهد.",
+      "desc_en": "Vectora never asks for private keys or withdrawal permissions. Our real-time Macro Radar monitors Fear & Greed, geopolitical shocks, and invalidation levels to keep your capital protected.",
+      "cta1_fa": "📱 دریافت از کافه‌بازار",
+      "cta1_en": "📱 Get Android App",
+      "cta1_href": "#downloads",
+      "cta2_fa": "🎫 ارتباط با پشتیبانی",
+      "cta2_en": "🎫 Contact Support",
+      "cta2_href": "#support",
+      "accent": "gold",
+      "stat1_label_fa": "حالت دسترسی امن",
+      "stat1_label_en": "Security Model",
+      "stat1_val": "100% Read-Only",
+      "stat2_label_fa": "تست رایگان کامل",
+      "stat2_label_en": "Full Free Trial",
+      "stat2_val": "3 Days + 12M Free"
+    }
+  ],
+  "pricing": [
+    {
+      "id": "p1",
+      "name_fa": "اشتراک ۱ ماهه",
+      "name_en": "1-Month Plan",
+      "price_fa": "۸۹۰٬۰۰۰ تومان",
+      "price_en": "890,000 IRT (~$3)",
+      "badge_fa": "شروع سریع",
+      "badge_en": "Quick Start",
+      "featured": false
+    },
+    {
+      "id": "p3",
+      "name_fa": "اشتراک ۳ ماهه",
+      "name_en": "3-Month Plan",
+      "price_fa": "۲٬۰۰۰٬۰۰۰ تومان",
+      "price_en": "2,000,000 IRT (~$7)",
+      "badge_fa": "محبوب‌ترین",
+      "badge_en": "Most Popular",
+      "featured": true
+    },
+    {
+      "id": "p6",
+      "name_fa": "اشتراک ۶ ماهه",
+      "name_en": "6-Month Plan",
+      "price_fa": "۳٬۵۰۰٬۰۰۰ تومان",
+      "price_en": "3,500,000 IRT (~$12)",
+      "badge_fa": "به‌صرفه",
+      "badge_en": "Best Value",
+      "featured": false
+    },
+    {
+      "id": "p12",
+      "name_fa": "اشتراک ۱۲ ماهه",
+      "name_en": "12-Month Plan",
+      "price_fa": "۶٬۰۰۰٬۰۰۰ تومان",
+      "price_en": "6,000,000 IRT (~$20)",
+      "badge_fa": "حرفه‌ای سالانه",
+      "badge_en": "Annual Pro",
+      "featured": false
+    }
+  ],
+  "articles": [
+    {
+      "id": "art-1",
+      "published": true,
+      "date": "2026-12-01",
+      "category_fa": "آموزش سبدچینی",
+      "category_en": "Portfolio Guide",
+      "title_fa": "چرا نوسان‌گیری بدون کسر کارمزد و سپر تتر باعث زیان پنهان می‌شود؟",
+      "title_en": "Why Trading Without Fee Calculation & USDT Shields Causes Hidden Losses",
+      "excerpt_fa": "در این راهنما یاد می‌گیرید چطور با تنظیم دقیق میزان سرمایه، بازه زمانی و نگهداری ۱۰ تا ۲۰ درصد سپر نقدینگی، ریسک سبد رمزارز خود را کنترل کنید.",
+      "excerpt_en": "Learn how matching coin count to capital size, deducting round-trip fees, and maintaining a 10–20% USDT shield protects your crypto portfolio.",
+      "image": "",
+      "body_fa": "<h3>اهمیت محاسبه سود خالص واقعی</h3><p>بسیاری از معامله‌گران در نوسان‌گیری روزانه تنها به درصد رشد ظاهری نمودار توجه می‌کنند، اما پس از کسر کارمزد خرید و فروش، بخش بزرگی از سود از بین می‌رود.</p><p>در <strong>نوسان یار (Vectora)</strong>، تمامی اهداف خروج (TP1 و TP2) پس از کسر کامل کارمزد رفت‌وبرگشت محاسبه می‌شوند و متناسب با مبلغ سرمایه‌گذاری شما، تعداد بهینه رمزارزها همراه با سپر نقدی تتر پیشنهاد می‌گردد.</p>",
+      "body_en": "<h3>Why Net Profit After Fees Matters</h3><p>Many short-term traders focus only on raw chart percentages while overlooking round-trip trading fees and slippage.</p><p>Inside <strong>Vectora (Navasanyar)</strong>, every target price (TP1 & TP2) is calculated net of fees, paired with dynamic asset diversification and a protective USDT liquidity reserve.</p>"
+    },
+    {
+      "id": "art-2",
+      "published": true,
+      "date": "2026-11-28",
+      "category_fa": "انتشار نسخه جدید",
+      "category_en": "Release Notes",
+      "title_fa": "معرفی امکانات نسخه رسمی اندروید v9.1 و نسخه دسکتاپ ویندوز نوسان یار",
+      "title_en": "Introducing Official Android v9.1 & Windows Desktop Editions of Vectora",
+      "excerpt_fa": "بروزرسانی ۳۰ ثانیه‌ای خودکار، چارت کندلی با ابزارهای رسم تکنیکال، رادار اخبار کلان و همگام‌سازی کامل با بیش از ۲۶۰ رمزارز معتبر بازار.",
+      "excerpt_en": "Automatic 30-second market refresh, interactive candlestick charts with drawing tools, macro risk radar, and live coverage of 260+ cryptocurrencies.",
+      "image": "",
+      "body_fa": "<h3>یکپارچگی کامل در موبایل و ویندوز</h3><p>نسخه جدید <strong>نوسان یار</strong> با هدف ارائه تجربه‌ای روان، سریع و بدون نیاز به اتصال کیف‌پول منتشر شده است. کاربران اندروید می‌توانند به مدت ۳ روز به‌صورت رایگان تمام امکانات را بررسی کنند و پس از آن نیز بخش تحلیل ۱۲ ماهه برای همیشه رایگان باقی می‌ماند.</p>",
+      "body_en": "<h3>Seamless Mobile & Desktop Experience</h3><p>The new release of <strong>Vectora</strong> delivers a fast, read-only analytical environment across Android and Windows with a full 3-day free trial and permanent 12-month analysis access.</p>"
+    }
+  ],
+  "media": []
+}
