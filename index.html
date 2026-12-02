@@ -236,6 +236,64 @@
       color: var(--cyan-bright);
     }
 
+    .nav-links li {
+      position: relative;
+    }
+
+    .nav-links li.has-sub > a::after {
+      content: " ▾";
+      font-size: 11px;
+      opacity: 0.85;
+    }
+
+    .sub-menu {
+      position: absolute;
+      top: calc(100% + 6px);
+      right: 0;
+      min-width: 215px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-glow);
+      border-radius: 12px;
+      padding: 6px;
+      list-style: none;
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.45);
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(6px);
+      transition: all 0.18s ease;
+      z-index: 200;
+    }
+
+    html[dir="ltr"] .sub-menu {
+      right: auto;
+      left: 0;
+    }
+
+    .nav-links li.has-sub:hover > .sub-menu,
+    .nav-links li.has-sub:focus-within > .sub-menu {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+
+    .sub-menu li a {
+      display: block;
+      padding: 9px 12px;
+      border-radius: 8px;
+      font-size: 12.5px;
+    }
+
+    .mobile-sub-link {
+      padding-right: 26px !important;
+      font-size: 13px !important;
+      opacity: 0.9;
+    }
+
+    html[dir="ltr"] .mobile-sub-link {
+      padding-right: 12px !important;
+      padding-left: 26px !important;
+    }
+
     .nav-actions {
       display: flex;
       align-items: center;
@@ -1784,12 +1842,35 @@
       const isEn = currentLang === "en";
       const menus = CMS.menus || [];
       const html = menus
-        .map((m) => `<li><a href="${escapeAttr(m.href)}">${escapeHtml(isEn ? m.label_en : m.label_fa)}</a></li>`)
+        .map((m) => {
+          const subs = Array.isArray(m.children) ? m.children : [];
+          const hasSub = subs.length > 0;
+          const label = escapeHtml(isEn ? (m.label_en || m.label_fa) : m.label_fa);
+          const subHtml = hasSub
+            ? `<ul class="sub-menu">${subs
+                .map(
+                  (s) =>
+                    `<li><a href="${escapeAttr(s.href)}">${escapeHtml(isEn ? (s.label_en || s.label_fa) : s.label_fa)}</a></li>`
+                )
+                .join("")}</ul>`
+            : "";
+          return `<li class="${hasSub ? "has-sub" : ""}"><a href="${escapeAttr(m.href)}">${label}</a>${subHtml}</li>`;
+        })
         .join("");
       document.getElementById("navLinks").innerHTML = html;
 
       document.getElementById("mobileNav").innerHTML = menus
-        .map((m) => `<a href="${escapeAttr(m.href)}" onclick="toggleMobileMenu()">${escapeHtml(isEn ? m.label_en : m.label_fa)}</a>`)
+        .map((m) => {
+          const subs = Array.isArray(m.children) ? m.children : [];
+          const mainLink = `<a href="${escapeAttr(m.href)}" onclick="toggleMobileMenu()">${escapeHtml(isEn ? (m.label_en || m.label_fa) : m.label_fa)}</a>`;
+          const subLinks = subs
+            .map(
+              (s) =>
+                `<a class="mobile-sub-link" href="${escapeAttr(s.href)}" onclick="toggleMobileMenu()">↳ ${escapeHtml(isEn ? (s.label_en || s.label_fa) : s.label_fa)}</a>`
+            )
+            .join("");
+          return mainLink + subLinks;
+        })
         .join("");
     }
 
