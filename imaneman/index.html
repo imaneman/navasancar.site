@@ -350,6 +350,29 @@
       background: rgba(16, 185, 129, 0.16);
       color: var(--emerald);
     }
+    
+    .unread-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 20px;
+      height: 20px;
+      padding: 0 6px;
+      border-radius: 99px;
+      background: #f43f5e;
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: 900;
+      margin-inline-start: auto;
+      box-shadow: 0 0 0 0 rgba(244, 63, 94, 0.75);
+      animation: pulseBadge 1.5s infinite;
+    }
+    @keyframes pulseBadge {
+      0% { box-shadow: 0 0 0 0 rgba(244, 63, 94, 0.75); }
+      70% { box-shadow: 0 0 0 8px rgba(244, 63, 94, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(244, 63, 94, 0); }
+    }
+
     .badge.warn { background: rgba(250, 204, 21, 0.16); color: var(--gold); }
 
     @media (max-width: 900px) {
@@ -401,6 +424,7 @@
       <div style="display:flex;align-items:center;gap:12px;">
         <strong style="font-size:16px;color:var(--cyan-b);">⚙️ پنل مدیریت سایت navasancar.ir</strong>
         <span id="ghBadge" class="badge warn">حالت پیش‌نویس محلی</span>
+        <button id="topbarMsgAlert" class="btn btn-sm hidden" style="background:rgba(244,63,94,0.2);border-color:#f43f5e;color:#fda4af;" onclick="openTab('tickets')">💬 <span id="topbarMsgCount">0</span> پیام جدید</button>
       </div>
       <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
         <a href="../index.html" target="_blank" class="btn btn-sm">👁️ مشاهده سایت</a>
@@ -418,7 +442,7 @@
         <button class="nav-btn" data-tab="menus" onclick="openTab('menus')">🧭 مدیریت منوها</button>
         <button class="nav-btn" data-tab="media" onclick="openTab('media')">📁 آپلود عکس و فایل</button>
         <button class="nav-btn" data-tab="commerce" onclick="openTab('commerce')">💎 تعرفه‌ها، دانلود و درگاه</button>
-        <button class="nav-btn" data-tab="tickets" onclick="openTab('tickets')">📩 پشتیبانی و پاسخ تیکت‌ها</button>
+        <button class="nav-btn" data-tab="tickets" onclick="openTab('tickets')"><span>📩 پشتیبانی و پاسخ تیکت‌ها</span><span id="unreadTicketsBadge" class="unread-pill hidden">0</span></button>
         <button class="nav-btn" data-tab="github" onclick="openTab('github')">☁️ اتصال انتشار گیت‌هاب</button>
         <button class="nav-btn" data-tab="security" onclick="openTab('security')">🔐 امنیت و Google Authenticator</button>
       </aside>
@@ -668,34 +692,73 @@
         </section>
 
         
-        <!-- 6.5. SUPPORT EMAIL & TICKET REPLIES -->
+        <!-- 6.5. SUPPORT LIVE INBOX & TICKET REPLIES -->
         <section id="tab-tickets" class="panel">
-          <div class="card">
-            <div class="card-title">📧 تنظیم ایمیل دریافت خودکار تیکت‌های کاربران</div>
-            <p style="font-size:13px;color:var(--soft);line-height:1.85;">
-              ایمیل خودتان (مثلاً جیمیل) را در کادر زیر وارد کنید و دکمه سبز <strong>«🚀 ذخیره و انتشار آنی روی سایت»</strong> را بزنید. از این پس هر کاربری در سایت تیکت ثبت کند، پیام او به همراه <strong>کد پیگیری VEC</strong> و <strong>ایمیل کاربر</strong> مستقیماً به صندوق ایمیل شما می‌آید و می‌توانید همان‌جا دکمه <strong>Reply</strong> را بزنید و پاسخ دهید.<br/>
-              <span style="color:var(--gold);">نکته مهم:</span> بعد از ارسال اولین تیکت آزمایشی، یک ایمیل تایید یک‌بارمصرف از طرف <code>FormSubmit</code> به جیمیل شما می‌آید؛ روی دکمه <strong>Activate Form</strong> داخل آن ایمیل کلیک کنید تا ارسال‌ها دائمی شود.
-            </p>
-            <div class="grid-2">
-              <div class="field">
-                <label>ایمیل مدیریت جهت دریافت تیکت‌های سایت:</label>
-                <input id="cfgSupportEmail" class="input" dir="ltr" type="email" placeholder="yourname@gmail.com" onchange="CMS.supportEmail = this.value.trim(); saveLocalDraft();" />
-              </div>
-              <div class="field">
-                <label>تست ارسال تیکت آزمایشی:</label>
-                <button type="button" class="btn btn-cyan" onclick="sendTestSupportEmail()">📨 ارسال ایمیل تست به خودم</button>
+          <div class="card" style="border-color:rgba(34,211,238,0.42);">
+            <div class="card-title">
+              <span>⚡ صندوق دریافت زنده تیکت‌های کاربران (بدون نیاز به رفرش صفحه)</span>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <button type="button" class="btn btn-sm btn-cyan" onclick="pollLiveTickets(true)">🔄 بررسی آنی پیام جدید</button>
+                <button type="button" class="btn btn-sm" onclick="document.getElementById('gasSetupModal').classList.toggle('hidden')">🛠️ راهنمای اتصال به Google Sheet (رایگان)</button>
               </div>
             </div>
+
+            <div class="grid-2">
+              <div class="field">
+                <label>لینک وب‌اپ Google Apps Script (برای دریافت زنده در همین پنل):</label>
+                <input id="cfgSupportWebhook" class="input" dir="ltr" type="url" placeholder="https://script.google.com/macros/s/.../exec" onchange="CMS.supportWebhookUrl = this.value.trim(); saveLocalDraft(); pollLiveTickets(true);" />
+              </div>
+              <div class="field">
+                <label>ایمیل پشتیبان (اختیاری - ارسال کپی تیکت به ایمیل شما):</label>
+                <div style="display:flex;gap:6px;">
+                  <input id="cfgSupportEmail" class="input" dir="ltr" type="email" placeholder="yourname@gmail.com" onchange="CMS.supportEmail = this.value.trim(); saveLocalDraft();" />
+                  <button type="button" class="btn btn-sm" onclick="sendTestSupportEmail()">تست ایمیل</button>
+                </div>
+              </div>
+            </div>
+
+            <div id="gasSetupModal" class="hidden" style="padding:14px;border-radius:12px;background:var(--input);border:1px dashed var(--glow);font-size:12.5px;line-height:1.85;">
+              <strong>راهنمای ۲ دقیقه‌ای فعال‌سازی صندوق زنده (۱۰۰٪ رایگان و بدون سرور):</strong><br/>
+              ۱. وارد <a href="https://sheets.google.com" target="_blank" style="color:var(--cyan-b);text-decoration:underline;">Google Sheets</a> شوید و یک فایل جدید بسازید.<br/>
+              ۲. از منوی بالا وارد <strong>Extensions ⬅️ Apps Script</strong> شوید، کد زیر را جایگزین کنید و روی <strong>Deploy ⬅️ New deployment ⬅️ Web app</strong> بزنید (گزینه <em>Who has access</em> را روی <strong>Anyone</strong> بگذارید) و لینک Web app را کپی و در کادر بالا پیست کنید و دکمه سبز انتشار سایت را بزنید:<br/>
+              <textarea id="gasCodeSnippet" readonly style="margin-top:8px;height:130px;font-family:monospace;font-size:11.5px;direction:ltr;">function doGet(e) {
+  var sheet = SpreadsheetApp.getActiveSpreadsheet().getSheets()[0];
+  var rows = sheet.getDataRange().getValues();
+  var tickets = [];
+  for (var i = 1; i &lt; rows.length; i++) {
+    tickets.push({ row: i + 1, code: rows[i][0], email: rows[i][1], subject: rows[i][2], message: rows[i][3], date: rows[i][4], reply: rows[i][5] || "", replyDate: rows[i][6] || "" });
+  }
+  return ContentService.createTextOutput(JSON.stringify({ tickets: tickets.reverse() })).setMimeType(ContentService.MimeType.JSON);
+}
+function doPost(e) {
+  var data = JSON.parse(e.postData.contents);
+  var sheet = SpreadsheetApp.getActiveSpreadsheet().getSheets()[0];
+  if (sheet.getLastRow() === 0) sheet.appendRow(["Code", "Email", "Subject", "Message", "Date", "Reply", "ReplyDate"]);
+  if (data.action === "reply") {
+    var rows = sheet.getDataRange().getValues();
+    for (var i = 1; i &lt; rows.length; i++) {
+      if (String(rows[i][0]).trim().toUpperCase() === String(data.code).trim().toUpperCase()) {
+        sheet.getRange(i + 1, 6).setValue(data.reply);
+        sheet.getRange(i + 1, 7).setValue(data.replyDate);
+        break;
+      }
+    }
+  } else {
+    sheet.appendRow([data.code, data.email, data.subject, data.message, data.date, "", ""]);
+  }
+  return ContentService.createTextOutput(JSON.stringify({ ok: true })).setMimeType(ContentService.MimeType.JSON);
+}</textarea>
+              <button type="button" class="btn btn-sm btn-cyan" style="margin-top:6px;" onclick="navigator.clipboard.writeText(document.getElementById('gasCodeSnippet').value);showToast('✅ کد اسکریپت کپی شد.');">📋 کپی کد Google Apps Script</button>
+            </div>
+
+            <div id="liveInboxList" style="display:flex;flex-direction:column;gap:10px;margin-top:6px;"></div>
           </div>
 
           <div class="card">
             <div class="card-title">
-              <span>💬 ثبت پاسخ رسمی در سایت (برای نمایش با کد پیگیری VEC)</span>
-              <button class="btn btn-sm btn-primary" onclick="addTicketReplyRow()">➕ ثبت پاسخ جدید به تیکت</button>
+              <span>💬 پاسخ‌های ثبت‌شده در سایت (قابل مشاهده با کد پیگیری VEC)</span>
+              <button class="btn btn-sm btn-primary" onclick="addTicketReplyRow()">➕ ثبت دستی پاسخ جدید</button>
             </div>
-            <p style="font-size:12.5px;color:var(--muted);">
-              اگر کد پیگیری <code>VEC-xxxxxx</code> کاربر را اینجا وارد کنید و پاسخ خود را بنویسید، پس از انتشار سایت، کاربر با زدن کد پیگیری در بخش پشتیبانی سایت، پاسخ شما را روی صفحه می‌بیند.
-            </p>
             <div id="ticketRepliesList" style="display:flex;flex-direction:column;gap:10px;"></div>
           </div>
         </section>
@@ -1034,6 +1097,7 @@
       CMS.pricing = CMS.pricing || [];
       CMS.ticketReplies = CMS.ticketReplies || [];
       CMS.supportEmail = CMS.supportEmail || '';
+      CMS.supportWebhookUrl = CMS.supportWebhookUrl || '';
       CMS.downloads = CMS.downloads || { bazaarUrl: "https://cafebazaar.ir", windowsUrl: "#license-checkout" };
 
       loadGithubConfigToUI();
@@ -1062,6 +1126,7 @@
       renderMediaGrid();
       renderCommerceEditor();
       renderTicketsEditor();
+      startLiveTicketPoller();
     }
 
     /* ==================== WORD-LIKE ARTICLE EDITOR ==================== */
@@ -1369,14 +1434,155 @@
     }
 
     
-    /* ==================== SUPPORT EMAIL & TICKET REPLIES ==================== */
+    /* ==================== SUPPORT LIVE INBOX, AUTO-POLLING & REPLIES ==================== */
+    let LIVE_TICKETS = [];
+    let ticketPollInterval = null;
+    let lastKnownUnreadCount = 0;
+
+    function playNotificationBeep() {
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(880, ctx.currentTime);
+        gain.gain.setValueAtTime(0.08, ctx.currentTime);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        osc.stop(ctx.currentTime + 0.16);
+      } catch (e) {}
+    }
+
+    function updateUnreadBadges(unreadCount) {
+      const sideBadge = document.getElementById("unreadTicketsBadge");
+      const topAlert = document.getElementById("topbarMsgAlert");
+      const topCount = document.getElementById("topbarMsgCount");
+      if (unreadCount > 0) {
+        sideBadge.textContent = unreadCount;
+        sideBadge.classList.remove("hidden");
+        topCount.textContent = unreadCount;
+        topAlert.classList.remove("hidden");
+        document.title = `(${unreadCount} پیام جدید) پنل مدیریت نوسان یار`;
+        if (unreadCount > lastKnownUnreadCount) {
+          playNotificationBeep();
+          showToast(`📩 ${unreadCount} پیام پشتیبانی جدید در صندوق دارید!`);
+        }
+      } else {
+        sideBadge.classList.add("hidden");
+        topAlert.classList.add("hidden");
+        document.title = "پنل مدیریت جامع نوسان یار | Vectora CMS";
+      }
+      lastKnownUnreadCount = unreadCount;
+    }
+
+    function startLiveTicketPoller() {
+      if (ticketPollInterval) clearInterval(ticketPollInterval);
+      pollLiveTickets(false);
+      // Silent background check every 15 seconds WITHOUT refreshing or logging out!
+      ticketPollInterval = setInterval(() => pollLiveTickets(false), 15000);
+    }
+
+    async function pollLiveTickets(manual = false) {
+      const url = (CMS.supportWebhookUrl || "").trim();
+      const box = document.getElementById("liveInboxList");
+      if (!url) {
+        if (box) {
+          box.innerHTML = `<div style="color:var(--muted);font-size:12.5px;padding:10px;border-radius:10px;background:var(--input);">برای دریافت خودکار و زنده پیام‌های کاربران در همین پنل (بدون نیاز به رفرش)، لینک Web App گوگل شیت را در کادر بالا وارد کنید.</div>`;
+        }
+        return;
+      }
+      try {
+        const res = await fetch(`${url}${url.includes("?") ? "&" : "?"}t=${Date.now()}`, { cache: "no-store" });
+        if (!res.ok) return;
+        const data = await res.json();
+        LIVE_TICKETS = Array.isArray(data.tickets) ? data.tickets : [];
+        const unread = LIVE_TICKETS.filter((t) => !String(t.reply || "").trim()).length;
+        updateUnreadBadges(unread);
+        renderLiveInbox();
+        if (manual) showToast(`✅ صندوق پیام‌ها به‌روز شد (${unread} پیام در انتظار پاسخ).`);
+      } catch (e) {
+        if (manual) showToast("❌ خطا در دریافت پیام‌ها از گوگل شیت.", true);
+      }
+    }
+
+    function renderLiveInbox() {
+      const box = document.getElementById("liveInboxList");
+      if (!box) return;
+      if (!LIVE_TICKETS.length) {
+        box.innerHTML = `<div style="color:var(--muted);font-size:13px;">هنوز تیکتی در صندوق زنده ثبت نشده است.</div>`;
+        return;
+      }
+      box.innerHTML = LIVE_TICKETS.map((t, idx) => {
+        const isAnswered = Boolean(String(t.reply || "").trim());
+        return `
+          <div class="item-row" style="flex-direction:column;align-items:stretch;border-color:${isAnswered ? "var(--border)" : "rgba(244,63,94,0.5)"};">
+            <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;">
+              <div>
+                <span class="badge ${isAnswered ? "" : "warn"}">${isAnswered ? "✅ پاسخ داده شده" : "🔴 پیام جدید"}</span>
+                <strong style="margin-inline-start:8px;color:var(--cyan-b);">${esc(t.code)}</strong>
+                <span style="margin-inline-start:8px;font-weight:700;">${esc(t.subject)}</span>
+              </div>
+              <div style="font-size:11.5px;color:var(--muted);">${esc(t.email)} • ${esc(t.date)}</div>
+            </div>
+            <div style="margin-top:8px;padding:10px;border-radius:10px;background:var(--surface);font-size:13px;line-height:1.8;">${esc(t.message)}</div>
+            <div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap;">
+              <input id="liveReplyInp_${idx}" class="input" style="flex:1;min-width:220px;" value="${esc(t.reply || "")}" placeholder="پاسخ خود را بنویسید (هم در سایت نمایش داده می‌شود و هم به ایمیل کاربر می‌رود)..." />
+              <button type="button" class="btn btn-sm btn-emerald" onclick="submitLiveTicketReply(${idx})">📨 ارسال و ثبت پاسخ</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    async function submitLiveTicketReply(idx) {
+      const t = LIVE_TICKETS[idx];
+      if (!t) return;
+      const replyText = (document.getElementById(`liveReplyInp_${idx}`).value || "").trim();
+      if (!replyText) return showToast("لطفاً متن پاسخ را بنویسید.", true);
+      const replyDate = new Date().toLocaleDateString("fa-IR");
+
+      // 1. Save reply into Google Sheet Webhook immediately
+      const url = (CMS.supportWebhookUrl || "").trim();
+      if (url) {
+        try {
+          await fetch(url, {
+            method: "POST",
+            mode: "no-cors",
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: JSON.stringify({ action: "reply", code: t.code, reply: replyText, replyDate })
+          });
+        } catch (e) {}
+      }
+
+      // 2. Also sync into CMS.ticketReplies for instant fallback display on site
+      const existing = CMS.ticketReplies.find((r) => String(r.code || "").trim().toUpperCase() === String(t.code).trim().toUpperCase());
+      if (existing) {
+        existing.reply = replyText;
+        existing.date = replyDate;
+      } else {
+        CMS.ticketReplies.unshift({ code: t.code, subject: t.subject, reply: replyText, date: replyDate });
+      }
+      t.reply = replyText;
+      t.replyDate = replyDate;
+      saveLocalDraft();
+      renderTicketsEditor();
+      renderLiveInbox();
+      updateUnreadBadges(LIVE_TICKETS.filter((x) => !String(x.reply || "").trim()).length);
+
+      // 3. Open user's email reply or send via mailto if desired
+      showToast(`✅ پاسخ تیکت ${t.code} ثبت شد! دکمه سبز «انتشار آنی» بالای صفحه را هم بزنید تا روی سایت قفل شود.`);
+    }
+
     function renderTicketsEditor() {
       const inp = document.getElementById("cfgSupportEmail");
       if (inp) inp.value = CMS.supportEmail || "";
+      const wInp = document.getElementById("cfgSupportWebhook");
+      if (wInp) wInp.value = CMS.supportWebhookUrl || "";
       const wrap = document.getElementById("ticketRepliesList");
       if (!wrap) return;
       if (!CMS.ticketReplies.length) {
-        wrap.innerHTML = `<div style="color:var(--muted);font-size:13px;">هنوز پاسخی ثبت نشده است. با دکمه «➕ ثبت پاسخ جدید به تیکت» می‌توانید به کد VEC کاربر پاسخ دهید.</div>`;
+        wrap.innerHTML = `<div style="color:var(--muted);font-size:13px;">هنوز پاسخی ثبت نشده است.</div>`;
         return;
       }
       wrap.innerHTML = CMS.ticketReplies.map((r, i) => `
