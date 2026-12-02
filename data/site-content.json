@@ -228,7 +228,14 @@
       "date": "۱۴۰۵/۹/۱۱"
     }
   ],
-  "ticketReplies": [],
+  "ticketReplies": [
+    {
+      "code": "VEC-895888",
+      "subject": "راهنمای نصب برنامه",
+      "reply": "لطفا پس از دانلود آنرا از حالت زیپ خارج کرده، و روی نصب کلیک کنید. در پنجره هشدار، به هر حال ادامه بده را بزنید. تا برنامه نصب شود.",
+      "date": "۱۴۰۵/۹/۱۱"
+    }
+  ],
   "supportEmail": "amr.8531@gmail.com",
   "supportWebhookUrl": "https://script.google.com/macros/s/AKfycbwMMKBEne4fAdpbFZ3bz7XKzKoN6Zox1p4x579SxUWL2Fv33fNFcyKtdnQX5J9M2Vgl/exec"
 }
