@@ -2056,6 +2056,7 @@
         { id: "p12", name_fa: "اشتراک ۱۲ ماهه", name_en: "12-Month Plan", price_fa: "۶٬۰۰۰٬۰۰۰ تومان", price_en: "6,000,000 IRT (~$20)", badge_fa: "حرفه‌ای سالانه", badge_en: "Annual Pro", featured: false }
       ],
       supportEmail: "",
+      supportWebhookUrl: "",
       ticketReplies: [],
       articles: []
     };
@@ -2848,9 +2849,23 @@
       resBox.innerHTML = isEn ? "⏳ Sending your ticket to support..." : "⏳ در حال ارسال تیکت به ایمیل پشتیبانی...";
 
       const adminEmail = (CMS.supportEmail || "").trim();
+      const webhookUrl = (CMS.supportWebhookUrl || "").trim();
+      const tasks = [];
+
+      if (webhookUrl) {
+        tasks.push(
+          fetch(webhookUrl, {
+            method: "POST",
+            mode: "no-cors",
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: JSON.stringify({ action: "create", code, email, subject, message, date })
+          }).catch(() => {})
+        );
+      }
+
       if (adminEmail) {
-        try {
-          await fetch(`https://formsubmit.co/ajax/${encodeURIComponent(adminEmail)}`, {
+        tasks.push(
+          fetch(`https://formsubmit.co/ajax/${encodeURIComponent(adminEmail)}`, {
             method: "POST",
             headers: { "Content-Type": "application/json", Accept: "application/json" },
             body: JSON.stringify({
@@ -2863,8 +2878,12 @@
               Message: message,
               Date: date
             })
-          });
-        } catch (err) {}
+          }).catch(() => {})
+        );
+      }
+
+      if (tasks.length) {
+        await Promise.all(tasks);
       }
 
       resBox.innerHTML = `${escapeHtml(dict.ticketCreated(code))}<div style="margin-top:6px;font-size:12px;color:var(--text-muted);">${
@@ -2874,7 +2893,7 @@
       }</div>`;
     }
 
-    function lookupTicket() {
+    async function lookupTicket() {
       const isEn = currentLang === "en";
       const dict = I18N[currentLang];
       const code = document.getElementById("trackCodeInput").value.trim().toUpperCase();
@@ -2884,7 +2903,29 @@
         return;
       }
 
-      // 1. Check official admin reply published in CMS
+      // 1. Check live webhook first if configured
+      const webhookUrl = (CMS.supportWebhookUrl || "").trim();
+      if (webhookUrl) {
+        try {
+          box.innerHTML = isEn ? "⏳ Checking ticket status..." : "⏳ در حال استعلام وضعیت تیکت...";
+          const wRes = await fetch(`${webhookUrl}${webhookUrl.includes("?") ? "&" : "?"}t=${Date.now()}`, { cache: "no-store" });
+          if (wRes.ok) {
+            const wData = await wRes.json();
+            const list = Array.isArray(wData.tickets) ? wData.tickets : [];
+            const liveT = list.find((x) => String(x.code || "").trim().toUpperCase() === code);
+            if (liveT && liveT.reply) {
+              box.innerHTML = `
+                <div style="color:var(--emerald);font-weight:800;margin-bottom:6px;">✅ ${escapeHtml(liveT.code)} — ${isEn ? "Answered by Support" : "پاسخ داده شده توسط پشتیبانی"} (${escapeHtml(liveT.replyDate || liveT.date || "")})</div>
+                ${liveT.subject ? `<div style="font-size:12.5px;color:var(--gold);margin-bottom:4px;">${escapeHtml(liveT.subject)}</div>` : ""}
+                <div style="padding:10px;border-radius:10px;background:rgba(16,185,129,0.1);border:1px solid rgba(16,185,129,0.35);color:var(--text-main);">${escapeHtml(liveT.reply)}</div>
+              `;
+              return;
+            }
+          }
+        } catch (e) {}
+      }
+
+      // 2. Check official admin reply published in CMS
       const official = (CMS.ticketReplies || []).find((r) => String(r.code || "").trim().toUpperCase() === code);
       // 2. Check user's own local submission
       const tickets = JSON.parse(localStorage.getItem("navasancar_tickets") || "[]");
