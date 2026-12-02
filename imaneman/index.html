@@ -418,6 +418,7 @@
         <button class="nav-btn" data-tab="menus" onclick="openTab('menus')">🧭 مدیریت منوها</button>
         <button class="nav-btn" data-tab="media" onclick="openTab('media')">📁 آپلود عکس و فایل</button>
         <button class="nav-btn" data-tab="commerce" onclick="openTab('commerce')">💎 تعرفه‌ها، دانلود و درگاه</button>
+        <button class="nav-btn" data-tab="tickets" onclick="openTab('tickets')">📩 پشتیبانی و پاسخ تیکت‌ها</button>
         <button class="nav-btn" data-tab="github" onclick="openTab('github')">☁️ اتصال انتشار گیت‌هاب</button>
         <button class="nav-btn" data-tab="security" onclick="openTab('security')">🔐 امنیت و Google Authenticator</button>
       </aside>
@@ -663,6 +664,39 @@
           <div class="card">
             <div class="card-title">💎 ویرایش قیمت‌ها و پلن‌های اشتراک</div>
             <div id="pricingEditorList" style="display:flex;flex-direction:column;gap:10px;"></div>
+          </div>
+        </section>
+
+        
+        <!-- 6.5. SUPPORT EMAIL & TICKET REPLIES -->
+        <section id="tab-tickets" class="panel">
+          <div class="card">
+            <div class="card-title">📧 تنظیم ایمیل دریافت خودکار تیکت‌های کاربران</div>
+            <p style="font-size:13px;color:var(--soft);line-height:1.85;">
+              ایمیل خودتان (مثلاً جیمیل) را در کادر زیر وارد کنید و دکمه سبز <strong>«🚀 ذخیره و انتشار آنی روی سایت»</strong> را بزنید. از این پس هر کاربری در سایت تیکت ثبت کند، پیام او به همراه <strong>کد پیگیری VEC</strong> و <strong>ایمیل کاربر</strong> مستقیماً به صندوق ایمیل شما می‌آید و می‌توانید همان‌جا دکمه <strong>Reply</strong> را بزنید و پاسخ دهید.<br/>
+              <span style="color:var(--gold);">نکته مهم:</span> بعد از ارسال اولین تیکت آزمایشی، یک ایمیل تایید یک‌بارمصرف از طرف <code>FormSubmit</code> به جیمیل شما می‌آید؛ روی دکمه <strong>Activate Form</strong> داخل آن ایمیل کلیک کنید تا ارسال‌ها دائمی شود.
+            </p>
+            <div class="grid-2">
+              <div class="field">
+                <label>ایمیل مدیریت جهت دریافت تیکت‌های سایت:</label>
+                <input id="cfgSupportEmail" class="input" dir="ltr" type="email" placeholder="yourname@gmail.com" onchange="CMS.supportEmail = this.value.trim(); saveLocalDraft();" />
+              </div>
+              <div class="field">
+                <label>تست ارسال تیکت آزمایشی:</label>
+                <button type="button" class="btn btn-cyan" onclick="sendTestSupportEmail()">📨 ارسال ایمیل تست به خودم</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-title">
+              <span>💬 ثبت پاسخ رسمی در سایت (برای نمایش با کد پیگیری VEC)</span>
+              <button class="btn btn-sm btn-primary" onclick="addTicketReplyRow()">➕ ثبت پاسخ جدید به تیکت</button>
+            </div>
+            <p style="font-size:12.5px;color:var(--muted);">
+              اگر کد پیگیری <code>VEC-xxxxxx</code> کاربر را اینجا وارد کنید و پاسخ خود را بنویسید، پس از انتشار سایت، کاربر با زدن کد پیگیری در بخش پشتیبانی سایت، پاسخ شما را روی صفحه می‌بیند.
+            </p>
+            <div id="ticketRepliesList" style="display:flex;flex-direction:column;gap:10px;"></div>
           </div>
         </section>
 
@@ -998,6 +1032,8 @@
       CMS.menus = CMS.menus || [];
       CMS.slides = CMS.slides || [];
       CMS.pricing = CMS.pricing || [];
+      CMS.ticketReplies = CMS.ticketReplies || [];
+      CMS.supportEmail = CMS.supportEmail || '';
       CMS.downloads = CMS.downloads || { bazaarUrl: "https://cafebazaar.ir", windowsUrl: "#license-checkout" };
 
       loadGithubConfigToUI();
@@ -1025,6 +1061,7 @@
       renderMenusEditor();
       renderMediaGrid();
       renderCommerceEditor();
+      renderTicketsEditor();
     }
 
     /* ==================== WORD-LIKE ARTICLE EDITOR ==================== */
@@ -1229,16 +1266,40 @@
       renderSlidesEditor();
     }
 
+    function buildQuickLinkOptions(selectedHref) {
+      const builtIn = [
+        { href: "#simulator", label: "🎯 شبیه‌ساز هوشمند سبد (#simulator)" },
+        { href: "#calculator", label: "🧮 ماشین‌حساب سود ترید و کارمزد (#calculator)" },
+        { href: "#features", label: "📊 تحلیل ۵-روشی (#features)" },
+        { href: "#downloads", label: "⬇️ مرکز دانلود اندروید و ویندوز (#downloads)" },
+        { href: "#pricing", label: "💎 تعرفه‌ها و لایسنس (#pricing)" },
+        { href: "#articles", label: "📰 بخش مقالات و اخبار (#articles)" },
+        { href: "#support", label: "📩 پشتیبانی و تیکت (#support)" },
+        { href: "#top", label: "🏠 بالای صفحه اصلی (#top)" }
+      ];
+      const artOpts = (CMS.articles || []).map((a) => ({
+        href: `?article=${a.id}`,
+        label: `📄 مقاله: ${(a.title_fa || a.id).slice(0, 34)}`
+      }));
+      const all = [...builtIn, ...artOpts];
+      return `<option value="">⚡ انتخاب سریع مقصد...</option>` + all.map(
+        (o) => `<option value="${esc(o.href)}" ${selectedHref === o.href ? "selected" : ""}>${esc(o.label)}</option>`
+      ).join("");
+    }
+
     function renderMenusEditor() {
       document.getElementById("menusEditorList").innerHTML = CMS.menus.map((m, i) => {
         if (!Array.isArray(m.children)) m.children = [];
         const subsHtml = m.children.map((s, si) => `
           <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:8px;padding:8px 10px;border-radius:10px;background:rgba(15,23,42,0.65);border:1px dashed rgba(34,211,238,0.35);">
             <span style="font-size:12px;color:var(--cyan);font-weight:700;">↳ زیرمنو:</span>
-            <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;flex:1;min-width:240px;">
+            <div style="display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:8px;flex:1;min-width:280px;">
               <input class="input" value="${esc(s.label_fa)}" placeholder="زیرمنو (فارسی)" onchange="CMS.menus[${i}].children[${si}].label_fa=this.value;saveLocalDraft();" />
               <input class="input" dir="ltr" value="${esc(s.label_en)}" placeholder="Sub-menu (English)" onchange="CMS.menus[${i}].children[${si}].label_en=this.value;saveLocalDraft();" />
-              <input class="input" dir="ltr" value="${esc(s.href)}" placeholder="#section یا https://..." onchange="CMS.menus[${i}].children[${si}].href=this.value;saveLocalDraft();" />
+              <input id="subHref_${i}_${si}" class="input" dir="ltr" value="${esc(s.href)}" placeholder="#calculator یا ?article=..." onchange="CMS.menus[${i}].children[${si}].href=this.value;saveLocalDraft();" />
+              <select class="input" style="font-size:12px;" onchange="if(this.value){CMS.menus[${i}].children[${si}].href=this.value;document.getElementById('subHref_${i}_${si}').value=this.value;saveLocalDraft();}">
+                ${buildQuickLinkOptions(s.href)}
+              </select>
             </div>
             <div style="display:flex;gap:4px;">
               <button class="btn btn-sm" onclick="moveSubMenu(${i}, ${si}, -1)">↑</button>
@@ -1251,10 +1312,13 @@
         return `
           <div class="item-row" style="flex-direction:column;align-items:stretch;">
             <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
-              <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;flex:1;min-width:260px;">
+              <div style="display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:8px;flex:1;min-width:280px;">
                 <input class="input" value="${esc(m.label_fa)}" placeholder="عنوان فارسی" onchange="CMS.menus[${i}].label_fa=this.value;saveLocalDraft();" />
                 <input class="input" dir="ltr" value="${esc(m.label_en)}" placeholder="English Label" onchange="CMS.menus[${i}].label_en=this.value;saveLocalDraft();" />
-                <input class="input" dir="ltr" value="${esc(m.href)}" placeholder="#section یا https://..." onchange="CMS.menus[${i}].href=this.value;saveLocalDraft();" />
+                <input id="menuHref_${i}" class="input" dir="ltr" value="${esc(m.href)}" placeholder="#section یا https://..." onchange="CMS.menus[${i}].href=this.value;saveLocalDraft();" />
+                <select class="input" style="font-size:12px;" onchange="if(this.value){CMS.menus[${i}].href=this.value;document.getElementById('menuHref_${i}').value=this.value;saveLocalDraft();}">
+                  ${buildQuickLinkOptions(m.href)}
+                </select>
               </div>
               <div style="display:flex;gap:5px;flex-wrap:wrap;">
                 <button class="btn btn-sm btn-cyan" onclick="addSubMenu(${i})">➕ زیرمنو</button>
@@ -1302,6 +1366,62 @@
       [CMS.menus[i], CMS.menus[ni]] = [CMS.menus[ni], CMS.menus[i]];
       saveLocalDraft();
       renderMenusEditor();
+    }
+
+    
+    /* ==================== SUPPORT EMAIL & TICKET REPLIES ==================== */
+    function renderTicketsEditor() {
+      const inp = document.getElementById("cfgSupportEmail");
+      if (inp) inp.value = CMS.supportEmail || "";
+      const wrap = document.getElementById("ticketRepliesList");
+      if (!wrap) return;
+      if (!CMS.ticketReplies.length) {
+        wrap.innerHTML = `<div style="color:var(--muted);font-size:13px;">هنوز پاسخی ثبت نشده است. با دکمه «➕ ثبت پاسخ جدید به تیکت» می‌توانید به کد VEC کاربر پاسخ دهید.</div>`;
+        return;
+      }
+      wrap.innerHTML = CMS.ticketReplies.map((r, i) => `
+        <div class="item-row" style="flex-direction:column;align-items:stretch;">
+          <div style="display:grid;grid-template-columns:160px 1fr 140px auto;gap:8px;align-items:center;">
+            <input class="input" dir="ltr" value="${esc(r.code)}" placeholder="VEC-123456" onchange="CMS.ticketReplies[${i}].code=this.value.trim().toUpperCase();saveLocalDraft();" />
+            <input class="input" value="${esc(r.subject)}" placeholder="موضوع تیکت کاربر..." onchange="CMS.ticketReplies[${i}].subject=this.value;saveLocalDraft();" />
+            <input class="input" dir="ltr" value="${esc(r.date)}" placeholder="تاریخ" onchange="CMS.ticketReplies[${i}].date=this.value;saveLocalDraft();" />
+            <button class="btn btn-sm btn-danger" onclick="CMS.ticketReplies.splice(${i},1);saveLocalDraft();renderTicketsEditor();">✕</button>
+          </div>
+          <textarea class="input" style="margin-top:8px;min-height:70px;" placeholder="متن پاسخ رسمی پشتیبانی..." onchange="CMS.ticketReplies[${i}].reply=this.value;saveLocalDraft();">${esc(r.reply)}</textarea>
+        </div>
+      `).join("");
+    }
+
+    function addTicketReplyRow() {
+      CMS.ticketReplies.unshift({
+        code: "VEC-",
+        subject: "",
+        reply: "",
+        date: new Date().toLocaleDateString("fa-IR")
+      });
+      saveLocalDraft();
+      renderTicketsEditor();
+    }
+
+    async function sendTestSupportEmail() {
+      const em = (document.getElementById("cfgSupportEmail").value || "").trim();
+      if (!em) return showToast("ابتدا آدرس ایمیل خود را وارد کنید.", true);
+      CMS.supportEmail = em;
+      saveLocalDraft();
+      showToast("⏳ در حال ارسال ایمیل آزمایشی...");
+      try {
+        await fetch(`https://formsubmit.co/ajax/${encodeURIComponent(em)}`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json", Accept: "application/json" },
+          body: JSON.stringify({
+            _subject: "[نوسان یار | تست] اتصال سیستم پشتیبانی",
+            Message: "تبریک! سیستم دریافت تیکت‌های سایت navasancar.ir با موفقیت به ایمیل شما متصل شد."
+          })
+        });
+        showToast("✅ ایمیل تست ارسال شد! صندوق ایمیل (و پوشه Spam) خود را چک کرده و لینک فعال‌سازی را تایید کنید.");
+      } catch (e) {
+        showToast("❌ خطا در ارسال ایمیل تست.", true);
+      }
     }
 
     /* ==================== COMMERCE & PRICING ==================== */
