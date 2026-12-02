@@ -229,5 +229,6 @@
     }
   ],
   "ticketReplies": [],
-  "supportEmail": "amr.8531@gmail.com"
+  "supportEmail": "amr.8531@gmail.com",
+  "supportWebhookUrl": "https://script.google.com/macros/s/AKfycbwMMKBEne4fAdpbFZ3bz7XKzKoN6Zox1p4x579SxUWL2Fv33fNFcyKtdnQX5J9M2Vgl/exec"
 }
