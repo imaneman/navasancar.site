@@ -1230,24 +1230,68 @@
     }
 
     function renderMenusEditor() {
-      document.getElementById("menusEditorList").innerHTML = CMS.menus.map((m, i) => `
-        <div class="item-row">
-          <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;flex:1;min-width:260px;">
-            <input class="input" value="${esc(m.label_fa)}" placeholder="عنوان فارسی" onchange="CMS.menus[${i}].label_fa=this.value;saveLocalDraft();" />
-            <input class="input" dir="ltr" value="${esc(m.label_en)}" placeholder="English Label" onchange="CMS.menus[${i}].label_en=this.value;saveLocalDraft();" />
-            <input class="input" dir="ltr" value="${esc(m.href)}" placeholder="#section یا https://..." onchange="CMS.menus[${i}].href=this.value;saveLocalDraft();" />
+      document.getElementById("menusEditorList").innerHTML = CMS.menus.map((m, i) => {
+        if (!Array.isArray(m.children)) m.children = [];
+        const subsHtml = m.children.map((s, si) => `
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:8px;padding:8px 10px;border-radius:10px;background:rgba(15,23,42,0.65);border:1px dashed rgba(34,211,238,0.35);">
+            <span style="font-size:12px;color:var(--cyan);font-weight:700;">↳ زیرمنو:</span>
+            <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;flex:1;min-width:240px;">
+              <input class="input" value="${esc(s.label_fa)}" placeholder="زیرمنو (فارسی)" onchange="CMS.menus[${i}].children[${si}].label_fa=this.value;saveLocalDraft();" />
+              <input class="input" dir="ltr" value="${esc(s.label_en)}" placeholder="Sub-menu (English)" onchange="CMS.menus[${i}].children[${si}].label_en=this.value;saveLocalDraft();" />
+              <input class="input" dir="ltr" value="${esc(s.href)}" placeholder="#section یا https://..." onchange="CMS.menus[${i}].children[${si}].href=this.value;saveLocalDraft();" />
+            </div>
+            <div style="display:flex;gap:4px;">
+              <button class="btn btn-sm" onclick="moveSubMenu(${i}, ${si}, -1)">↑</button>
+              <button class="btn btn-sm" onclick="moveSubMenu(${i}, ${si}, 1)">↓</button>
+              <button class="btn btn-sm btn-danger" onclick="CMS.menus[${i}].children.splice(${si},1);saveLocalDraft();renderMenusEditor();">✕</button>
+            </div>
           </div>
-          <div style="display:flex;gap:5px;">
-            <button class="btn btn-sm" onclick="moveMenu(${i}, -1)">↑</button>
-            <button class="btn btn-sm" onclick="moveMenu(${i}, 1)">↓</button>
-            <button class="btn btn-sm btn-danger" onclick="CMS.menus.splice(${i},1);saveLocalDraft();renderMenusEditor();">✕</button>
+        `).join("");
+
+        return `
+          <div class="item-row" style="flex-direction:column;align-items:stretch;">
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+              <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;flex:1;min-width:260px;">
+                <input class="input" value="${esc(m.label_fa)}" placeholder="عنوان فارسی" onchange="CMS.menus[${i}].label_fa=this.value;saveLocalDraft();" />
+                <input class="input" dir="ltr" value="${esc(m.label_en)}" placeholder="English Label" onchange="CMS.menus[${i}].label_en=this.value;saveLocalDraft();" />
+                <input class="input" dir="ltr" value="${esc(m.href)}" placeholder="#section یا https://..." onchange="CMS.menus[${i}].href=this.value;saveLocalDraft();" />
+              </div>
+              <div style="display:flex;gap:5px;flex-wrap:wrap;">
+                <button class="btn btn-sm btn-cyan" onclick="addSubMenu(${i})">➕ زیرمنو</button>
+                <button class="btn btn-sm" onclick="moveMenu(${i}, -1)">↑</button>
+                <button class="btn btn-sm" onclick="moveMenu(${i}, 1)">↓</button>
+                <button class="btn btn-sm btn-danger" onclick="CMS.menus.splice(${i},1);saveLocalDraft();renderMenusEditor();">✕</button>
+              </div>
+            </div>
+            ${subsHtml ? `<div style="padding-right:18px;">${subsHtml}</div>` : ""}
           </div>
-        </div>
-      `).join("");
+        `;
+      }).join("");
     }
 
     function addMenu() {
-      CMS.menus.push({ id: "m-" + Date.now(), label_fa: "منوی جدید", label_en: "New Menu", href: "#articles" });
+      CMS.menus.push({ id: "m-" + Date.now(), label_fa: "منوی جدید", label_en: "New Menu", href: "#articles", children: [] });
+      saveLocalDraft();
+      renderMenusEditor();
+    }
+
+    function addSubMenu(menuIdx) {
+      if (!Array.isArray(CMS.menus[menuIdx].children)) CMS.menus[menuIdx].children = [];
+      CMS.menus[menuIdx].children.push({
+        id: "sm-" + Date.now(),
+        label_fa: "زیرمنوی جدید",
+        label_en: "New Sub-menu",
+        href: "#simulator"
+      });
+      saveLocalDraft();
+      renderMenusEditor();
+    }
+
+    function moveSubMenu(menuIdx, subIdx, dir) {
+      const list = CMS.menus[menuIdx].children || [];
+      const ni = subIdx + dir;
+      if (ni < 0 || ni >= list.length) return;
+      [list[subIdx], list[ni]] = [list[ni], list[subIdx]];
       saveLocalDraft();
       renderMenusEditor();
     }
