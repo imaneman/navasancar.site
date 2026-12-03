@@ -1,13 +1,20 @@
 {
-  "name": "نوسان یار | Vectora",
-  "short_name": "نوسان یار",
+  "name": "هنروندان | دیوار و شبکه تخصصی هنرمندان تئاتر",
+  "short_name": "هنروندان",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#060b16",
-  "theme_color": "#060b16",
+  "background_color": "#0B1120",
+  "theme_color": "#06B6D4",
   "icons": [
-    { "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml" },
-    { "src": "/apple-touch-icon.png", "sizes": "180x180", "type": "image/png" },
-    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png" }
+    {
+      "src": "/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
   ]
 }
