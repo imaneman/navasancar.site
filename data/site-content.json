@@ -64,5 +64,13 @@
   "supportEmail": "",
   "supportWebhookUrl": "",
   "zibalMerchantId": "6b13fdfa2a1b4111a8956474",
-  "zibalWorkerUrl": "https://zibal-pay.amr-8531.workers.dev"
+  "zibalWorkerUrl": "https://zibal-pay.amr-8531.workers.dev",
+  "adminAuth": {
+    "username": "imaneman",
+    "passHash": "95021172bb9a09187f0fac05eb5438ff7c1c1efaafb6ec7b714ad6b5933bdbef",
+    "totpEnabled": false,
+    "encTotp": "",
+    "salt": "",
+    "iv": ""
+  }
 }
