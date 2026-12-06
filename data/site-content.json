@@ -1,6 +1,6 @@
 {
   "sliderIntervalMs": 10000,
-  "paymentGatewayActive": true,
+  "paymentGatewayActive": false,
   "downloads": {},
   "menus": [],
   "slides": [],
