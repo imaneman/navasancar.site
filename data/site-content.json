@@ -68,9 +68,9 @@
   "adminAuth": {
     "username": "imaneman",
     "passHash": "95021172bb9a09187f0fac05eb5438ff7c1c1efaafb6ec7b714ad6b5933bdbef",
-    "totpEnabled": false,
-    "encTotp": "",
-    "salt": "",
-    "iv": ""
+    "totpEnabled": true,
+    "encTotp": "9P08h5jypb2oqKzRg1ifVC+quA6qJ2trgt6wa+hTlqR3pzSmLrujHmZ8",
+    "salt": "Gc9MI8P6KeBvERSoOh8Z9g==",
+    "iv": "C7ETeRwV//Pi39gX"
   }
 }
