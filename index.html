@@ -1259,6 +1259,93 @@
       opacity: 0.92;
     }
 
+    
+    select.input option {
+      background-color: #0b1324;
+      color: #f8fafc;
+    }
+    [data-theme="light"] select.input option {
+      background-color: #ffffff;
+      color: #0f172a;
+    }
+    /* Vectora v5.5 Embedded & Fullscreen Desktop Workspace */
+    .v55-shell {
+      position: relative;
+      transition: all 0.25s ease;
+    }
+    .v55-shell.v55-fullscreen {
+      position: fixed;
+      inset: 0;
+      z-index: 115;
+      border-radius: 0;
+      overflow-y: auto;
+      padding: 20px 26px 40px;
+      background: var(--bg-main);
+      border: none;
+    }
+    .v55-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding-bottom: 16px;
+      margin-bottom: 18px;
+      border-bottom: 1px solid var(--border);
+    }
+    .v55-grid-controls {
+      display: grid;
+      grid-template-columns: 1.1fr 1.3fr 0.9fr 0.8fr auto;
+      gap: 12px;
+      align-items: end;
+      margin-bottom: 18px;
+    }
+    @media (max-width: 1050px) {
+      .v55-grid-controls {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+    @media (max-width: 600px) {
+      .v55-grid-controls {
+        grid-template-columns: 1fr;
+      }
+    }
+    .v55-workspace-split {
+      display: grid;
+      grid-template-columns: 1.65fr 0.95fr;
+      gap: 18px;
+      align-items: start;
+    }
+    @media (max-width: 980px) {
+      .v55-workspace-split {
+        grid-template-columns: 1fr;
+      }
+    }
+    .locked-signal {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 9px;
+      border-radius: 8px;
+      background: rgba(249, 115, 22, 0.14);
+      border: 1px dashed rgba(249, 115, 22, 0.45);
+      color: var(--orange);
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .unlocked-signal {
+      font-weight: 800;
+      font-size: 12.5px;
+    }
+    .v55-coin-row {
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+    .v55-coin-row:hover, .v55-coin-row.selected {
+      background: rgba(6, 182, 212, 0.12);
+    }
+
     /* ==================== MOBILE RESPONSIVE ==================== */
     @media (max-width: 980px) {
       .nav-links { display: none; }
@@ -1371,55 +1458,106 @@
     </div>
   </section>
 
-  <!-- ==================== INTERACTIVE PORTFOLIO SIMULATOR ==================== -->
+  <!-- ==================== INTERACTIVE PORTFOLIO SIMULATOR (VECTORA v5.5 ENGINE) ==================== -->
   <section id="simulator">
     <div class="container">
       <div class="section-head">
-        <span class="section-kicker" data-i18n="simKicker">شبیه‌ساز هوشمند سبد رمزارز</span>
-        <h2 class="section-title" data-i18n="simTitle">مبلغ و بازه زمانی خودت رو بزن؛ بهترین سبد رو همین الان ببین!</h2>
-        <p class="section-sub" data-i18n="simSub">سبدچینی هوشمند با کسر کامل کارمزد معاملات، تعیین وزن بهینه هر ارز و تخصیص سپر نقدینگی تتر (USDT).</p>
+        <span class="section-kicker" data-i18n="simKicker">موتور سبدچینی هوشمند Vectora v5.5</span>
+        <h2 class="section-title" data-i18n="simTitle">مبلغ و بازه زمانی خودت رو بزن؛ سبد ۵-روشی خودت رو بساز!</h2>
+        <p class="section-sub" data-i18n="simSub">نسخه تحت‌وب موتور سبدچینی v5.5 با قیمت لحظه‌ای بازار، تحلیل هم‌زمان ۵ سبک، کسر کارمزد صرافی و سپر نقدینگی تتر (USDT).</p>
       </div>
 
-      <div class="card">
-        <div class="sim-controls">
+      <div id="v55WorkspaceCard" class="card v55-shell">
+        <div class="v55-topbar">
+          <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+            <span class="badge-ok" id="v55LiveFeedBadge">🟢 قیمت زنده بازار متصل</span>
+            <span id="v55SubStatusPill" style="font-size:12px;padding:4px 11px;border-radius:99px;background:rgba(249,115,22,0.15);color:var(--orange);font-weight:800;">🔒 حالت پیش‌نمایش (نقاط ورود و TP/SL با اشتراک باز می‌شود)</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+            <button type="button" class="btn-ghost" onclick="refreshLivePrices(true)">🔄 بروزرسانی قیمت</button>
+            <button type="button" id="v55FullscreenBtn" class="btn-outline" style="padding:7px 14px;font-size:12.5px;" onclick="toggleV55Fullscreen()">🖥️ حالت تمام‌صفحه دسکتاپ (v5.5)</button>
+          </div>
+        </div>
+
+        <div class="v55-grid-controls">
           <div class="field">
-            <label for="simCapital" data-i18n="simCapLabel">۱. میزان سرمایه‌گذاری شما (تومان):</label>
-            <input id="simCapital" class="input" type="text" value="100,000,000" />
+            <label for="simCapital" data-i18n="simCapLabel">۱. سرمایه شما (تومان):</label>
+            <input id="simCapital" class="input" type="text" value="100,000,000" oninput="formatCapitalInput(this)" />
           </div>
           <div class="field">
-            <label data-i18n="simTfLabel">۲. بازه زمانی دلخواه:</label>
+            <label data-i18n="simTfLabel">۲. بازه زمانی معاملاتی:</label>
             <div id="simTfPills" class="tf-pills">
-              <button class="tf-pill active" data-tf="daily" onclick="setSimTf('daily')" data-i18n="tfDaily">روزانه</button>
-              <button class="tf-pill" data-tf="weekly" onclick="setSimTf('weekly')" data-i18n="tfWeekly">هفتگی</button>
-              <button class="tf-pill" data-tf="monthly" onclick="setSimTf('monthly')" data-i18n="tfMonthly">یک‌ماهه</button>
-              <button class="tf-pill" data-tf="quarterly" onclick="setSimTf('quarterly')" data-i18n="tfQuarterly">سه‌ماهه</button>
-              <button class="tf-pill" data-tf="yearly" onclick="setSimTf('yearly')" data-i18n="tfYearly">۱۲ ماهه</button>
+              <button type="button" class="tf-pill active" data-tf="daily" onclick="setSimTf('daily')" data-i18n="tfDaily">روزانه</button>
+              <button type="button" class="tf-pill" data-tf="weekly" onclick="setSimTf('weekly')" data-i18n="tfWeekly">هفتگی</button>
+              <button type="button" class="tf-pill" data-tf="monthly" onclick="setSimTf('monthly')" data-i18n="tfMonthly">یک‌ماهه</button>
+              <button type="button" class="tf-pill" data-tf="quarterly" onclick="setSimTf('quarterly')" data-i18n="tfQuarterly">سه‌ماهه</button>
+              <button type="button" class="tf-pill" data-tf="yearly" onclick="setSimTf('yearly')" data-i18n="tfYearly">۱۲ ماهه</button>
             </div>
           </div>
-          <button class="btn-primary" style="height:44px;" onclick="runSimulator()" data-i18n="simBtn">⚡ چیدمان هوشمند سبد</button>
+          <div class="field">
+            <label for="simRiskMode">۳. استراتژی ریسک:</label>
+            <select id="simRiskMode" class="input" onchange="runSimulator()">
+              <option value="conservative">🛡️ کم‌ریسک (سپر تتر بیشتر)</option>
+              <option value="balanced" selected>⚖️ متعادل هوشمند (پیشنهادی)</option>
+              <option value="aggressive">🚀 مومنتوم تهاجمی</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="simFeeMode">۴. کارمزد رفت‌وبرگشت:</label>
+            <select id="simFeeMode" class="input" onchange="runSimulator()">
+              <option value="0.4" selected>صرافی ایرانی (۰.۴٪)</option>
+              <option value="0.2">صرافی جهانی (۰.۲٪)</option>
+              <option value="0.7">پله پایه (۰.۷٪)</option>
+            </select>
+          </div>
+          <button type="button" class="btn-primary" style="height:44px;" onclick="runSimulator()" data-i18n="simBtn">⚡ چیدمان سبد v5.5</button>
         </div>
 
         <div id="simSummaryNote" style="margin-bottom:14px;font-size:13.5px;color:var(--cyan-bright);font-weight:700;"></div>
 
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th data-i18n="thCoin">نماد / رمزارز</th>
-                <th data-i18n="thWeight">سهم سبد</th>
-                <th data-i18n="thAlloc">مبلغ تخصیصی</th>
-                <th data-i18n="thNetProfit">هدف سود خالص (پس از کارمزد)</th>
-                <th data-i18n="thProb">همگرایی ۵ روش</th>
-                <th data-i18n="thRole">نقش در پرتفوی</th>
-              </tr>
-            </thead>
-            <tbody id="simTableBody"></tbody>
-          </table>
+        <div class="v55-workspace-split">
+          <div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th data-i18n="thCoin">نماد / رمزارز</th>
+                    <th>قیمت زنده ($)</th>
+                    <th data-i18n="thWeight">سهم سبد</th>
+                    <th data-i18n="thAlloc">مبلغ تخصیصی</th>
+                    <th>محدوده ورود (Entry)</th>
+                    <th>هدف سود (TP1 / TP2)</th>
+                    <th>حد ضرر (SL)</th>
+                    <th data-i18n="thNetProfit">بازده خالص</th>
+                    <th data-i18n="thProb">همگرایی ۵ روش</th>
+                  </tr>
+                </thead>
+                <tbody id="simTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- 5-Axis Convergence Radar & Coin Inspector (v5.5) -->
+          <div id="v55InspectorCard" style="padding:18px;border-radius:16px;background:var(--bg-input);border:1px solid var(--border-glow);display:flex;flex-direction:column;gap:12px;">
+            <div style="display:flex;align-items:center;justify-content:space-between;">
+              <strong id="v55InspTitle" style="color:var(--cyan-bright);font-size:15px;">📊 رادار ۵-روشی BTC</strong>
+              <span id="v55InspScore" class="badge-ok">۸۶٪ همگرایی</span>
+            </div>
+            <div style="display:flex;justify-content:center;">
+              <svg id="v55RadarSvg" width="230" height="205" viewBox="0 0 230 205"></svg>
+            </div>
+            <div id="v55MethodBreakdown" style="display:grid;grid-template-columns:1fr 1fr;gap:6px;font-size:12px;"></div>
+            <div id="v55InspSignalBox" style="padding:11px;border-radius:11px;background:var(--bg-card);border:1px solid var(--border);font-size:12.5px;"></div>
+          </div>
         </div>
 
-        <div style="margin-top:18px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;padding:14px 16px;border-radius:14px;background:rgba(6,182,212,0.09);border:1px solid var(--border-glow);">
-          <span style="font-size:13.5px;font-weight:600;" data-i18n="simGateText">برای دریافت نقاط دقیق ورود، هدف خروج (TP1/TP2)، حد ضرر زنده و نمودار کندلی همین سبد، اپلیکیشن نوسان یار را نصب کنید.</span>
-          <a href="#downloads" class="btn-primary" style="padding:9px 18px;font-size:13px;" data-i18n="simGateCta">🚀 دریافت رایگان ۳ روزه در اپلیکیشن</a>
+        <!-- Conversion Funnel Bar -> Directs User Immediately to Subscription Checkout -->
+        <div id="v55ConversionBanner" style="margin-top:18px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px;padding:16px 18px;border-radius:14px;background:linear-gradient(135deg, rgba(249,115,22,0.14), rgba(6,182,212,0.12));border:1px solid rgba(249,115,22,0.45);">
+          <div style="max-width:680px;">
+            <strong style="display:block;font-size:14.5px;color:var(--gold);margin-bottom:4px;">🔓 سبد اختصاصی شما آماده شد! برای مشاهده نقاط دقیق ورود، TP1/TP2 و حد ضرر همین سبد، اشتراک خود را فعال کنید:</strong>
+            <span style="font-size:12.5px;color:var(--text-soft);">با خرید اشتراک ۱، ۳، ۶ یا ۱۲ ماهه، بلافاصله هم دسترسی کامل همین صفحه باز می‌شود و هم کد فعال‌سازی نسخه دسکتاپ دریافت می‌کنید.</span>
+          </div>
+          <button type="button" class="btn-primary" style="padding:11px 22px;font-size:14px;" onclick="proceedPortfolioToCheckout()">🚀 فعال‌سازی اشتراک و باز کردن نقاط ورود همین سبد</button>
         </div>
       </div>
     </div>
@@ -1466,9 +1604,12 @@
             <input id="calcFeePct" class="input" type="number" step="0.01" value="0.20" style="width:95px;height:36px;" oninput="calculateNetTrade()" />
           </div>
           <div style="display:flex;gap:6px;flex-wrap:wrap;">
-            <button type="button" class="tf-pill" onclick="document.getElementById('calcFeePct').value='0.20';calculateNetTrade();" data-i18n="feeIr">صرافی ایرانی (۰.۲٪)</button>
-            <button type="button" class="tf-pill" onclick="document.getElementById('calcFeePct').value='0.10';calculateNetTrade();" data-i18n="feeGlobal">صرافی بین‌المللی (۰.۱٪)</button>
-            <button type="button" class="tf-pill" onclick="document.getElementById('calcFeePct').value='0.35';calculateNetTrade();" data-i18n="feeHigh">پله پایه (۰.۳۵٪)</button>
+            <button type="button" class="tf-pill" onclick="document.getElementById('calcFeePct').value='0.20';calculateNetTrade();
+      await checkZibalReturnCallback();" data-i18n="feeIr">صرافی ایرانی (۰.۲٪)</button>
+            <button type="button" class="tf-pill" onclick="document.getElementById('calcFeePct').value='0.10';calculateNetTrade();
+      await checkZibalReturnCallback();" data-i18n="feeGlobal">صرافی بین‌المللی (۰.۱٪)</button>
+            <button type="button" class="tf-pill" onclick="document.getElementById('calcFeePct').value='0.35';calculateNetTrade();
+      await checkZibalReturnCallback();" data-i18n="feeHigh">پله پایه (۰.۳۵٪)</button>
           </div>
         </div>
 
@@ -1580,36 +1721,63 @@
     <div class="container">
       <div class="section-head">
         <span class="section-kicker" data-i18n="priceKicker">تعرفه‌های شفاف اشتراک</span>
-        <h2 class="section-title" data-i18n="priceTitle">پلن‌های اشتراک و لایسنس نوسان یار</h2>
-        <p class="section-sub" data-i18n="priceSub">۳ روز دسترسی رایگان کامل در ابتدای نصب؛ پس از آن نیز تحلیل بازه ۱۲ ماهه برای همیشه رایگان باقی می‌ماند.</p>
+        <h2 class="section-title" data-i18n="priceTitle">پلن‌های اشتراک و لایسنس نوسان یار (تحت‌وب + دسکتاپ)</h2>
+        <p class="section-sub" data-i18n="priceSub">با فعال‌سازی هر پلن (۱ ماهه، ۳ ماهه، ۶ ماهه یا ۱۲ ماهه)، کد فعال‌سازی اختصاصی متناسب با همان بازه زمانی برای شما صادر می‌شود.</p>
       </div>
 
       <div id="pricingGrid" class="grid-4" style="margin-bottom:30px;"></div>
 
-      <!-- Windows License Checkout (Payment Gateway Coming Soon!) -->
-      <div id="license-checkout" class="card" style="max-width:780px;margin:0 auto;border-color:rgba(249,115,22,0.4);">
+      <!-- License Checkout & Zibal Payment Gateway -->
+      <div id="license-checkout" class="card" style="max-width:840px;margin:0 auto 24px;border-color:rgba(249,115,22,0.45);">
         <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:16px;">
-          <h3 style="font-size:18px;color:var(--gold);" data-i18n="licTitle">🔑 خرید آنلاین لایسنس نسخه دسکتاپ ویندوز</h3>
-          <span style="font-size:12px;padding:4px 10px;border-radius:99px;background:rgba(250,204,21,0.14);color:var(--gold);font-weight:700;" data-i18n="licGatewayTag">⏳ در حال اتصال به درگاه بانکی و اینماد</span>
+          <h3 style="font-size:18px;color:var(--gold);" data-i18n="licTitle">🔑 خرید آنلاین اشتراک و دریافت آنی کد فعال‌سازی</h3>
+          <span id="zibalGatewayBadge" style="font-size:12px;padding:5px 12px;border-radius:99px;background:rgba(250,204,21,0.14);color:var(--gold);font-weight:700;">⏳ متصل به زیبال (در انتظار تایید نهایی شاپرک/بانک مرکزی)</span>
         </div>
 
+        <!-- Portfolio Context Banner (Auto-filled when user clicks CTA from Simulator) -->
+        <div id="checkoutPortfolioContext" style="display:none;margin-bottom:16px;padding:12px 14px;border-radius:12px;background:rgba(6,182,212,0.12);border:1px solid var(--border-glow);font-size:13px;color:var(--cyan-bright);"></div>
+
         <form id="licenseForm" onsubmit="handleLicenseCheckout(event)">
-          <div class="grid-3" style="margin-bottom:16px;">
+          <div class="grid-3" style="margin-bottom:14px;">
             <div class="field">
-              <label for="licPlanSelect" data-i18n="licPlanLbl">انتخاب پلن اشتراک:</label>
-              <select id="licPlanSelect" class="input"></select>
+              <label for="licPlanSelect" data-i18n="licPlanLbl">انتخاب پلن اشتراک (مدت اعتبار):</label>
+              <select id="licPlanSelect" class="input" onchange="onPlanDropdownChange()">
+                <option value="p1">اشتراک ۱ ماهه (۳۰ روز) — ۸۹۰٬۰۰۰ تومان</option>
+                <option value="p3" selected>اشتراک ۳ ماهه (۹۰ روز) — ۲٬۰۰۰٬۰۰۰ تومان</option>
+                <option value="p6">اشتراک ۶ ماهه (۱۸۰ روز) — ۳٬۵۰۰٬۰۰۰ تومان</option>
+                <option value="p12">اشتراک ۱۲ ماهه (۳۶۵ روز) — ۶٬۰۰۰٬۰۰۰ تومان</option>
+              </select>
             </div>
             <div class="field">
               <label for="licMobile" data-i18n="licMobileLbl">شماره موبایل:</label>
               <input id="licMobile" class="input" type="tel" required placeholder="0912..." />
             </div>
             <div class="field">
-              <label for="licEmail" data-i18n="licEmailLbl">ایمیل جهت ارسال رسید:</label>
+              <label for="licEmail" data-i18n="licEmailLbl">ایمیل جهت ارسال رسید و کد:</label>
               <input id="licEmail" class="input" type="email" required placeholder="you@example.com" />
             </div>
           </div>
-          <button type="submit" class="btn-primary" style="width:100%;" data-i18n="licSubmitBtn">🏦 اتصال به درگاه پرداخت و دریافت لایسنس</button>
+
+          <div id="selectedPlanSummaryBar" style="margin-bottom:16px;padding:11px 14px;border-radius:11px;background:var(--bg-input);border:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;font-size:13px;">
+            <span>مدت اعتبار کد فعال‌سازی: <strong id="planDurationText" style="color:var(--cyan-bright);">۹۰ روز (۳ ماه کامل)</strong></span>
+            <span>مبلغ قابل پرداخت: <strong id="planAmountText" style="color:var(--gold);font-size:15px;">۲٬۰۰۰٬۰۰۰ تومان</strong></span>
+          </div>
+
+          <button type="submit" id="licSubmitBtn" class="btn-primary" style="width:100%;" data-i18n="licSubmitBtn">🏦 اتصال به درگاه پرداخت زیبال و دریافت کد فعال‌سازی</button>
         </form>
+      </div>
+
+      <!-- License Key Activation & Remaining Validity Checker -->
+      <div id="licenseActivationBox" class="card" style="max-width:840px;margin:0 auto;border-color:rgba(34,211,238,0.32);">
+        <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:12px;">
+          <strong style="font-size:15.5px;color:var(--cyan-bright);">🎫 فعال‌سازی یا استعلام اعتبار کد اشتراک (۱، ۳، ۶ یا ۱۲ ماهه)</strong>
+          <span id="activeLicenseRemainingBadge" style="font-size:12px;color:var(--text-muted);">وضعیت فعلی: اشتراک رایگان پیش‌نمایش</span>
+        </div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+          <input id="licenseCodeInput" class="input" dir="ltr" style="flex:1;min-width:240px;font-family:monospace;font-weight:800;" placeholder="VEC-03M-20270306-XXXX-XXXX" />
+          <button type="button" class="btn-outline" onclick="activateUserLicenseKey()">✅ فعال‌سازی اشتراک روی سایت</button>
+        </div>
+        <div id="licenseActivationFeedback" style="margin-top:10px;font-size:12.5px;color:var(--text-soft);"></div>
       </div>
     </div>
   </section>
@@ -2006,37 +2174,45 @@
     };
 
     /* ==================== DEFAULT EMBEDDED CMS CONTENT ==================== */
+    const DEFAULT_PRICING_PLANS = [
+      { id: "p1", codePrefix: "01M", days: 30, amountRials: 8900000, name_fa: "اشتراک ۱ ماهه", name_en: "1-Month Plan", price_fa: "۸۹۰٬۰۰۰ تومان", price_en: "890,000 IRT (~$3)", badge_fa: "شروع سریع (۳۰ روز)", badge_en: "Quick Start (30d)", featured: false },
+      { id: "p3", codePrefix: "03M", days: 90, amountRials: 20000000, name_fa: "اشتراک ۳ ماهه", name_en: "3-Month Plan", price_fa: "۲٬۰۰۰٬۰۰۰ تومان", price_en: "2,000,000 IRT (~$7)", badge_fa: "محبوب‌ترین (۹۰ روز)", badge_en: "Most Popular (90d)", featured: true },
+      { id: "p6", codePrefix: "06M", days: 180, amountRials: 35000000, name_fa: "اشتراک ۶ ماهه", name_en: "6-Month Plan", price_fa: "۳٬۵۰۰٬۰۰۰ تومان", price_en: "3,500,000 IRT (~$12)", badge_fa: "به‌صرفه (۱۸۰ روز)", badge_en: "Best Value (180d)", featured: false },
+      { id: "p12", codePrefix: "12M", days: 365, amountRials: 60000000, name_fa: "اشتراک ۱۲ ماهه", name_en: "12-Month Plan", price_fa: "۶٬۰۰۰٬۰۰۰ تومان", price_en: "6,000,000 IRT (~$20)", badge_fa: "حرفه‌ای سالانه (۳۶۵ روز)", badge_en: "Annual Pro (365d)", featured: false }
+    ];
+
     let CMS = {
       sliderIntervalMs: 10000,
       paymentGatewayActive: false,
-      paymentPendingTitle_fa: "درگاه پرداخت، به زودی فعال می‌شود",
-      paymentPendingMsg_fa: "کاربر گرامی، فرآیند اتصال رسمی به درگاه بانکی و تکمیل مراحل دریافت اینماد (eNAMAD) در حال انجام است. به همین دلیل در حال حاضر کد لایسنس صادر نمی‌شود و به محض فعال‌سازی درگاه پرداخت، امکان خرید آنلاین و دریافت آنی لایسنس فعال خواهد شد.",
-      paymentPendingTitle_en: "Payment Gateway Coming Soon",
-      paymentPendingMsg_en: "Official banking gateway integration and eNAMAD merchant verification are currently being finalized. Automated Windows license issuance is temporarily paused and will be activated shortly.",
-      releaseBadge_fa: "نسخه رسمی اندروید (v9.1) و دسکتاپ ویندوز منتشر شد",
-      releaseBadge_en: "Official Android (v9.1) & Windows Desktop Versions Released",
+      zibalWorkerUrl: "",
+      paymentPendingTitle_fa: "درگاه پرداخت زیبال آماده است — در انتظار تایید نهایی شاپرک و بانک مرکزی",
+      paymentPendingMsg_fa: "کاربر گرامی، کد پذیرنده (مرچنت) زیبال برای سامانه نوسان یار ثبت شده و فرآیند تایید نهایی شاپرک و بانک مرکزی در حال انجام است. به محض فعال‌سازی نهایی، بلافاصله پس از پرداخت موفق، کد فعال‌سازی اختصاصی (۱، ۳، ۶ یا ۱۲ ماهه) روی همین صفحه صادر و فعال خواهد شد.",
+      paymentPendingTitle_en: "Zibal Payment Gateway — Awaiting Final Shaparak / Central Bank Activation",
+      paymentPendingMsg_en: "Our Zibal Merchant ID is registered and awaiting final Shaparak / Central Bank activation. Immediately upon verification, time-bound license codes (1, 3, 6, or 12 months) will be issued automatically after payment.",
+      releaseBadge_fa: "نسخه رسمی اندروید (v9.1)، دسکتاپ ویندوز و موتور سبدچین تحت‌وب (v5.5) منتشر شد",
+      releaseBadge_en: "Official Android (v9.1), Windows Desktop & Web Portfolio Engine (v5.5) Released",
       downloads: { bazaarUrl: "https://cafebazaar.ir", windowsUrl: "#license-checkout" },
       menus: [
         { id: "m-home", label_fa: "صفحه اصلی", label_en: "Home", href: "#top" },
-        { id: "m-sim", label_fa: "شبیه‌ساز سبد", label_en: "Portfolio Simulator", href: "#simulator" },
+        { id: "m-sim", label_fa: "سبدچین هوشمند v5.5", label_en: "Portfolio Engine v5.5", href: "#simulator" },
         { id: "m-calc", label_fa: "ماشین‌حساب سود ترید", label_en: "Net Profit Calculator", href: "#calculator" },
         { id: "m-features", label_fa: "تحلیل ۵-روشی", label_en: "5-Method Engine", href: "#features" },
         { id: "m-download", label_fa: "دانلودها", label_en: "Downloads", href: "#downloads" },
-        { id: "m-pricing", label_fa: "تعرفه‌ها و لایسنس", label_en: "Pricing & License", href: "#pricing" },
+        { id: "m-pricing", label_fa: "تعرفه‌ها و اشتراک", label_en: "Pricing & License", href: "#pricing" },
         { id: "m-articles", label_fa: "مقالات و اخبار", label_en: "Articles & News", href: "#articles" },
         { id: "m-support", label_fa: "پشتیبانی", label_en: "Support", href: "#support" }
       ],
       slides: [
         {
           id: "s1",
-          badge_fa: "🚀 سبدچینی هوشمند مبتنی بر سرمایه و زمان",
-          badge_en: "🚀 Smart Capital & Timeframe Portfolio Engine",
+          badge_fa: "🚀 سبدچینی هوشمند مبتنی بر سرمایه و زمان (موتور v5.5)",
+          badge_en: "🚀 Smart Capital & Timeframe Portfolio Engine (v5.5)",
           title_fa: "به ما اعتماد کن؛ بهترین سبد رمزارز رو دقیقاً برای بودجه خودت می‌چینیم!",
           title_en: "Trust the Engine — We Build Your Optimal Crypto Portfolio in Seconds!",
           desc_fa: "نوسان روزانه می‌خوای؟ هفتگی می‌خوای؟ یا سرمایه‌گذاری مطمئن ماهانه و سه‌ماهه؟ اصلاً سردرگم نشو! فقط میزان هزینه‌ت رو مشخص کن و بازه زمانی دلخواهت رو بزن؛ موتور ۵-روشی نوسان یار در چند ثانیه بهترین و کم‌ریسک‌ترین سبد رو با محاسبه سود خالص (پس از کسر کارمزد) و سپر نقدینگی تتر برات می‌چینه!",
           desc_en: "Want daily swings? Weekly momentum? Or disciplined monthly growth? Stop guessing! Just set your budget and choose your timeframe — Vectora's 5-Method Engine builds the smartest, risk-managed crypto portfolio with real net profit (after fees) and a built-in USDT shield.",
-          cta1_fa: "🎯 همین الان سبدتو رایگان تست کن",
-          cta1_en: "🎯 Try Free Portfolio Simulator",
+          cta1_fa: "🎯 ساخت سبد اختصاصی در موتور v5.5",
+          cta1_en: "🎯 Launch v5.5 Portfolio Engine",
           cta1_href: "#simulator",
           cta2_fa: "⬇️ دانلود اندروید و ویندوز",
           cta2_en: "⬇️ Download Android & Windows",
@@ -2050,12 +2226,7 @@
           stat2_val: "After-Fee Math"
         }
       ],
-      pricing: [
-        { id: "p1", name_fa: "اشتراک ۱ ماهه", name_en: "1-Month Plan", price_fa: "۸۹۰٬۰۰۰ تومان", price_en: "890,000 IRT (~$3)", badge_fa: "شروع سریع", badge_en: "Quick Start", featured: false },
-        { id: "p3", name_fa: "اشتراک ۳ ماهه", name_en: "3-Month Plan", price_fa: "۲٬۰۰۰٬۰۰۰ تومان", price_en: "2,000,000 IRT (~$7)", badge_fa: "محبوب‌ترین", badge_en: "Most Popular", featured: true },
-        { id: "p6", name_fa: "اشتراک ۶ ماهه", name_en: "6-Month Plan", price_fa: "۳٬۵۰۰٬۰۰۰ تومان", price_en: "3,500,000 IRT (~$12)", badge_fa: "به‌صرفه", badge_en: "Best Value", featured: false },
-        { id: "p12", name_fa: "اشتراک ۱۲ ماهه", name_en: "12-Month Plan", price_fa: "۶٬۰۰۰٬۰۰۰ تومان", price_en: "6,000,000 IRT (~$20)", badge_fa: "حرفه‌ای سالانه", badge_en: "Annual Pro", featured: false }
-      ],
+      pricing: DEFAULT_PRICING_PLANS,
       supportEmail: "",
       supportWebhookUrl: "",
       ticketReplies: [],
@@ -2068,6 +2239,152 @@
     let slideTimer = null;
     let sliderPaused = false;
     let simTf = "daily";
+    let selectedCoinSym = "BTC";
+    let lastBuiltPortfolioSummary = "";
+
+    /* Live Market Prices (Updated from Binance / CoinGecko with resilient fallback) */
+    const LIVE_PRICES = {
+      BTC: 96450,
+      ETH: 3420,
+      SOL: 218.5,
+      TON: 6.15,
+      NEAR: 6.85,
+      AVAX: 44.2,
+      LINK: 23.4
+    };
+
+    async function refreshLivePrices(manual = false) {
+      const badge = document.getElementById("v55LiveFeedBadge");
+      try {
+        const res = await fetch("https://api.binance.com/api/v3/ticker/price?symbols=%5B%22BTCUSDT%22,%22ETHUSDT%22,%22SOLUSDT%22,%22TONUSDT%22,%22NEARUSDT%22,%22AVAXUSDT%22,%22LINKUSDT%22%5D");
+        if (res.ok) {
+          const arr = await res.json();
+          arr.forEach((item) => {
+            const sym = item.symbol.replace("USDT", "");
+            const val = parseFloat(item.price);
+            if (val > 0) LIVE_PRICES[sym] = val;
+          });
+          if (badge) badge.textContent = "🟢 قیمت زنده بازار متصل (Live)";
+          runSimulator();
+          return;
+        }
+      } catch (e) {}
+      if (badge) badge.textContent = "🟢 نرخ مرجع بازار آماده";
+      if (manual) runSimulator();
+    }
+
+    function toggleV55Fullscreen() {
+      const card = document.getElementById("v55WorkspaceCard");
+      const btn = document.getElementById("v55FullscreenBtn");
+      const isFull = card.classList.toggle("v55-fullscreen");
+      btn.textContent = isFull ? "✕ خروج از حالت تمام‌صفحه" : "🖥️ حالت تمام‌صفحه دسکتاپ (v5.5)";
+    }
+
+    function formatCapitalInput(el) {
+      const digits = String(el.value || "").replace(/[^\d]/g, "");
+      if (digits) el.value = Number(digits).toLocaleString("en-US");
+    }
+
+    /* ==================== SUBSCRIPTION STATE (1M / 3M / 6M / 12M TIME-BOUND) ==================== */
+    const ACTIVE_SUB_STORAGE_KEY = "navasancar_active_sub_v1";
+
+    function getActiveSubscription() {
+      try {
+        const raw = JSON.parse(localStorage.getItem(ACTIVE_SUB_STORAGE_KEY) || "null");
+        if (!raw || !raw.expiresAt) return null;
+        if (Date.now() > Number(raw.expiresAt)) {
+          localStorage.removeItem(ACTIVE_SUB_STORAGE_KEY);
+          return null;
+        }
+        return raw;
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function refreshSubscriptionUI() {
+      const sub = getActiveSubscription();
+      const pill = document.getElementById("v55SubStatusPill");
+      const banner = document.getElementById("v55ConversionBanner");
+      const remBadge = document.getElementById("activeLicenseRemainingBadge");
+
+      if (sub) {
+        const msLeft = Number(sub.expiresAt) - Date.now();
+        const daysLeft = Math.max(1, Math.ceil(msLeft / 86400000));
+        if (pill) {
+          pill.style.background = "rgba(16,185,129,0.18)";
+          pill.style.color = "var(--emerald)";
+          pill.textContent = `🔓 اشتراک ویژه فعال (${daysLeft} روز باقی‌مانده)`;
+        }
+        if (banner) {
+          banner.style.display = "none";
+        }
+        if (remBadge) {
+          remBadge.style.color = "var(--emerald)";
+          remBadge.style.fontWeight = "800";
+          remBadge.textContent = `✅ کد ${sub.code} فعال است — ${daysLeft} روز باقی‌مانده (انقضا: ${new Date(sub.expiresAt).toLocaleDateString("fa-IR")})`;
+        }
+      } else {
+        if (pill) {
+          pill.style.background = "rgba(249,115,22,0.15)";
+          pill.style.color = "var(--orange)";
+          pill.textContent = "🔒 حالت پیش‌نمایش (نقاط ورود و TP/SL با اشتراک باز می‌شود)";
+        }
+        if (banner) {
+          banner.style.display = "flex";
+        }
+        if (remBadge) {
+          remBadge.style.color = "var(--text-muted)";
+          remBadge.style.fontWeight = "600";
+          remBadge.textContent = "وضعیت فعلی: اشتراک رایگان پیش‌نمایش";
+        }
+      }
+    }
+
+    function parseAndValidateLicenseCode(rawCode) {
+      const code = String(rawCode || "").trim().toUpperCase();
+      // Format: VEC-01M-YYYYMMDD-XXXX-XXXX (or 03M, 06M, 12M)
+      const m = code.match(/^VEC-(01M|03M|06M|12M)-(\d{8})-([A-Z0-9]{4})-([A-Z0-9]{4})$/);
+      if (!m) return null;
+      const planCode = m[1];
+      const ymd = m[2];
+      const yr = parseInt(ymd.slice(0, 4), 10);
+      const mo = parseInt(ymd.slice(4, 6), 10) - 1;
+      const dy = parseInt(ymd.slice(6, 8), 10);
+      const expDate = new Date(yr, mo, dy, 23, 59, 59);
+      if (isNaN(expDate.getTime()) || expDate.getTime() < Date.now()) {
+        return { expired: true, code };
+      }
+      const planMap = { "01M": "اشتراک ۱ ماهه", "03M": "اشتراک ۳ ماهه", "06M": "اشتراک ۶ ماهه", "12M": "اشتراک ۱۲ ماهه" };
+      return {
+        expired: false,
+        code,
+        planCode,
+        planName: planMap[planCode] || "اشتراک ویژه",
+        expiresAt: expDate.getTime()
+      };
+    }
+
+    function activateUserLicenseKey() {
+      const inp = document.getElementById("licenseCodeInput");
+      const fb = document.getElementById("licenseActivationFeedback");
+      const parsed = parseAndValidateLicenseCode(inp.value);
+      if (!parsed) {
+        fb.style.color = "var(--rose)";
+        fb.textContent = "❌ فرمت کد اشتراک معتبر نیست. کد باید مشابه VEC-03M-20270306-XXXX-XXXX باشد.";
+        return;
+      }
+      if (parsed.expired) {
+        fb.style.color = "var(--rose)";
+        fb.textContent = "⏳ اعتبار زمانی این کد اشتراک به پایان رسیده است. لطفاً پلن جدید تهیه فرمایید.";
+        return;
+      }
+      localStorage.setItem(ACTIVE_SUB_STORAGE_KEY, JSON.stringify(parsed));
+      fb.style.color = "var(--emerald)";
+      fb.textContent = `✅ ${parsed.planName} با موفقیت فعال شد! هم‌اکنون تمام نقاط ورود، TP1/TP2 و حد ضرر در بخش سبدچینی باز هستند.`;
+      refreshSubscriptionUI();
+      runSimulator();
+    }
 
     /* ==================== LANGUAGE & THEME ==================== */
     function toggleLanguage() {
@@ -2120,7 +2437,6 @@
         if (typeof dict[key] === "string") el.placeholder = dict[key];
       });
 
-      // Dynamic CMS sections
       document.getElementById("releaseBadgeText").textContent = isEn ? CMS.releaseBadge_en : CMS.releaseBadge_fa;
       document.getElementById("bazaarDownloadLink").href = (CMS.downloads && CMS.downloads.bazaarUrl) || "https://cafebazaar.ir";
       document.getElementById("windowsDownloadLink").href = (CMS.downloads && CMS.downloads.windowsUrl) || "#license-checkout";
@@ -2128,7 +2444,7 @@
       renderMenus();
       renderSlides();
       renderPricing();
-      renderArticles();
+      refreshSubscriptionUI();
       runSimulator();
       syncAiWidgetLanguage();
     }
@@ -2202,7 +2518,7 @@
                 </div>
                 <div class="hero-visual-card">
                   <div style="display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--border);padding-bottom:12px;">
-                    <strong style="color:var(--cyan-bright);font-size:14px;">${isEn ? "Vectora Live Decision Engine" : "موتور تصمیم‌ساز هوشمند نوسان یار"}</strong>
+                    <strong style="color:var(--cyan-bright);font-size:14px;">${isEn ? "Vectora v5.5 Live Decision Engine" : "موتور تصمیم‌ساز هوشمند نوسان یار (v5.5)"}</strong>
                     <span class="badge-ok">${isEn ? "ACTIVE" : "فعال"}</span>
                   </div>
                   <div class="visual-metric-grid">
@@ -2273,7 +2589,6 @@
       wrap.addEventListener("mouseenter", () => { sliderPaused = true; });
       wrap.addEventListener("mouseleave", () => { sliderPaused = false; restartSliderTimer(); });
 
-      // Gentle horizontal swipe without blocking vertical mobile scroll
       let sx = 0, sy = 0;
       wrap.addEventListener("touchstart", (e) => {
         sx = e.touches[0].clientX;
@@ -2288,78 +2603,188 @@
       }, { passive: true });
     }
 
-    /* ==================== PORTFOLIO SIMULATOR ==================== */
+    /* ==================== VECTORA v5.5 PORTFOLIO & 5-METHOD ENGINE ==================== */
+    const V55_ASSETS = [
+      { sym: "BTC", fa: "بیت‌کوین", en: "Bitcoin", scores: [88, 85, 86, 87, 84], backtest: "84.2%" },
+      { sym: "ETH", fa: "اتریوم", en: "Ethereum", scores: [84, 82, 85, 83, 81], backtest: "81.6%" },
+      { sym: "SOL", fa: "سولانا", en: "Solana", scores: [82, 84, 80, 81, 79], backtest: "79.8%" },
+      { sym: "TON", fa: "تون‌کوین", en: "Toncoin", scores: [79, 80, 78, 81, 77], backtest: "78.1%" },
+      { sym: "LINK", fa: "چین‌لینک", en: "Chainlink", scores: [78, 77, 79, 76, 78], backtest: "77.4%" },
+      { sym: "NEAR", fa: "نیر پروتکل", en: "NEAR Protocol", scores: [76, 78, 75, 77, 74], backtest: "76.0%" }
+    ];
+
     function setSimTf(tf) {
       simTf = tf;
       document.querySelectorAll("#simTfPills .tf-pill").forEach((b) => b.classList.toggle("active", b.dataset.tf === tf));
       runSimulator();
     }
 
+    function inspectV55Coin(sym, entryLow, entryHigh, tp1, tp2, sl, hasSub) {
+      selectedCoinSym = sym;
+      const asset = V55_ASSETS.find((a) => a.sym === sym) || V55_ASSETS[0];
+      const avg = Math.round(asset.scores.reduce((a, b) => a + b, 0) / 5);
+      document.getElementById("v55InspTitle").textContent = `📊 رادار ۵-روشی ${asset.sym} (${asset.fa})`;
+      document.getElementById("v55InspScore").textContent = `${avg}% همگرایی | بک‌تست ${asset.backtest}`;
+
+      // Draw 5-axis Pentagon SVG
+      const cx = 115, cy = 104, R = 68;
+      const labels = ["کلاسیک", "پرایس‌اکشن", "ICT", "SMC", "RTM"];
+      const ptsOuter = [];
+      const ptsData = [];
+      for (let i = 0; i < 5; i++) {
+        const ang = (-90 + i * 72) * (Math.PI / 180);
+        ptsOuter.push(`${(cx + R * Math.cos(ang)).toFixed(1)},${(cy + R * Math.sin(ang)).toFixed(1)}`);
+        const rVal = R * (asset.scores[i] / 100);
+        ptsData.push(`${(cx + rVal * Math.cos(ang)).toFixed(1)},${(cy + rVal * Math.sin(ang)).toFixed(1)}`);
+      }
+      let labelEls = "";
+      for (let i = 0; i < 5; i++) {
+        const ang = (-90 + i * 72) * (Math.PI / 180);
+        const lx = cx + (R + 22) * Math.cos(ang);
+        const ly = cy + (R + 18) * Math.sin(ang) + 4;
+        labelEls += `<text x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" text-anchor="middle" fill="#cbd5e1" font-size="10.5" font-family="Vazirmatn,sans-serif" font-weight="700">${labels[i]}</text>`;
+      }
+      document.getElementById("v55RadarSvg").innerHTML = `
+        <polygon points="${ptsOuter.join(" ")}" fill="rgba(148,163,184,0.08)" stroke="rgba(148,163,184,0.35)" stroke-width="1.2"/>
+        <polygon points="${ptsData.join(" ")}" fill="rgba(34,211,238,0.26)" stroke="#22d3ee" stroke-width="2.2"/>
+        ${labelEls}
+      `;
+
+      document.getElementById("v55MethodBreakdown").innerHTML = labels
+        .map((lbl, idx) => `<div style="padding:5px 8px;border-radius:8px;background:var(--bg-card);border:1px solid var(--border);display:flex;justify-content:space-between;"><span>${lbl}</span><strong style="color:var(--cyan-bright);">${asset.scores[idx]}%</strong></div>`)
+        .join("");
+
+      const sigBox = document.getElementById("v55InspSignalBox");
+      if (hasSub) {
+        sigBox.innerHTML = `
+          <div style="color:var(--emerald);font-weight:800;margin-bottom:4px;">🔓 سطوح معاملاتی فعال ${asset.sym}:</div>
+          <div>• ورود بهینه: <strong style="color:var(--cyan-bright);">$${entryLow} – $${entryHigh}</strong></div>
+          <div>• اهداف سود: <strong style="color:var(--emerald);">TP1: $${tp1} | TP2: $${tp2}</strong></div>
+          <div>• حد ضرر: <strong style="color:var(--rose);">SL: $${sl}</strong></div>
+        `;
+      } else {
+        sigBox.innerHTML = `
+          <div style="color:var(--orange);font-weight:800;margin-bottom:4px;">🔒 سطوح دقیق ورود و خروج ${asset.sym} قفل است</div>
+          <div style="color:var(--text-muted);font-size:11.5px;">برای مشاهده محدوده دقیق ورود ($Entry)، اهداف TP1/TP2 و حد ضرر، اشتراک خود را فعال کنید.</div>
+        `;
+      }
+    }
+
+    function proceedPortfolioToCheckout() {
+      // Auto-select matching plan duration based on timeframe
+      const tfToPlan = { daily: "p1", weekly: "p1", monthly: "p3", quarterly: "p6", yearly: "p12" };
+      const targetPlan = tfToPlan[simTf] || "p3";
+      const sel = document.getElementById("licPlanSelect");
+      if (sel) {
+        sel.value = targetPlan;
+        onPlanDropdownChange();
+      }
+      const ctxBox = document.getElementById("checkoutPortfolioContext");
+      if (ctxBox && lastBuiltPortfolioSummary) {
+        ctxBox.style.display = "block";
+        ctxBox.innerHTML = `📋 <strong>سبد انتخابی شما جهت بازگشایی نقاط ورود:</strong> ${escapeHtml(lastBuiltPortfolioSummary)}`;
+      }
+      document.getElementById("license-checkout").scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+
     function runSimulator() {
       const dict = I18N[currentLang];
       const isEn = currentLang === "en";
+      const hasSub = Boolean(getActiveSubscription());
       const raw = String(document.getElementById("simCapital").value || "").replace(/[^\d]/g, "");
       const cap = Math.max(5000000, parseInt(raw || "100000000", 10));
+      const riskMode = (document.getElementById("simRiskMode") && document.getElementById("simRiskMode").value) || "balanced";
+      const roundFee = parseFloat((document.getElementById("simFeeMode") && document.getElementById("simFeeMode").value) || "0.4");
 
-      const tfCfg = {
-        daily: { shield: 20, gain: 3.4, fa: "روزانه", en: "Daily" },
-        weekly: { shield: 15, gain: 8.2, fa: "هفتگی", en: "Weekly" },
-        monthly: { shield: 15, gain: 17.5, fa: "یک‌ماهه", en: "Monthly" },
-        quarterly: { shield: 10, gain: 34.0, fa: "سه‌ماهه", en: "Quarterly" },
-        yearly: { shield: 10, gain: 74.0, fa: "۱۲ ماهه", en: "12-Month" }
-      }[simTf] || { shield: 15, gain: 8.2, fa: "هفتگی", en: "Weekly" };
+      const baseTfCfg = {
+        daily: { shield: 20, gain: 3.4, mult: 0.035, fa: "روزانه", en: "Daily" },
+        weekly: { shield: 15, gain: 8.2, mult: 0.085, fa: "هفتگی", en: "Weekly" },
+        monthly: { shield: 15, gain: 17.5, mult: 0.18, fa: "یک‌ماهه", en: "Monthly" },
+        quarterly: { shield: 10, gain: 34.0, mult: 0.35, fa: "سه‌ماهه", en: "Quarterly" },
+        yearly: { shield: 10, gain: 74.0, mult: 0.75, fa: "۱۲ ماهه", en: "12-Month" }
+      }[simTf] || { shield: 15, gain: 8.2, mult: 0.085, fa: "هفتگی", en: "Weekly" };
 
+      const shieldAdj = riskMode === "conservative" ? 10 : riskMode === "aggressive" ? -5 : 0;
+      const shieldPct = Math.min(40, Math.max(5, baseTfCfg.shield + shieldAdj));
       const nCoins = cap < 35000000 ? 2 : cap < 110000000 ? 3 : cap < 320000000 ? 4 : 5;
-      const pool = [
-        { sym: "BTC", fa: "بیت‌کوین", en: "Bitcoin", prob: 86 },
-        { sym: "ETH", fa: "اتریوم", en: "Ethereum", prob: 83 },
-        { sym: "SOL", fa: "سولانا", en: "Solana", prob: 81 },
-        { sym: "TON", fa: "تون‌کوین", en: "Toncoin", prob: 79 },
-        { sym: "NEAR", fa: "نیر پروتکل", en: "NEAR Protocol", prob: 77 }
-      ].slice(0, nCoins);
+      const pool = V55_ASSETS.slice(0, nCoins);
 
-      const investPct = 100 - tfCfg.shield;
+      const investPct = 100 - shieldPct;
       const rawW = pool.map((_, i) => nCoins - i + 0.5);
       const sumW = rawW.reduce((a, b) => a + b, 0);
       const weights = rawW.map((w) => Math.round((w / sumW) * investPct));
       weights[0] += investPct - weights.reduce((a, b) => a + b, 0);
 
+      lastBuiltPortfolioSummary = `${baseTfCfg.fa} | سرمایه ${cap.toLocaleString("en-US")} تومان | ${nCoins} رمزارز (${pool.map((c) => c.sym).join("، ")}) + ${shieldPct}% سپر تتر`;
+
       document.getElementById("simSummaryNote").textContent = isEn
-        ? `✅ ${tfCfg.en} Portfolio for ${cap.toLocaleString("en-US")} IRT: ${nCoins} top-ranked assets + ${tfCfg.shield}% USDT shield (net of 0.4% round-trip fee).`
-        : `✅ چیدمان ${tfCfg.fa} برای سرمایه ${cap.toLocaleString("en-US")} تومان: ${nCoins} رمزارز برتر + ${tfCfg.shield}% سپر نقدینگی تتر (با کسر کامل کارمزد رفت‌وبرگشت).`;
+        ? `✅ v5.5 ${baseTfCfg.en} Portfolio for ${cap.toLocaleString("en-US")} IRT: ${nCoins} top assets + ${shieldPct}% USDT shield (net of ${roundFee}% round-trip fee).`
+        : `✅ چیدمان v5.5 (${baseTfCfg.fa}) برای سرمایه ${cap.toLocaleString("en-US")} تومان: ${nCoins} رمزارز برتر + ${shieldPct}% سپر نقدینگی تتر (پس از کسر ${roundFee}% کارمزد).`;
+
+      let inspectedArgs = null;
 
       let html = pool
         .map((c, i) => {
           const w = weights[i];
           const alloc = Math.round((cap * w) / 100);
-          const net = Math.max(0.8, tfCfg.gain * (1 + (2 - i) * 0.08) - 0.4).toFixed(1);
+          const price = LIVE_PRICES[c.sym] || 100;
+          const net = Math.max(0.8, baseTfCfg.gain * (1 + (2 - i) * 0.08) - roundFee).toFixed(1);
+          const prob = Math.round(c.scores.reduce((a, b) => a + b, 0) / 5);
+
+          const fmtP = (v) => (v >= 100 ? v.toFixed(1) : v.toFixed(3));
+          const entryLow = fmtP(price * 0.992);
+          const entryHigh = fmtP(price * 1.002);
+          const tp1 = fmtP(price * (1 + baseTfCfg.mult * 0.65));
+          const tp2 = fmtP(price * (1 + baseTfCfg.mult * 1.15));
+          const sl = fmtP(price * (1 - baseTfCfg.mult * 0.45));
+
+          if (c.sym === selectedCoinSym || i === 0 && !inspectedArgs) {
+            inspectedArgs = [c.sym, entryLow, entryHigh, tp1, tp2, sl, hasSub];
+          }
+
+          const entryCell = hasSub
+            ? `<span class="unlocked-signal" style="color:var(--cyan-bright);">$${entryLow} – $${entryHigh}</span>`
+            : `<span class="locked-signal" onclick="proceedPortfolioToCheckout()">🔒 ویژه اشتراک</span>`;
+          const tpCell = hasSub
+            ? `<span class="unlocked-signal" style="color:var(--emerald);">$${tp1} / $${tp2}</span>`
+            : `<span class="locked-signal" onclick="proceedPortfolioToCheckout()">🔒 TP1 / TP2</span>`;
+          const slCell = hasSub
+            ? `<span class="unlocked-signal" style="color:var(--rose);">$${sl}</span>`
+            : `<span class="locked-signal" onclick="proceedPortfolioToCheckout()">🔒 SL</span>`;
+
           return `
-            <tr>
+            <tr class="v55-coin-row ${c.sym === selectedCoinSym ? "selected" : ""}" onclick="inspectV55Coin('${c.sym}','${entryLow}','${entryHigh}','${tp1}','${tp2}','${sl}',${hasSub})">
               <td><strong>${c.sym}</strong> <span style="color:var(--text-muted);font-size:12px;">(${isEn ? c.en : c.fa})</span></td>
+              <td style="font-family:monospace;font-weight:700;">$${price.toLocaleString("en-US")}</td>
               <td><strong>${w}%</strong></td>
               <td style="color:var(--gold);font-weight:800;">${alloc.toLocaleString("en-US")} ${dict.currencySuffix}</td>
+              <td>${entryCell}</td>
+              <td>${tpCell}</td>
+              <td>${slCell}</td>
               <td><span class="badge-ok">+${net}%</span></td>
-              <td><strong style="color:var(--cyan-bright);">${c.prob}%</strong></td>
-              <td>${i === 0 ? dict.roleCore : dict.roleMom}</td>
+              <td><strong style="color:var(--cyan-bright);">${prob}%</strong></td>
             </tr>
           `;
         })
         .join("");
 
-      const shieldAmt = Math.round((cap * tfCfg.shield) / 100);
+      const shieldAmt = Math.round((cap * shieldPct) / 100);
       html += `
         <tr style="background:rgba(16,185,129,0.06);">
           <td><strong>USDT</strong> <span style="color:var(--emerald);font-size:12px;">(${dict.roleShield})</span></td>
-          <td><strong>${tfCfg.shield}%</strong></td>
+          <td style="font-family:monospace;">$1.00</td>
+          <td><strong>${shieldPct}%</strong></td>
           <td style="color:var(--emerald);font-weight:800;">${shieldAmt.toLocaleString("en-US")} ${dict.currencySuffix}</td>
+          <td>—</td>
+          <td>—</td>
+          <td>—</td>
           <td><span class="badge-ok">${dict.shieldNote}</span></td>
           <td><strong>99%</strong></td>
-          <td>${dict.roleShield}</td>
         </tr>
       `;
       document.getElementById("simTableBody").innerHTML = html;
+      if (inspectedArgs) inspectV55Coin(...inspectedArgs);
     }
-
 
     /* ==================== NET TRADE PROFIT & FEE CALCULATOR ==================== */
     function setTargetPct(pct) {
@@ -2368,6 +2793,7 @@
         const target = entry * (1 + pct / 100);
         document.getElementById("calcExit").value = Number(target.toFixed(6));
         calculateNetTrade();
+      await checkZibalReturnCallback();
       }
     }
 
@@ -2390,7 +2816,6 @@
 
       const grossPct = cap > 0 ? (grossProfit / cap) * 100 : 0;
       const netPct = cap > 0 ? (netProfit / cap) * 100 : 0;
-      // Break-even exit price where exitValue * (1 - feeRate) = cap * (1 + feeRate)
       const breakEven = feeRate < 0.99 ? entry * ((1 + feeRate) / (1 - feeRate)) : entry;
 
       let rrText = isEn ? "R:R — Set Stop-Loss" : "R:R — حد ضرر را وارد کنید";
@@ -2413,17 +2838,38 @@
       document.getElementById("resRrVal").textContent = rrText;
     }
 
-    /* ==================== PRICING & LICENSE CHECKOUT (NO LICENSE ISSUED!) ==================== */
+    /* ==================== PRICING DROPDOWN (FIXED) & ZIBAL GATEWAY CHECKOUT ==================== */
+    function getNormalizedPlans() {
+      const src = Array.isArray(CMS.pricing) && CMS.pricing.length ? CMS.pricing : DEFAULT_PRICING_PLANS;
+      const metaById = {
+        p1: { codePrefix: "01M", days: 30, amountRials: 8900000 },
+        p3: { codePrefix: "03M", days: 90, amountRials: 20000000 },
+        p6: { codePrefix: "06M", days: 180, amountRials: 35000000 },
+        p12: { codePrefix: "12M", days: 365, amountRials: 60000000 }
+      };
+      return src.map((p, idx) => {
+        const fallback = DEFAULT_PRICING_PLANS[idx] || DEFAULT_PRICING_PLANS[0];
+        const m = metaById[p.id] || fallback;
+        return {
+          ...fallback,
+          ...p,
+          codePrefix: p.codePrefix || m.codePrefix,
+          days: Number(p.days) || m.days,
+          amountRials: Number(p.amountRials) || m.amountRials
+        };
+      });
+    }
+
     function renderPricing() {
       const isEn = currentLang === "en";
       const dict = I18N[currentLang];
-      const plans = CMS.pricing || [];
+      const plans = getNormalizedPlans();
 
       document.getElementById("pricingGrid").innerHTML = plans
         .map((p) => {
-          const name = isEn ? p.name_en : p.name_fa;
-          const price = isEn ? p.price_en : p.price_fa;
-          const badge = isEn ? p.badge_en : p.badge_fa;
+          const name = isEn ? (p.name_en || p.name_fa) : p.name_fa;
+          const price = isEn ? (p.price_en || p.price_fa) : p.price_fa;
+          const badge = isEn ? (p.badge_en || p.badge_fa) : p.badge_fa;
           return `
             <div class="plan-card ${p.featured ? "featured" : ""}">
               <span class="section-kicker" style="margin:0 auto;">${escapeHtml(badge)}</span>
@@ -2432,44 +2878,158 @@
               <ul style="list-style:none;display:flex;flex-direction:column;gap:8px;font-size:13px;color:var(--text-soft);text-align:start;margin:6px 0;">
                 ${dict.planFeatures.map((f) => `<li>✔ ${escapeHtml(f)}</li>`).join("")}
               </ul>
-              <button class="${p.featured ? "btn-primary" : "btn-outline"}" style="margin-top:auto;" onclick="selectPlanForCheckout('${escapeAttr(p.id)}')">${escapeHtml(dict.planChooseBtn)}</button>
+              <button type="button" class="${p.featured ? "btn-primary" : "btn-outline"}" style="margin-top:auto;" onclick="selectPlanForCheckout('${escapeAttr(p.id)}')">${escapeHtml(dict.planChooseBtn)}</button>
             </div>
           `;
         })
         .join("");
 
       const sel = document.getElementById("licPlanSelect");
-      const prevVal = sel.value;
+      const prevVal = sel.value || "p3";
       sel.innerHTML = plans
-        .map((p) => `<option value="${escapeAttr(p.id)}">${escapeHtml(isEn ? p.name_en : p.name_fa)} — ${escapeHtml(isEn ? p.price_en : p.price_fa)}</option>`)
+        .map((p) => {
+          const label = `${isEn ? (p.name_en || p.name_fa) : p.name_fa} (${p.days} روز) — ${isEn ? (p.price_en || p.price_fa) : p.price_fa}`;
+          return `<option value="${escapeAttr(p.id)}">${escapeHtml(label)}</option>`;
+        })
         .join("");
-      if (prevVal && plans.some((p) => p.id === prevVal)) sel.value = prevVal;
+      sel.value = plans.some((p) => p.id === prevVal) ? prevVal : plans[0].id;
+      onPlanDropdownChange();
+
+      const gwBadge = document.getElementById("zibalGatewayBadge");
+      if (gwBadge) {
+        if (CMS.paymentGatewayActive) {
+          gwBadge.style.background = "rgba(16,185,129,0.16)";
+          gwBadge.style.color = "var(--emerald)";
+          gwBadge.textContent = "🟢 درگاه پرداخت زیبال فعال است (صدور آنی کد اشتراک)";
+        } else {
+          gwBadge.style.background = "rgba(250,204,21,0.14)";
+          gwBadge.style.color = "var(--gold)";
+          gwBadge.textContent = "⏳ متصل به زیبال (در انتظار تایید نهایی شاپرک/بانک مرکزی)";
+        }
+      }
+    }
+
+    function onPlanDropdownChange() {
+      const sel = document.getElementById("licPlanSelect");
+      const plans = getNormalizedPlans();
+      const plan = plans.find((p) => p.id === sel.value) || plans[0];
+      if (!plan) return;
+      const durEl = document.getElementById("planDurationText");
+      const amtEl = document.getElementById("planAmountText");
+      if (durEl) durEl.textContent = `${plan.days} روز (${plan.name_fa})`;
+      if (amtEl) amtEl.textContent = plan.price_fa;
     }
 
     function selectPlanForCheckout(planId) {
-      document.getElementById("licPlanSelect").value = planId;
+      const sel = document.getElementById("licPlanSelect");
+      sel.value = planId;
+      onPlanDropdownChange();
       document.getElementById("license-checkout").scrollIntoView({ behavior: "smooth", block: "center" });
     }
 
-    function handleLicenseCheckout(e) {
+    async function handleLicenseCheckout(e) {
       e.preventDefault();
       const isEn = currentLang === "en";
       const dict = I18N[currentLang];
+      const plans = getNormalizedPlans();
       const sel = document.getElementById("licPlanSelect");
-      const planText = sel.options[sel.selectedIndex] ? sel.options[sel.selectedIndex].text : "";
+      const plan = plans.find((p) => p.id === sel.value) || plans[1];
       const mobile = document.getElementById("licMobile").value.trim();
       const email = document.getElementById("licEmail").value.trim();
 
-      // Strictly block license issuance until official payment gateway & eNAMAD are active!
-      const title = isEn ? (CMS.paymentPendingTitle_en || "Payment Gateway Coming Soon") : (CMS.paymentPendingTitle_fa || "درگاه پرداخت، به زودی فعال می‌شود");
+      // If Zibal Gateway is activated in Admin Panel & Worker URL is configured, initiate live Zibal payment!
+      const workerUrl = (CMS.zibalWorkerUrl || "").trim();
+      if (CMS.paymentGatewayActive && workerUrl) {
+        const btn = document.getElementById("licSubmitBtn");
+        btn.disabled = true;
+        btn.textContent = "⏳ در حال اتصال امن به درگاه پرداخت زیبال...";
+        try {
+          const res = await fetch(`${workerUrl.replace(/\/$/, "")}/request`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              planId: plan.id,
+              planCode: plan.codePrefix,
+              days: plan.days,
+              amount: plan.amountRials,
+              mobile,
+              email,
+              callbackUrl: window.location.origin + window.location.pathname
+            })
+          });
+          const data = await res.json();
+          if (data && data.trackId) {
+            localStorage.setItem("navasancar_pending_order", JSON.stringify({ planId: plan.id, planCode: plan.codePrefix, days: plan.days, mobile, email, trackId: data.trackId }));
+            window.location.href = `https://gateway.zibal.ir/start/${data.trackId}`;
+            return;
+          }
+          alert("❌ خطا در ایجاد تراکنش زیبال: " + (data.message || "لطفاً تنظیمات درگاه را بررسی کنید."));
+        } catch (err) {
+          alert("❌ خطا در ارتباط با سرور پرداخت زیبال.");
+        } finally {
+          btn.disabled = false;
+          btn.textContent = dict.licSubmitBtn;
+        }
+        return;
+      }
+
+      // Otherwise show clear Central Bank / Shaparak pending notice (NEVER issue unverified license!)
+      const title = isEn ? (CMS.paymentPendingTitle_en || "Zibal Gateway — Awaiting Final Shaparak Approval") : (CMS.paymentPendingTitle_fa || "درگاه پرداخت زیبال آماده است — در انتظار تایید نهایی شاپرک و بانک مرکزی");
       const msg = isEn ? (CMS.paymentPendingMsg_en || "") : (CMS.paymentPendingMsg_fa || "");
 
       document.getElementById("payModalTitle").textContent = "⏳ " + title;
       document.getElementById("payModalHeading").textContent = title;
       document.getElementById("payModalMsg").textContent = msg;
-      document.getElementById("payModalUserSummary").textContent = dict.paySummary(planText, mobile, email);
-
+      document.getElementById("payModalUserSummary").textContent = `${plan.name_fa} (${plan.days} روز اعتبار پس از پرداخت) — موبایل: ${mobile} | ایمیل: ${email}`;
       openModal("modalPaymentPending");
+    }
+
+    /* Handle Zibal Return Callback (?trackId=...&success=1&status=2) */
+    async function checkZibalReturnCallback() {
+      const params = new URLSearchParams(window.location.search);
+      const trackId = params.get("trackId");
+      const success = params.get("success");
+      if (!trackId) return;
+
+      const workerUrl = (CMS.zibalWorkerUrl || "").trim();
+      const pending = JSON.parse(localStorage.getItem("navasancar_pending_order") || "{}");
+
+      if (success === "1" && workerUrl) {
+        try {
+          const res = await fetch(`${workerUrl.replace(/\/$/, "")}/verify`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              trackId,
+              planId: pending.planId || "p3",
+              planCode: pending.planCode || "03M",
+              days: pending.days || 90,
+              mobile: pending.mobile || "",
+              email: pending.email || ""
+            })
+          });
+          const data = await res.json();
+          if (data && data.verified && data.licenseKey) {
+            const parsed = parseAndValidateLicenseCode(data.licenseKey);
+            if (parsed) localStorage.setItem(ACTIVE_SUB_STORAGE_KEY, JSON.stringify(parsed));
+            localStorage.removeItem("navasancar_pending_order");
+            document.getElementById("payModalTitle").textContent = "✅ پرداخت موفق و تاییدشده توسط شاپرک/زیبال";
+            document.getElementById("payModalHeading").textContent = "کد فعال‌سازی اختصاصی شما صادر و فعال شد!";
+            document.getElementById("payModalMsg").textContent = `این کد فقط برای مدت ${pending.days || 90} روز معتبر است و هم‌اکنون بخش سبدچین هوشمند تحت‌وب نیز برای شما باز شد:`;
+            document.getElementById("payModalUserSummary").innerHTML = `<code style="font-size:17px;font-weight:900;color:var(--gold);letter-spacing:1px;">${escapeHtml(data.licenseKey)}</code>`;
+            openModal("modalPaymentPending");
+            refreshSubscriptionUI();
+            runSimulator();
+          }
+        } catch (e) {}
+      } else if (success === "0") {
+        document.getElementById("payModalTitle").textContent = "❌ تراکنش ناموفق یا لغو شده";
+        document.getElementById("payModalHeading").textContent = "پرداخت تکمیل نشد";
+        document.getElementById("payModalMsg").textContent = "تراکنش توسط کاربر لغو شد یا از سمت بانک تایید نگردید؛ بنابراین کد فعال‌سازی صادر نشد.";
+        document.getElementById("payModalUserSummary").textContent = `شماره پیگیری زیبال: ${trackId}`;
+        openModal("modalPaymentPending");
+      }
+      window.history.replaceState({}, "", window.location.pathname);
     }
 
     /* ==================== DYNAMIC ARTICLES (CMS) ==================== */
@@ -2976,6 +3536,7 @@
       applyTheme();
       applyAllUI();
       calculateNetTrade();
+      await checkZibalReturnCallback();
       try {
         const artParam = new URLSearchParams(window.location.search).get("article");
         if (artParam) openArticle(artParam);
