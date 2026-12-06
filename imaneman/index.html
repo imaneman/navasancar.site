@@ -397,7 +397,7 @@
 
       <div class="field">
         <label for="loginUser">نام کاربری مدیریت:</label>
-        <input id="loginUser" class="input" type="text" required autocomplete="username" placeholder="navasan_admin" />
+        <input id="loginUser" class="input" type="text" required autocomplete="username" placeholder="نام کاربری مدیریت" />
       </div>
       <div class="field">
         <label for="loginPass">رمز عبور ترکیبی:</label>
@@ -411,11 +411,7 @@
       <div id="loginError" style="color:#fda4af;font-size:12.5px;text-align:center;" class="hidden"></div>
       <button type="submit" class="btn btn-primary" style="width:100%;padding:12px;">ورود به اتاق فرمان سایت</button>
 
-      <div id="defaultCredHint" style="font-size:11.5px;color:var(--muted);text-align:center;background:var(--input);padding:10px;border-radius:10px;border:1px solid var(--border);">
-        ورود نخستین‌بار: نام کاربری <code style="color:var(--cyan-b)">navasan_admin</code> و رمز <code style="color:var(--gold)">Vectora@2026#Pro</code><br/>
-        بلافاصله پس از ورود، در تب <strong>«امنیت و Google Authenticator»</strong> رمز خود را تغییر دهید و ورود دومرحله‌ای را فعال کنید.
-      </div>
-    </form>
+      </form>
   </div>
 
   <!-- ==================== ADMIN CMS DASHBOARD ==================== -->
@@ -649,10 +645,37 @@
           </div>
         </section>
 
-        <!-- 6. DOWNLOADS, PRICING & PAYMENT GATEWAY -->
+        <!-- 6. DOWNLOADS, PRICING & ZIBAL PAYMENT GATEWAY -->
         <section id="tab-commerce" class="panel">
+          <div class="card" style="border-color:rgba(16,185,129,0.4);">
+            <div class="card-title">
+              <span>🏦 تنظیمات درگاه پرداخت زیبال (Zibal) و صدور خودکار کد اشتراک</span>
+              <span id="zibalModePill" class="badge warn">در انتظار تایید نهایی شاپرک</span>
+            </div>
+            <div class="grid-3">
+              <div class="field">
+                <label>کد مرچنت زیبال (Zibal Merchant ID):</label>
+                <input id="cfgZibalMerchant" class="input" dir="ltr" value="6b13fdfa2a1b4111a8956474" onchange="CMS.zibalMerchantId = this.value.trim(); saveLocalDraft();" />
+              </div>
+              <div class="field">
+                <label>وضعیت اتصال درگاه زیبال:</label>
+                <select id="cfgGatewayActive" class="input" onchange="CMS.paymentGatewayActive = (this.value === 'true'); updateZibalModeBadge(); saveLocalDraft();">
+                  <option value="false">⏳ در انتظار تایید نهایی بانک مرکزی / شاپرک (عدم صدور کد)</option>
+                  <option value="true">🟢 تایید شده و فعال (هدایت به زیبال و صدور آنی کد ۱ تا ۱۲ ماهه)</option>
+                </select>
+              </div>
+              <div class="field">
+                <label>آدرس سرور واسط امن زیبال (Cloudflare Worker URL):</label>
+                <input id="cfgZibalWorkerUrl" class="input" dir="ltr" placeholder="https://zibal-pay.yourname.workers.dev" onchange="CMS.zibalWorkerUrl = this.value.trim(); saveLocalDraft();" />
+              </div>
+            </div>
+            <p style="font-size:12px;color:var(--muted);line-height:1.8;">
+              نکته امنیتی: کد مرچنت <code>6b13fdfa2a1b4111a8956474</code> داخل فایل <code>zibal-worker.js</code> (سمت سرور کلودفلر) قرار می‌گیرد تا در مرورگر کاربران دیده نشود. به محض اینکه تایید نهایی زیبال/شاپرک صادر شد، گزینه بالا را روی <strong>«🟢 تایید شده و فعال»</strong> بگذارید و دکمه سبز انتشار را بزنید.
+            </p>
+          </div>
+
           <div class="card">
-            <div class="card-title">⬇️ لینک‌های دانلود و وضعیت درگاه پرداخت لایسنس ویندوز</div>
+            <div class="card-title">⬇️ لینک‌های دانلود و متن پنجره وضعیت درگاه</div>
             <div class="grid-2">
               <div class="field">
                 <label>لینک اختصاصی اپلیکیشن در کافه‌بازار:</label>
@@ -675,7 +698,7 @@
             </div>
             <div class="grid-2">
               <div class="field">
-                <label>توضیحات پنجره «به زودی فعال می‌شود» (فارسی):</label>
+                <label>توضیحات پنجره «در انتظار تایید شاپرک» (فارسی):</label>
                 <textarea id="cfgPayMsgFa" onchange="CMS.paymentPendingMsg_fa = this.value; saveLocalDraft();"></textarea>
               </div>
               <div class="field">
@@ -686,12 +709,11 @@
           </div>
 
           <div class="card">
-            <div class="card-title">💎 ویرایش قیمت‌ها و پلن‌های اشتراک</div>
+            <div class="card-title">💎 ویرایش قیمت‌ها، مدت اعتبار (روز) و مبلغ ریالی درگاه برای ۴ پلن اشتراک</div>
             <div id="pricingEditorList" style="display:flex;flex-direction:column;gap:10px;"></div>
           </div>
         </section>
 
-        
         <!-- 6.5. SUPPORT LIVE INBOX & TICKET REPLIES -->
         <section id="tab-tickets" class="panel">
           <div class="card" style="border-color:rgba(34,211,238,0.42);">
@@ -795,8 +817,18 @@ function doPost(e) {
           </div>
         </section>
 
-        <!-- 8. SECURITY & GOOGLE AUTHENTICATOR (REAL TOTP RFC 6238) -->
+        <!-- 8. SECURITY & SHARED CROSS-DEVICE GOOGLE AUTHENTICATOR -->
         <section id="tab-security" class="panel">
+          <div class="card" style="border-color:rgba(34,211,238,0.4);">
+            <div class="card-title">
+              <span>🌐 دسترسی مشترک روی تمامی دستگاه‌ها (یک Google Authenticator برای همه مرورگرها)</span>
+              <span class="badge">همگام‌سازی ابری رمزنگاری‌شده</span>
+            </div>
+            <p style="font-size:13px;color:var(--soft);line-height:1.85;">
+              تنظیمات نام کاربری، رمز عبور و کلید رمزنگاری‌شده <strong>Google Authenticator</strong> پس از زدن دکمه سبز <strong>«🚀 ذخیره و انتشار آنی روی سایت»</strong> در هسته سایت همگام می‌شوند. بنابراین کافی است <strong>فقط یک‌بار</strong> QR کد را با گوشی خود اسکن کنید و از هر لپ‌تاپ، کامپیوتر یا موبایلی با همان یک کد ۶ رقمی وارد شوید.
+            </p>
+          </div>
+
           <div class="grid-2">
             <div class="card">
               <div class="card-title">🔑 تغییر نام کاربری و رمز عبور ترکیبی</div>
@@ -813,33 +845,34 @@ function doPost(e) {
 
             <div class="card">
               <div class="card-title">
-                <span>📱 ورود دومرحله‌ای با Google Authenticator</span>
+                <span>📱 ورود دومرحله‌ای مشترک Google Authenticator</span>
                 <span id="totpStatusBadge" class="badge warn">غیرفعال</span>
               </div>
               <p style="font-size:12.5px;color:var(--soft);">
-                اپلیکیشن <strong>Google Authenticator</strong> را روی گوشی باز کنید، QR کد زیر را اسکن کنید (یا کد دستی را وارد کنید) و سپس کد ۶ رقمی نمایش‌داده‌شده را جهت تایید و قفل کردن پنل وارد نمایید.
+                اپلیکیشن <strong>Google Authenticator</strong> را روی گوشی باز کنید، QR کد زیر را یک‌بار اسکن کنید و کد ۶ رقمی را بزنید تا روی همه دستگاه‌های شما قفل شود.
               </p>
 
               <div style="display:flex;gap:10px;flex-wrap:wrap;">
-                <button class="btn btn-cyan" onclick="initTotpSetup()">📲 ساخت QR کد جدید Google Authenticator</button>
+                <button class="btn btn-cyan" onclick="initTotpSetup()">📲 ساخت / نمایش QR کد مشترک</button>
+                <button id="btnCopyBackup2FA" class="btn hidden" onclick="copyCurrentTotpSecret()">📋 کپی کلید پشتیبان 2FA</button>
                 <button id="btnDisableTotp" class="btn btn-danger hidden" onclick="disableTotp()">غیرفعال کردن 2FA</button>
               </div>
 
               <div id="totpSetupBox" class="hidden" style="padding:16px;border-radius:14px;background:var(--input);border:1px solid var(--glow);display:flex;flex-direction:column;align-items:center;gap:12px;">
                 <canvas id="qrCanvas" width="222" height="222" style="background:#fff;padding:10px;border-radius:12px;"></canvas>
                 <div style="text-align:center;font-size:12px;">
-                  <span style="color:var(--muted);">کلید دستی (Manual Setup Key):</span><br/>
+                  <span style="color:var(--muted);">کلید دستی مشترک (Manual Setup Key):</span><br/>
                   <code id="totpSecretDisplay" style="color:var(--gold);font-size:14px;font-weight:800;letter-spacing:2px;"></code>
                 </div>
                 <div style="display:flex;gap:8px;width:100%;max-width:320px;">
                   <input id="totpVerifyInput" class="input" inputmode="numeric" maxlength="6" placeholder="کد ۶ رقمی" style="text-align:center;font-size:16px;letter-spacing:4px;" />
-                  <button class="btn btn-emerald" onclick="confirmEnableTotp()">تایید و فعال‌سازی</button>
+                  <button class="btn btn-emerald" onclick="confirmEnableTotp()">تایید و فعال‌سازی مشترک</button>
                 </div>
               </div>
             </div>
           </div>
         </section>
-      </main>
+      </main></main>
     </div>
   </div>
 
@@ -1011,26 +1044,74 @@ function doPost(e) {
       }
     }
 
-    /* ==================== STATE & AUTH ==================== */
+    /* ==================== SHARED CROSS-DEVICE STATE & AUTH ==================== */
     let CMS = null;
     let activeArticleId = null;
     let editorLang = "fa";
     let draftBodyFa = "", draftBodyEn = "";
     let pendingTotpSecret = "";
+    let sessionPlainPass = "";
+
+    /* Encrypt / Decrypt single shared TOTP secret with Admin Password (AES-GCM + PBKDF2) */
+    async function encryptTotpWithPassword(plainSecret, password) {
+      const salt = crypto.getRandomValues(new Uint8Array(16));
+      const iv = crypto.getRandomValues(new Uint8Array(12));
+      const baseKey = await crypto.subtle.importKey("raw", new TextEncoder().encode(password), "PBKDF2", false, ["deriveKey"]);
+      const aesKey = await crypto.subtle.deriveKey({ name: "PBKDF2", salt, iterations: 100000, hash: "SHA-256" }, baseKey, { name: "AES-GCM", length: 256 }, false, ["encrypt"]);
+      const cipher = new Uint8Array(await crypto.subtle.encrypt({ name: "AES-GCM", iv }, aesKey, new TextEncoder().encode(plainSecret)));
+      const toB64 = (u8) => btoa(String.fromCharCode(...u8));
+      return { encTotp: toB64(cipher), salt: toB64(salt), iv: toB64(iv) };
+    }
+
+    async function decryptTotpWithPassword(encObj, password) {
+      try {
+        const fromB64 = (s) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
+        const salt = fromB64(encObj.salt);
+        const iv = fromB64(encObj.iv);
+        const cipher = fromB64(encObj.encTotp);
+        const baseKey = await crypto.subtle.importKey("raw", new TextEncoder().encode(password), "PBKDF2", false, ["deriveKey"]);
+        const aesKey = await crypto.subtle.deriveKey({ name: "PBKDF2", salt, iterations: 100000, hash: "SHA-256" }, baseKey, { name: "AES-GCM", length: 256 }, false, ["decrypt"]);
+        const plainBuf = await crypto.subtle.decrypt({ name: "AES-GCM", iv }, aesKey, cipher);
+        return new TextDecoder().decode(plainBuf);
+      } catch (e) {
+        return "";
+      }
+    }
+
+    async function fetchRemoteCmsSilently() {
+      try {
+        const res = await fetch(`../data/site-content.json?t=${Date.now()}`, { cache: "no-store" });
+        if (res.ok) return await res.json();
+      } catch (e) {}
+      return null;
+    }
 
     async function getAuthConfig() {
+      // 1. Check remote shared CMS.adminAuth first so ALL devices share the exact same login & 2FA!
+      const remote = await fetchRemoteCmsSilently();
+      if (remote && remote.adminAuth && remote.adminAuth.passHash) {
+        const local = JSON.parse(localStorage.getItem(AUTH_KEY) || "null");
+        const merged = { ...remote.adminAuth };
+        if (local && local.passHash === merged.passHash && local.totpSecret) {
+          merged.totpSecret = local.totpSecret;
+        }
+        localStorage.setItem(AUTH_KEY, JSON.stringify(merged));
+        return merged;
+      }
+      // 2. Fallback to localStorage
       const saved = JSON.parse(localStorage.getItem(AUTH_KEY) || "null");
       if (saved && saved.passHash) return saved;
       const defHash = await sha256Hex("Vectora@2026#Pro");
-      const cfg = { username: "navasan_admin", passHash: defHash, totpEnabled: false, totpSecret: "", isDefault: true };
+      const cfg = { username: "navasan_admin", passHash: defHash, totpEnabled: false, totpSecret: "" };
       localStorage.setItem(AUTH_KEY, JSON.stringify(cfg));
       return cfg;
     }
 
     async function initLoginGate() {
       const auth = await getAuthConfig();
-      if (auth.totpEnabled) document.getElementById("totpLoginField").classList.remove("hidden");
-      if (!auth.isDefault) document.getElementById("defaultCredHint").classList.add("hidden");
+      if (auth.totpEnabled) {
+        document.getElementById("totpLoginField").classList.remove("hidden");
+      }
     }
 
     async function handleLogin(e) {
@@ -1047,15 +1128,26 @@ function doPost(e) {
         errEl.classList.remove("hidden");
         return;
       }
-      if (auth.totpEnabled && auth.totpSecret) {
+
+      if (auth.totpEnabled) {
+        let secret = auth.totpSecret || "";
+        if (!secret && auth.encTotp) {
+          secret = await decryptTotpWithPassword(auth, p);
+          if (secret) {
+            auth.totpSecret = secret;
+            localStorage.setItem(AUTH_KEY, JSON.stringify(auth));
+          }
+        }
         const code = document.getElementById("loginTotp").value.trim();
-        const ok = await verifyTotp(auth.totpSecret, code);
+        const ok = secret ? await verifyTotp(secret, code) : false;
         if (!ok) {
           errEl.textContent = "❌ کد ۶ رقمی Google Authenticator نامعتبر یا منقضی شده است.";
           errEl.classList.remove("hidden");
           return;
         }
       }
+
+      sessionPlainPass = p;
       document.getElementById("loginScreen").classList.add("hidden");
       document.getElementById("adminShell").classList.remove("hidden");
       await bootstrapAdmin();
@@ -1069,7 +1161,7 @@ function doPost(e) {
       const el = document.getElementById("toast");
       el.textContent = msg;
       el.className = "toast show" + (isErr ? " error" : "");
-      setTimeout(() => el.classList.remove("show"), 3600);
+      setTimeout(() => el.classList.remove("show"), 3800);
     }
 
     function openTab(name) {
@@ -1080,15 +1172,12 @@ function doPost(e) {
 
     /* ==================== LOAD & RENDER CMS ==================== */
     async function bootstrapAdmin() {
-      // Load live data/site-content.json first, falling back to local draft
-      try {
-        const res = await fetch(`../data/site-content.json?t=${Date.now()}`, { cache: "no-store" });
-        if (res.ok) CMS = await res.json();
-      } catch (e) {}
+      const remote = await fetchRemoteCmsSilently();
+      if (remote) CMS = remote;
       const localDraft = JSON.parse(localStorage.getItem(DRAFT_KEY) || "null");
       if (!CMS) CMS = localDraft;
       if (!CMS) {
-        CMS = { sliderIntervalMs: 10000, paymentGatewayActive: false, downloads: {}, menus: [], slides: [], pricing: [], articles: [], media: [] };
+        CMS = { sliderIntervalMs: 10000, paymentGatewayActive: false, zibalMerchantId: "6b13fdfa2a1b4111a8956474", downloads: {}, menus: [], slides: [], pricing: [], articles: [], media: [] };
       }
       CMS.media = CMS.media || [];
       CMS.articles = CMS.articles || [];
@@ -1096,8 +1185,10 @@ function doPost(e) {
       CMS.slides = CMS.slides || [];
       CMS.pricing = CMS.pricing || [];
       CMS.ticketReplies = CMS.ticketReplies || [];
-      CMS.supportEmail = CMS.supportEmail || '';
-      CMS.supportWebhookUrl = CMS.supportWebhookUrl || '';
+      CMS.supportEmail = CMS.supportEmail || "";
+      CMS.supportWebhookUrl = CMS.supportWebhookUrl || "";
+      CMS.zibalMerchantId = CMS.zibalMerchantId || "6b13fdfa2a1b4111a8956474";
+      CMS.zibalWorkerUrl = CMS.zibalWorkerUrl || "";
       CMS.downloads = CMS.downloads || { bazaarUrl: "https://cafebazaar.ir", windowsUrl: "#license-checkout" };
 
       loadGithubConfigToUI();
@@ -1630,8 +1721,33 @@ function doPost(e) {
       }
     }
 
-    /* ==================== COMMERCE & PRICING ==================== */
+    /* ==================== COMMERCE & ZIBAL PRICING ==================== */
+    function updateZibalModeBadge() {
+      const pill = document.getElementById("zibalModePill");
+      if (!pill) return;
+      if (CMS.paymentGatewayActive) {
+        pill.className = "badge";
+        pill.textContent = "🟢 درگاه زیبال فعال است";
+      } else {
+        pill.className = "badge warn";
+        pill.textContent = "⏳ در انتظار تایید نهایی شاپرک";
+      }
+    }
+
     function renderCommerceEditor() {
+      if (!Array.isArray(CMS.pricing) || !CMS.pricing.length) {
+        CMS.pricing = [
+          { id: "p1", codePrefix: "01M", days: 30, amountRials: 8900000, name_fa: "اشتراک ۱ ماهه", name_en: "1-Month Plan", price_fa: "۸۹۰٬۰۰۰ تومان", price_en: "890,000 IRT (~$3)", badge_fa: "شروع سریع", badge_en: "Quick Start", featured: false },
+          { id: "p3", codePrefix: "03M", days: 90, amountRials: 20000000, name_fa: "اشتراک ۳ ماهه", name_en: "3-Month Plan", price_fa: "۲٬۰۰۰٬۰۰۰ تومان", price_en: "2,000,000 IRT (~$7)", badge_fa: "محبوب‌ترین", badge_en: "Most Popular", featured: true },
+          { id: "p6", codePrefix: "06M", days: 180, amountRials: 35000000, name_fa: "اشتراک ۶ ماهه", name_en: "6-Month Plan", price_fa: "۳٬۵۰۰٬۰۰۰ تومان", price_en: "3,500,000 IRT (~$12)", badge_fa: "به‌صرفه", badge_en: "Best Value", featured: false },
+          { id: "p12", codePrefix: "12M", days: 365, amountRials: 60000000, name_fa: "اشتراک ۱۲ ماهه", name_en: "12-Month Plan", price_fa: "۶٬۰۰۰٬۰۰۰ تومان", price_en: "6,000,000 IRT (~$20)", badge_fa: "حرفه‌ای سالانه", badge_en: "Annual Pro", featured: false }
+        ];
+      }
+      document.getElementById("cfgZibalMerchant").value = CMS.zibalMerchantId || "6b13fdfa2a1b4111a8956474";
+      document.getElementById("cfgGatewayActive").value = CMS.paymentGatewayActive ? "true" : "false";
+      document.getElementById("cfgZibalWorkerUrl").value = CMS.zibalWorkerUrl || "";
+      updateZibalModeBadge();
+
       document.getElementById("cfgBazaarUrl").value = CMS.downloads.bazaarUrl || "";
       document.getElementById("cfgWinUrl").value = CMS.downloads.windowsUrl || "";
       document.getElementById("cfgPayTitleFa").value = CMS.paymentPendingTitle_fa || "";
@@ -1641,11 +1757,12 @@ function doPost(e) {
 
       document.getElementById("pricingEditorList").innerHTML = CMS.pricing.map((p, i) => `
         <div class="item-row">
-          <div style="display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:8px;flex:1;">
-            <input class="input" value="${esc(p.name_fa)}" onchange="CMS.pricing[${i}].name_fa=this.value;saveLocalDraft();" />
-            <input class="input" dir="ltr" value="${esc(p.name_en)}" onchange="CMS.pricing[${i}].name_en=this.value;saveLocalDraft();" />
-            <input class="input" value="${esc(p.price_fa)}" onchange="CMS.pricing[${i}].price_fa=this.value;saveLocalDraft();" />
-            <input class="input" dir="ltr" value="${esc(p.price_en)}" onchange="CMS.pricing[${i}].price_en=this.value;saveLocalDraft();" />
+          <div style="display:grid;grid-template-columns:1fr 1fr 1fr 110px 140px;gap:8px;flex:1;">
+            <input class="input" value="${esc(p.name_fa)}" placeholder="نام فارسی" onchange="CMS.pricing[${i}].name_fa=this.value;saveLocalDraft();" />
+            <input class="input" dir="ltr" value="${esc(p.name_en)}" placeholder="English Name" onchange="CMS.pricing[${i}].name_en=this.value;saveLocalDraft();" />
+            <input class="input" value="${esc(p.price_fa)}" placeholder="قیمت نمایشی" onchange="CMS.pricing[${i}].price_fa=this.value;saveLocalDraft();" />
+            <input class="input" dir="ltr" type="number" value="${Number(p.days)||30}" title="مدت اعتبار به روز" onchange="CMS.pricing[${i}].days=Number(this.value)||30;saveLocalDraft();" />
+            <input class="input" dir="ltr" type="number" value="${Number(p.amountRials)||8900000}" title="مبلغ ریالی زیبال" onchange="CMS.pricing[${i}].amountRials=Number(this.value)||8900000;saveLocalDraft();" />
           </div>
         </div>
       `).join("");
@@ -1866,20 +1983,37 @@ function doPost(e) {
       showToast("💾 فایل site-content.json دانلود شد (در پوشه data/ مخزن گیت‌هاب جایگزین کنید).");
     }
 
-    /* ==================== SECURITY & GOOGLE AUTHENTICATOR ==================== */
+    /* ==================== SHARED CROSS-DEVICE SECURITY & GOOGLE AUTHENTICATOR ==================== */
+    async function syncSharedAdminAuthToCms(auth) {
+      if (!CMS) return;
+      const shared = {
+        username: auth.username,
+        passHash: auth.passHash,
+        totpEnabled: Boolean(auth.totpEnabled),
+        encTotp: auth.encTotp || "",
+        salt: auth.salt || "",
+        iv: auth.iv || ""
+      };
+      CMS.adminAuth = shared;
+      saveLocalDraft();
+    }
+
     async function loadSecurityToUI() {
       const auth = await getAuthConfig();
       document.getElementById("secNewUser").value = auth.username;
       const badge = document.getElementById("totpStatusBadge");
       const disBtn = document.getElementById("btnDisableTotp");
+      const copyBtn = document.getElementById("btnCopyBackup2FA");
       if (auth.totpEnabled) {
-        badge.textContent = "🟢 فعال و قفل‌شده";
+        badge.textContent = "🟢 فعال و مشترک روی همه دستگاه‌ها";
         badge.className = "badge";
         disBtn.classList.remove("hidden");
+        if (auth.totpSecret) copyBtn.classList.remove("hidden");
       } else {
         badge.textContent = "🟡 غیرفعال";
         badge.className = "badge warn";
         disBtn.classList.add("hidden");
+        copyBtn.classList.add("hidden");
       }
     }
 
@@ -1889,17 +2023,28 @@ function doPost(e) {
       const strong = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[^A-Za-z0-9]).{8,}$/.test(p);
       if (u.length < 4) return showToast("نام کاربری باید حداقل ۴ کاراکتر باشد.", true);
       if (!strong) return showToast("❌ رمز عبور باید ترکیبی (حداقل ۸ کاراکتر شامل حرف بزرگ، کوچک، عدد و نماد مثل @ یا #) باشد.", true);
+
       const auth = await getAuthConfig();
       auth.username = u;
       auth.passHash = await sha256Hex(p);
-      auth.isDefault = false;
+      sessionPlainPass = p;
+
+      if (auth.totpEnabled && auth.totpSecret) {
+        const enc = await encryptTotpWithPassword(auth.totpSecret, p);
+        auth.encTotp = enc.encTotp;
+        auth.salt = enc.salt;
+        auth.iv = enc.iv;
+      }
+
       localStorage.setItem(AUTH_KEY, JSON.stringify(auth));
+      await syncSharedAdminAuthToCms(auth);
       document.getElementById("secNewPass").value = "";
-      showToast("✅ نام کاربری و رمز عبور ترکیبی با موفقیت تغییر کرد!");
+      showToast("✅ نام کاربری و رمز عبور تغییر کرد! دکمه سبز «انتشار آنی» را بزنید تا روی همه دستگاه‌ها همگام شود.");
     }
 
-    function initTotpSetup() {
-      pendingTotpSecret = generateBase32Secret(26);
+    async function initTotpSetup() {
+      const auth = await getAuthConfig();
+      pendingTotpSecret = auth.totpSecret || generateBase32Secret(26);
       const uri = `otpauth://totp/Navasancar:Admin?secret=${pendingTotpSecret}&issuer=Navasancar`;
       document.getElementById("totpSecretDisplay").textContent = pendingTotpSecret;
       document.getElementById("totpSetupBox").classList.remove("hidden");
@@ -1910,13 +2055,28 @@ function doPost(e) {
       const code = document.getElementById("totpVerifyInput").value.trim();
       const ok = await verifyTotp(pendingTotpSecret, code);
       if (!ok) return showToast("❌ کد ۶ رقمی اشتباه است؛ زمان گوشی را چک کرده و کد جدید را بزنید.", true);
+      if (!sessionPlainPass) return showToast("⚠️ ابتدا یک‌بار خارج شده و دوباره وارد شوید تا رمزنشست برای رمزنگاری کلید آماده باشد.", true);
+
       const auth = await getAuthConfig();
+      const enc = await encryptTotpWithPassword(pendingTotpSecret, sessionPlainPass);
       auth.totpEnabled = true;
       auth.totpSecret = pendingTotpSecret;
+      auth.encTotp = enc.encTotp;
+      auth.salt = enc.salt;
+      auth.iv = enc.iv;
+
       localStorage.setItem(AUTH_KEY, JSON.stringify(auth));
+      await syncSharedAdminAuthToCms(auth);
       document.getElementById("totpSetupBox").classList.add("hidden");
       await loadSecurityToUI();
-      showToast("🔐 ورود دومرحله‌ای Google Authenticator با موفقیت فعال شد!");
+      showToast("🔐 ورود دومرحله‌ای مشترک فعال شد! حالا دکمه سبز «انتشار آنی» را بزنید تا روی همه دستگاه‌ها قفل شود.");
+    }
+
+    async function copyCurrentTotpSecret() {
+      const auth = await getAuthConfig();
+      if (!auth.totpSecret) return;
+      navigator.clipboard.writeText(auth.totpSecret);
+      showToast("📋 کلید پشتیبان Google Authenticator کپی شد.");
     }
 
     async function disableTotp() {
@@ -1924,9 +2084,13 @@ function doPost(e) {
       const auth = await getAuthConfig();
       auth.totpEnabled = false;
       auth.totpSecret = "";
+      auth.encTotp = "";
+      auth.salt = "";
+      auth.iv = "";
       localStorage.setItem(AUTH_KEY, JSON.stringify(auth));
+      await syncSharedAdminAuthToCms(auth);
       await loadSecurityToUI();
-      showToast("ورود دومرحله‌ای غیرفعال شد.");
+      showToast("ورود دومرحله‌ای غیرفعال شد (دکمه سبز انتشار را بزنید).");
     }
 
     function esc(s) {
