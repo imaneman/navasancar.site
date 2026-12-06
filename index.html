@@ -1260,6 +1260,36 @@
     }
 
     
+    /* Green Action Buttons (Build Portfolio & Activate License) */
+    .btn-emerald {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 22px;
+      border-radius: 12px;
+      border: none;
+      background: linear-gradient(135deg, #10b981, #059669);
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 10px 26px rgba(16, 185, 129, 0.34);
+      transition: transform 0.18s ease, box-shadow 0.18s ease, filter 0.18s ease;
+      white-space: nowrap;
+    }
+    .btn-emerald:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 32px rgba(16, 185, 129, 0.46);
+      filter: brightness(1.06);
+    }
+    .btn-emerald:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+      transform: none;
+    }
+
     select.input option {
       background-color: #0b1324;
       color: #f8fafc;
@@ -1268,9 +1298,12 @@
       background-color: #ffffff;
       color: #0f172a;
     }
-    /* Vectora v5.5 Embedded & Fullscreen Desktop Workspace */
+
+    /* Vectora v5.5 Embedded & Fullscreen Desktop Workspace — STRICT ZERO OVERFLOW */
     .v55-shell {
       position: relative;
+      overflow: hidden;
+      max-width: 100%;
       transition: all 0.25s ease;
     }
     .v55-shell.v55-fullscreen {
@@ -1279,6 +1312,7 @@
       z-index: 115;
       border-radius: 0;
       overflow-y: auto;
+      overflow-x: hidden;
       padding: 20px 26px 40px;
       background: var(--bg-main);
       border: none;
@@ -1293,34 +1327,71 @@
       margin-bottom: 18px;
       border-bottom: 1px solid var(--border);
     }
+    .v55-countdown-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 99px;
+      background: rgba(16, 185, 129, 0.16);
+      border: 1px solid rgba(16, 185, 129, 0.45);
+      color: var(--emerald);
+      font-size: 12.5px;
+      font-weight: 800;
+    }
     .v55-grid-controls {
       display: grid;
-      grid-template-columns: 1.1fr 1.3fr 0.9fr 0.8fr auto;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.35fr) minmax(0, 0.9fr) minmax(0, 0.8fr) auto;
       gap: 12px;
       align-items: end;
       margin-bottom: 18px;
     }
-    @media (max-width: 1050px) {
+    /* CRITICAL FIX: minmax(0, ...) prevents wide table from pushing 5-Method Radar outside the card! */
+    .v55-workspace-split {
+      display: grid;
+      grid-template-columns: minmax(0, 1.55fr) minmax(270px, 0.95fr);
+      gap: 18px;
+      align-items: start;
+      width: 100%;
+      max-width: 100%;
+    }
+    .v55-workspace-split > * {
+      min-width: 0;
+      max-width: 100%;
+    }
+    #v55InspectorCard {
+      width: 100%;
+      max-width: 100%;
+      box-sizing: border-box;
+      overflow: hidden;
+    }
+    #v55RadarSvg {
+      width: 100%;
+      max-width: 245px;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+    }
+    #simulator table {
+      font-size: 12.5px;
+    }
+    #simulator th, #simulator td {
+      padding: 10px 8px;
+    }
+    @media (max-width: 1120px) {
       .v55-grid-controls {
-        grid-template-columns: 1fr 1fr;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .v55-workspace-split {
+        grid-template-columns: minmax(0, 1fr);
       }
     }
     @media (max-width: 600px) {
       .v55-grid-controls {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
       }
     }
-    .v55-workspace-split {
-      display: grid;
-      grid-template-columns: 1.65fr 0.95fr;
-      gap: 18px;
-      align-items: start;
-    }
-    @media (max-width: 980px) {
-      .v55-workspace-split {
-        grid-template-columns: 1fr;
-      }
-    }
+
     .locked-signal {
       display: inline-flex;
       align-items: center;
@@ -1336,7 +1407,7 @@
     }
     .unlocked-signal {
       font-weight: 800;
-      font-size: 12.5px;
+      font-size: 12px;
     }
     .v55-coin-row {
       cursor: pointer;
@@ -1344,6 +1415,88 @@
     }
     .v55-coin-row:hover, .v55-coin-row.selected {
       background: rgba(6, 182, 212, 0.12);
+    }
+
+    /* Integrated License Activation Bar inside Software Box */
+    .v55-license-bar {
+      margin-top: 20px;
+      padding: 18px 20px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, rgba(6, 182, 212, 0.08), rgba(16, 185, 129, 0.08));
+      border: 1px solid rgba(34, 211, 238, 0.35);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .v55-license-preview {
+      display: none;
+      padding: 9px 14px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 700;
+      background: rgba(6, 182, 212, 0.14);
+      border: 1px solid rgba(34, 211, 238, 0.45);
+      color: var(--cyan-bright);
+    }
+    .v55-license-preview.valid {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      background: rgba(16, 185, 129, 0.14);
+      border-color: rgba(16, 185, 129, 0.5);
+      color: var(--emerald);
+    }
+    .v55-license-preview.error {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(244, 63, 94, 0.14);
+      border-color: rgba(244, 63, 94, 0.45);
+      color: #fda4af;
+    }
+    .v55-license-preview.info {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(250, 204, 21, 0.12);
+      border-color: rgba(250, 204, 21, 0.4);
+      color: var(--gold);
+    }
+    .v55-license-input-row {
+      display: flex;
+      align-items: stretch;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .plan-card.selected-plan {
+      border: 2px solid var(--cyan-bright);
+      box-shadow: 0 0 0 3px rgba(34, 211, 238, 0.18), 0 14px 36px rgba(6, 182, 212, 0.22);
+    }
+
+    /* High-Contrast eNAMAD Badge Box for Both Desktop & Mobile */
+    #enamadBadgeBox {
+      display: inline-flex !important;
+      align-items: center;
+      justify-content: center;
+      min-width: 88px;
+      min-height: 88px;
+      padding: 6px 10px !important;
+      border-radius: 14px !important;
+      background: #ffffff !important;
+      border: 2px solid rgba(34, 211, 238, 0.55) !important;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28);
+      text-align: center;
+    }
+    #enamadBadgeBox a {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: #0f172a;
+      font-size: 10px;
+      font-weight: 800;
     }
 
     /* ==================== MOBILE RESPONSIVE ==================== */
@@ -1468,10 +1621,12 @@
       </div>
 
       <div id="v55WorkspaceCard" class="card v55-shell">
+        <!-- Top Status Bar + Active Subscription Day Counter -->
         <div class="v55-topbar">
           <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
             <span class="badge-ok" id="v55LiveFeedBadge">🟢 قیمت زنده بازار متصل</span>
-            <span id="v55SubStatusPill" style="font-size:12px;padding:4px 11px;border-radius:99px;background:rgba(249,115,22,0.15);color:var(--orange);font-weight:800;">🔒 حالت پیش‌نمایش (نقاط ورود و TP/SL با اشتراک باز می‌شود)</span>
+            <span id="v55SubStatusPill" style="font-size:12px;padding:5px 12px;border-radius:99px;background:rgba(249,115,22,0.15);color:var(--orange);font-weight:800;">🔒 حالت پیش‌نمایش (نقاط ورود و TP/SL با فعال‌سازی لایسنس باز می‌شود)</span>
+            <span id="v55CountdownBadge" class="v55-countdown-badge" style="display:none;"></span>
           </div>
           <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
             <button type="button" class="btn-ghost" onclick="refreshLivePrices(true)">🔄 بروزرسانی قیمت</button>
@@ -1479,10 +1634,11 @@
           </div>
         </div>
 
+        <!-- Controls Row (All Active Immediately) + GREEN Build Portfolio Button -->
         <div class="v55-grid-controls">
           <div class="field">
             <label for="simCapital" data-i18n="simCapLabel">۱. سرمایه شما (تومان):</label>
-            <input id="simCapital" class="input" type="text" value="100,000,000" oninput="formatCapitalInput(this)" />
+            <input id="simCapital" class="input" type="text" value="100,000,000" oninput="formatCapitalInput(this); runSimulator();" />
           </div>
           <div class="field">
             <label data-i18n="simTfLabel">۲. بازه زمانی معاملاتی:</label>
@@ -1510,13 +1666,14 @@
               <option value="0.7">پله پایه (۰.۷٪)</option>
             </select>
           </div>
-          <button type="button" class="btn-primary" style="height:44px;" onclick="runSimulator()" data-i18n="simBtn">⚡ چیدمان سبد v5.5</button>
+          <button type="button" id="btnBuildPortfolio" class="btn-emerald" style="height:44px;" onclick="handleBuildPortfolioClick()" data-i18n="simBtn">⚡ چیدمان سبد</button>
         </div>
 
         <div id="simSummaryNote" style="margin-bottom:14px;font-size:13.5px;color:var(--cyan-bright);font-weight:700;"></div>
 
+        <!-- Split Workspace: Portfolio Table + 5-Method Radar (Strictly Contained) -->
         <div class="v55-workspace-split">
-          <div>
+          <div style="min-width:0;max-width:100%;">
             <div class="table-wrap">
               <table>
                 <thead>
@@ -1538,26 +1695,46 @@
           </div>
 
           <!-- 5-Axis Convergence Radar & Coin Inspector (v5.5) -->
-          <div id="v55InspectorCard" style="padding:18px;border-radius:16px;background:var(--bg-input);border:1px solid var(--border-glow);display:flex;flex-direction:column;gap:12px;">
-            <div style="display:flex;align-items:center;justify-content:space-between;">
-              <strong id="v55InspTitle" style="color:var(--cyan-bright);font-size:15px;">📊 رادار ۵-روشی BTC</strong>
-              <span id="v55InspScore" class="badge-ok">۸۶٪ همگرایی</span>
+          <div id="v55InspectorCard" style="padding:16px;border-radius:16px;background:var(--bg-input);border:1px solid var(--border-glow);display:flex;flex-direction:column;gap:12px;">
+            <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px;">
+              <strong id="v55InspTitle" style="color:var(--cyan-bright);font-size:14.5px;">📊 رادار ۵-روشی BTC</strong>
+              <span id="v55InspScore" class="badge-ok" style="font-size:11.5px;">۸۶٪ همگرایی</span>
             </div>
-            <div style="display:flex;justify-content:center;">
-              <svg id="v55RadarSvg" width="230" height="205" viewBox="0 0 230 205"></svg>
+            <div style="display:flex;justify-content:center;width:100%;">
+              <svg id="v55RadarSvg" viewBox="0 0 250 225"></svg>
             </div>
             <div id="v55MethodBreakdown" style="display:grid;grid-template-columns:1fr 1fr;gap:6px;font-size:12px;"></div>
             <div id="v55InspSignalBox" style="padding:11px;border-radius:11px;background:var(--bg-card);border:1px solid var(--border);font-size:12.5px;"></div>
           </div>
         </div>
 
-        <!-- Conversion Funnel Bar -> Directs User Immediately to Subscription Checkout -->
-        <div id="v55ConversionBanner" style="margin-top:18px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px;padding:16px 18px;border-radius:14px;background:linear-gradient(135deg, rgba(249,115,22,0.14), rgba(6,182,212,0.12));border:1px solid rgba(249,115,22,0.45);">
-          <div style="max-width:680px;">
-            <strong style="display:block;font-size:14.5px;color:var(--gold);margin-bottom:4px;">🔓 سبد اختصاصی شما آماده شد! برای مشاهده نقاط دقیق ورود، TP1/TP2 و حد ضرر همین سبد، اشتراک خود را فعال کنید:</strong>
-            <span style="font-size:12.5px;color:var(--text-soft);">با خرید اشتراک ۱، ۳، ۶ یا ۱۲ ماهه، بلافاصله هم دسترسی کامل همین صفحه باز می‌شود و هم کد فعال‌سازی نسخه دسکتاپ دریافت می‌کنید.</span>
+        <!-- Integrated License Activation Box (Replaces Bottom Orange CTA) -->
+        <div id="v55LicenseBar" class="v55-license-bar">
+          <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;">
+            <strong style="font-size:14px;color:var(--text-main);">🔑 فعال‌سازی لایسنس اختصاصی نوسان یار (تک‌کاربره و اختصاصی این دستگاه)</strong>
+            <span id="v55DeviceBadge" style="font-size:11.5px;color:var(--text-muted);font-family:monospace;">شناسه دستگاه: در حال شناسایی...</span>
           </div>
-          <button type="button" class="btn-primary" style="padding:11px 22px;font-size:14px;" onclick="proceedPortfolioToCheckout()">🚀 فعال‌سازی اشتراک و باز کردن نقاط ورود همین سبد</button>
+
+          <!-- Dynamic License Details Preview Strip (Appears IMMEDIATELY Above Input When Pasted!) -->
+          <div id="v55LicensePreviewBar" class="v55-license-preview"></div>
+
+          <div class="v55-license-input-row">
+            <input
+              id="licenseCodeInput"
+              class="input"
+              type="text"
+              dir="ltr"
+              style="flex:1;min-width:240px;font-family:monospace;font-weight:800;letter-spacing:0.6px;"
+              placeholder="کد لایسنس خود را اینجا کپی و جایگذاری کنید (مثلاً: VEC-03M-20270306-XXXX-XXXX)"
+              oninput="previewLicenseCodeDetails(this.value)"
+              onpaste="setTimeout(() => previewLicenseCodeDetails(this.value), 10)"
+            />
+            <button type="button" id="v55ActivateBtn" class="btn-emerald" style="height:44px;padding:0 24px;" onclick="activateUserLicenseKey()">✅ فعال‌سازی لایسنس</button>
+          </div>
+
+          <div id="licenseActivationFeedback" style="font-size:12.5px;color:var(--text-soft);">
+            هنوز کد لایسنس ندارید؟ روی دکمه سبز <strong>«⚡ چیدمان سبد»</strong> کلیک کنید یا از <a href="#license-checkout" onclick="proceedPortfolioToCheckout();return false;" style="color:var(--cyan-bright);text-decoration:underline;font-weight:700;">بخش خرید اشتراک</a> لایسنس ۱، ۳، ۶ یا ۱۲ ماهه تهیه نمایید.
+          </div>
         </div>
       </div>
     </div>
@@ -1604,12 +1781,9 @@
             <input id="calcFeePct" class="input" type="number" step="0.01" value="0.20" style="width:95px;height:36px;" oninput="calculateNetTrade()" />
           </div>
           <div style="display:flex;gap:6px;flex-wrap:wrap;">
-            <button type="button" class="tf-pill" onclick="document.getElementById('calcFeePct').value='0.20';calculateNetTrade();
-      await checkZibalReturnCallback();" data-i18n="feeIr">صرافی ایرانی (۰.۲٪)</button>
-            <button type="button" class="tf-pill" onclick="document.getElementById('calcFeePct').value='0.10';calculateNetTrade();
-      await checkZibalReturnCallback();" data-i18n="feeGlobal">صرافی بین‌المللی (۰.۱٪)</button>
-            <button type="button" class="tf-pill" onclick="document.getElementById('calcFeePct').value='0.35';calculateNetTrade();
-      await checkZibalReturnCallback();" data-i18n="feeHigh">پله پایه (۰.۳۵٪)</button>
+            <button type="button" class="tf-pill" onclick="document.getElementById('calcFeePct').value='0.20';calculateNetTrade();" data-i18n="feeIr">صرافی ایرانی (۰.۲٪)</button>
+            <button type="button" class="tf-pill" onclick="document.getElementById('calcFeePct').value='0.10';calculateNetTrade();" data-i18n="feeGlobal">صرافی بین‌المللی (۰.۱٪)</button>
+            <button type="button" class="tf-pill" onclick="document.getElementById('calcFeePct').value='0.35';calculateNetTrade();" data-i18n="feeHigh">پله پایه (۰.۳۵٪)</button>
           </div>
         </div>
 
@@ -1722,19 +1896,19 @@
       <div class="section-head">
         <span class="section-kicker" data-i18n="priceKicker">تعرفه‌های شفاف اشتراک</span>
         <h2 class="section-title" data-i18n="priceTitle">پلن‌های اشتراک و لایسنس نوسان یار (تحت‌وب + دسکتاپ)</h2>
-        <p class="section-sub" data-i18n="priceSub">با فعال‌سازی هر پلن (۱ ماهه، ۳ ماهه، ۶ ماهه یا ۱۲ ماهه)، کد فعال‌سازی اختصاصی متناسب با همان بازه زمانی برای شما صادر می‌شود.</p>
+        <p class="section-sub" data-i18n="priceSub">با خرید هر پلن (۱ ماهه، ۳ ماهه، ۶ ماهه یا ۱۲ ماهه)، کد لایسنس اختصاصی و تک‌دستگاه متناسب با همان بازه زمانی برای شما صادر می‌شود.</p>
       </div>
 
       <div id="pricingGrid" class="grid-4" style="margin-bottom:30px;"></div>
 
       <!-- License Checkout & Zibal Payment Gateway -->
-      <div id="license-checkout" class="card" style="max-width:840px;margin:0 auto 24px;border-color:rgba(249,115,22,0.45);">
+      <div id="license-checkout" class="card" style="max-width:840px;margin:0 auto;border-color:rgba(249,115,22,0.45);">
         <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:16px;">
           <h3 style="font-size:18px;color:var(--gold);" data-i18n="licTitle">🔑 خرید آنلاین اشتراک و دریافت آنی کد فعال‌سازی</h3>
           <span id="zibalGatewayBadge" style="font-size:12px;padding:5px 12px;border-radius:99px;background:rgba(250,204,21,0.14);color:var(--gold);font-weight:700;">⏳ متصل به زیبال (در انتظار تایید نهایی شاپرک/بانک مرکزی)</span>
         </div>
 
-        <!-- Portfolio Context Banner (Auto-filled when user clicks CTA from Simulator) -->
+        <!-- Portfolio Context Banner (Auto-filled from Software Section) -->
         <div id="checkoutPortfolioContext" style="display:none;margin-bottom:16px;padding:12px 14px;border-radius:12px;background:rgba(6,182,212,0.12);border:1px solid var(--border-glow);font-size:13px;color:var(--cyan-bright);"></div>
 
         <form id="licenseForm" onsubmit="handleLicenseCheckout(event)">
@@ -1758,26 +1932,13 @@
             </div>
           </div>
 
-          <div id="selectedPlanSummaryBar" style="margin-bottom:16px;padding:11px 14px;border-radius:11px;background:var(--bg-input);border:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;font-size:13px;">
-            <span>مدت اعتبار کد فعال‌سازی: <strong id="planDurationText" style="color:var(--cyan-bright);">۹۰ روز (۳ ماه کامل)</strong></span>
-            <span>مبلغ قابل پرداخت: <strong id="planAmountText" style="color:var(--gold);font-size:15px;">۲٬۰۰۰٬۰۰۰ تومان</strong></span>
+          <div id="selectedPlanSummaryBar" style="margin-bottom:16px;padding:12px 16px;border-radius:12px;background:var(--bg-input);border:1px solid var(--border-glow);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;font-size:13.5px;">
+            <span>مدت اعتبار کد لایسنس: <strong id="planDurationText" style="color:var(--cyan-bright);">۹۰ روز (اشتراک ۳ ماهه)</strong></span>
+            <span>مبلغ قابل پرداخت: <strong id="planAmountText" style="color:var(--gold);font-size:16px;">۲٬۰۰۰٬۰۰۰ تومان</strong></span>
           </div>
 
           <button type="submit" id="licSubmitBtn" class="btn-primary" style="width:100%;" data-i18n="licSubmitBtn">🏦 اتصال به درگاه پرداخت زیبال و دریافت کد فعال‌سازی</button>
         </form>
-      </div>
-
-      <!-- License Key Activation & Remaining Validity Checker -->
-      <div id="licenseActivationBox" class="card" style="max-width:840px;margin:0 auto;border-color:rgba(34,211,238,0.32);">
-        <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:12px;">
-          <strong style="font-size:15.5px;color:var(--cyan-bright);">🎫 فعال‌سازی یا استعلام اعتبار کد اشتراک (۱، ۳، ۶ یا ۱۲ ماهه)</strong>
-          <span id="activeLicenseRemainingBadge" style="font-size:12px;color:var(--text-muted);">وضعیت فعلی: اشتراک رایگان پیش‌نمایش</span>
-        </div>
-        <div style="display:flex;gap:10px;flex-wrap:wrap;">
-          <input id="licenseCodeInput" class="input" dir="ltr" style="flex:1;min-width:240px;font-family:monospace;font-weight:800;" placeholder="VEC-03M-20270306-XXXX-XXXX" />
-          <button type="button" class="btn-outline" onclick="activateUserLicenseKey()">✅ فعال‌سازی اشتراک روی سایت</button>
-        </div>
-        <div id="licenseActivationFeedback" style="margin-top:10px;font-size:12.5px;color:var(--text-soft);"></div>
       </div>
     </div>
   </section>
@@ -1846,11 +2007,33 @@
       </div>
       <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap;">
         <button class="btn-ghost" onclick="openModal('modalPrivacy')" data-i18n="footerPrivacy">قوانین و حریم خصوصی</button>
-        <span id="enamadBadgeBox" style="display:inline-flex;align-items:center;padding:4px 8px;border-radius:10px;background:var(--bg-card);border:1px solid var(--border);"><a referrerpolicy='origin' target='_blank' href='https://trustseal.enamad.ir/?id=9092091&Code=b6sCdWf6sgdBo9ounOewmQCtogFp6xFt'><img referrerpolicy='origin' src='https://trustseal.enamad.ir/logo.aspx?id=9092091&Code=b6sCdWf6sgdBo9ounOewmQCtogFp6xFt' alt='' style='cursor:pointer' code='b6sCdWf6sgdBo9ounOewmQCtogFp6xFt'></a></span>
+        <span id="enamadBadgeBox"><a referrerpolicy='origin' target='_blank' href='https://trustseal.enamad.ir/?id=9092091&Code=b6sCdWf6sgdBo9ounOewmQCtogFp6xFt' title='نماد اعتماد الکترونیکی نوسان یار'><img referrerpolicy='origin' src='https://trustseal.enamad.ir/logo.aspx?id=9092091&Code=b6sCdWf6sgdBo9ounOewmQCtogFp6xFt' alt='نماد اعتماد الکترونیکی' width='82' height='82' loading='eager' style='cursor:pointer;display:block;width:82px;height:82px;object-fit:contain;' code='b6sCdWf6sgdBo9ounOewmQCtogFp6xFt' onerror="this.style.display='none';this.nextElementSibling.style.display='block';"><span style='display:none;color:#0f172a;font-size:11px;font-weight:800;line-height:1.4;padding:4px;'>🛡️ اینماد<br/>(فیلترشکن را ببندید)</span></a></span>
         <a href="#top" class="btn-ghost" data-i18n="footerTop">↑ بازگشت به بالا</a>
       </div>
     </div>
   </footer>
+
+  <!-- ==================== LICENSE PURCHASE INVITATION MODAL ==================== -->
+  <div id="modalLicenseInvite" class="modal-backdrop" onclick="if(event.target===this) closeModal('modalLicenseInvite')">
+    <div class="modal-box" style="max-width:540px;text-align:center;">
+      <div class="modal-head">
+        <strong style="color:var(--emerald);font-size:16px;">🎯 سبد هوشمند شما آماده شد!</strong>
+        <button type="button" class="btn-ghost" onclick="closeModal('modalLicenseInvite')">✕</button>
+      </div>
+      <div class="modal-body">
+        <div style="font-size:48px;margin-bottom:8px;">🔓</div>
+        <h3 style="font-size:19px;margin-bottom:10px;color:var(--text-main);">برای مشاهده نقاط دقیق ورود، هدف سود و حد ضرر، لایسنس را فعال کنید</h3>
+        <p style="color:var(--text-soft);font-size:13.5px;margin-bottom:14px;">
+          سبد پیشنهادی شما بر اساس بودجه، بازه زمانی و تحلیل ۵-روشی محاسبه شد. با خرید اشتراک (۱، ۳، ۶ یا ۱۲ ماهه)، کد لایسنس اختصاصی دریافت کرده و بلافاصله تمام سطوح <strong>Entry، TP1/TP2 و SL</strong> در همین صفحه برایتان باز می‌شود.
+        </p>
+        <div id="invitePortfolioBox" style="padding:12px 14px;border-radius:12px;background:var(--bg-input);border:1px solid var(--border-glow);font-size:13px;color:var(--cyan-bright);font-weight:700;margin-bottom:18px;"></div>
+        <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
+          <button type="button" class="btn-emerald" style="padding:12px 24px;" onclick="closeModal('modalLicenseInvite'); proceedPortfolioToCheckout();">🔑 رفتن به بخش خرید لایسنس</button>
+          <button type="button" class="btn-ghost" style="height:44px;padding:0 18px;" onclick="closeModal('modalLicenseInvite')">مشاهده پیش‌نمایش سبد</button>
+        </div>
+      </div>
+    </div>
+  </div>
 
   <!-- ==================== PAYMENT GATEWAY COMING SOON MODAL ==================== -->
   <div id="modalPaymentPending" class="modal-backdrop" onclick="if(event.target===this) closeModal('modalPaymentPending')">
@@ -2241,8 +2424,67 @@
     let simTf = "daily";
     let selectedCoinSym = "BTC";
     let lastBuiltPortfolioSummary = "";
+    let cachedDeviceFingerprint = "";
+    let countdownInterval = null;
 
-    /* Live Market Prices (Updated from Binance / CoinGecko with resilient fallback) */
+    /* ==================== SINGLE-DEVICE FINGERPRINTING (ONE LICENSE = ONE USER/DEVICE) ==================== */
+    function getOrCreateDeviceId() {
+      const k = "navasancar_unique_device_id_v1";
+      let id = localStorage.getItem(k);
+      if (!id) {
+        const rnd = new Uint8Array(8);
+        if (window.crypto && crypto.getRandomValues) crypto.getRandomValues(rnd);
+        id = "DEV-" + Array.from(rnd).map((b) => b.toString(16).padStart(2, "0")).join("").toUpperCase();
+        localStorage.setItem(k, id);
+      }
+      return id;
+    }
+
+    async function computeDeviceFingerprint() {
+      if (cachedDeviceFingerprint) return cachedDeviceFingerprint;
+      let canvasSig = "";
+      try {
+        const c = document.createElement("canvas");
+        c.width = 180;
+        c.height = 36;
+        const ctx = c.getContext("2d");
+        ctx.textBaseline = "top";
+        ctx.font = "14px Arial";
+        ctx.fillStyle = "#06b6d4";
+        ctx.fillText("Vectora-Navasancar-FP", 4, 8);
+        canvasSig = c.toDataURL().slice(-48);
+      } catch (e) {}
+
+      const rawSig = [
+        navigator.platform || "",
+        navigator.hardwareConcurrency || "",
+        navigator.deviceMemory || "",
+        screen.width + "x" + screen.height + "x" + screen.colorDepth,
+        Intl.DateTimeFormat().resolvedOptions().timeZone || "",
+        navigator.language || "",
+        canvasSig
+      ].join("|");
+
+      let hashHex = "";
+      try {
+        const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(rawSig));
+        hashHex = Array.from(new Uint8Array(buf)).map((b) => b.toString(16).padStart(2, "0")).join("").toUpperCase().slice(0, 20);
+      } catch (e) {
+        let h = 2166136261;
+        for (let i = 0; i < rawSig.length; i++) {
+          h ^= rawSig.charCodeAt(i);
+          h = Math.imul(h, 16777619);
+        }
+        hashHex = (h >>> 0).toString(16).toUpperCase().padStart(8, "0");
+      }
+
+      cachedDeviceFingerprint = "FP-" + hashHex;
+      const badge = document.getElementById("v55DeviceBadge");
+      if (badge) badge.textContent = `شناسه اختصاصی دستگاه: ${cachedDeviceFingerprint.slice(0, 11)}`;
+      return cachedDeviceFingerprint;
+    }
+
+    /* Live Market Prices (Updated from Binance with resilient fallback) */
     const LIVE_PRICES = {
       BTC: 96450,
       ETH: 3420,
@@ -2255,6 +2497,7 @@
 
     async function refreshLivePrices(manual = false) {
       const badge = document.getElementById("v55LiveFeedBadge");
+      if (manual && badge) badge.textContent = "⏳ در حال بروزرسانی قیمت...";
       try {
         const res = await fetch("https://api.binance.com/api/v3/ticker/price?symbols=%5B%22BTCUSDT%22,%22ETHUSDT%22,%22SOLUSDT%22,%22TONUSDT%22,%22NEARUSDT%22,%22AVAXUSDT%22,%22LINKUSDT%22%5D");
         if (res.ok) {
@@ -2285,8 +2528,8 @@
       if (digits) el.value = Number(digits).toLocaleString("en-US");
     }
 
-    /* ==================== SUBSCRIPTION STATE (1M / 3M / 6M / 12M TIME-BOUND) ==================== */
-    const ACTIVE_SUB_STORAGE_KEY = "navasancar_active_sub_v1";
+    /* ==================== SUBSCRIPTION STATE, LIVE LICENSE PREVIEW & DAY COUNTDOWN ==================== */
+    const ACTIVE_SUB_STORAGE_KEY = "navasancar_active_sub_v2";
 
     function getActiveSubscription() {
       try {
@@ -2296,94 +2539,206 @@
           localStorage.removeItem(ACTIVE_SUB_STORAGE_KEY);
           return null;
         }
+        // Verify device fingerprint match so copied storage cannot work on another device
+        if (cachedDeviceFingerprint && raw.boundFingerprint && raw.boundFingerprint !== cachedDeviceFingerprint) {
+          localStorage.removeItem(ACTIVE_SUB_STORAGE_KEY);
+          return null;
+        }
         return raw;
       } catch (e) {
         return null;
       }
     }
 
-    function refreshSubscriptionUI() {
-      const sub = getActiveSubscription();
-      const pill = document.getElementById("v55SubStatusPill");
-      const banner = document.getElementById("v55ConversionBanner");
-      const remBadge = document.getElementById("activeLicenseRemainingBadge");
-
-      if (sub) {
-        const msLeft = Number(sub.expiresAt) - Date.now();
-        const daysLeft = Math.max(1, Math.ceil(msLeft / 86400000));
-        if (pill) {
-          pill.style.background = "rgba(16,185,129,0.18)";
-          pill.style.color = "var(--emerald)";
-          pill.textContent = `🔓 اشتراک ویژه فعال (${daysLeft} روز باقی‌مانده)`;
-        }
-        if (banner) {
-          banner.style.display = "none";
-        }
-        if (remBadge) {
-          remBadge.style.color = "var(--emerald)";
-          remBadge.style.fontWeight = "800";
-          remBadge.textContent = `✅ کد ${sub.code} فعال است — ${daysLeft} روز باقی‌مانده (انقضا: ${new Date(sub.expiresAt).toLocaleDateString("fa-IR")})`;
-        }
-      } else {
-        if (pill) {
-          pill.style.background = "rgba(249,115,22,0.15)";
-          pill.style.color = "var(--orange)";
-          pill.textContent = "🔒 حالت پیش‌نمایش (نقاط ورود و TP/SL با اشتراک باز می‌شود)";
-        }
-        if (banner) {
-          banner.style.display = "flex";
-        }
-        if (remBadge) {
-          remBadge.style.color = "var(--text-muted)";
-          remBadge.style.fontWeight = "600";
-          remBadge.textContent = "وضعیت فعلی: اشتراک رایگان پیش‌نمایش";
-        }
-      }
-    }
-
     function parseAndValidateLicenseCode(rawCode) {
       const code = String(rawCode || "").trim().toUpperCase();
+      if (!code) return null;
       // Format: VEC-01M-YYYYMMDD-XXXX-XXXX (or 03M, 06M, 12M)
       const m = code.match(/^VEC-(01M|03M|06M|12M)-(\d{8})-([A-Z0-9]{4})-([A-Z0-9]{4})$/);
-      if (!m) return null;
+      if (!m) return { invalidFormat: true, code };
       const planCode = m[1];
       const ymd = m[2];
       const yr = parseInt(ymd.slice(0, 4), 10);
       const mo = parseInt(ymd.slice(4, 6), 10) - 1;
       const dy = parseInt(ymd.slice(6, 8), 10);
       const expDate = new Date(yr, mo, dy, 23, 59, 59);
+      const planMap = {
+        "01M": { name: "اشتراک ۱ ماهه", days: 30 },
+        "03M": { name: "اشتراک ۳ ماهه", days: 90 },
+        "06M": { name: "اشتراک ۶ ماهه", days: 180 },
+        "12M": { name: "اشتراک ۱۲ ماهه", days: 365 }
+      };
+      const meta = planMap[planCode] || { name: "اشتراک ویژه", days: 30 };
       if (isNaN(expDate.getTime()) || expDate.getTime() < Date.now()) {
-        return { expired: true, code };
+        return { expired: true, code, planCode, planName: meta.name, days: meta.days, expiresAt: expDate.getTime() };
       }
-      const planMap = { "01M": "اشتراک ۱ ماهه", "03M": "اشتراک ۳ ماهه", "06M": "اشتراک ۶ ماهه", "12M": "اشتراک ۱۲ ماهه" };
       return {
         expired: false,
+        invalidFormat: false,
         code,
         planCode,
-        planName: planMap[planCode] || "اشتراک ویژه",
+        planName: meta.name,
+        days: meta.days,
         expiresAt: expDate.getTime()
       };
     }
 
-    function activateUserLicenseKey() {
-      const inp = document.getElementById("licenseCodeInput");
+    /* Shows license specifications IMMEDIATELY above the input when pasted or typed */
+    function previewLicenseCodeDetails(rawVal) {
+      const bar = document.getElementById("v55LicensePreviewBar");
+      if (!bar) return;
+      const trimmed = String(rawVal || "").trim();
+      if (!trimmed) {
+        bar.className = "v55-license-preview";
+        bar.innerHTML = "";
+        return;
+      }
+      const parsed = parseAndValidateLicenseCode(trimmed);
+      if (!parsed || parsed.invalidFormat) {
+        bar.className = "v55-license-preview info";
+        bar.innerHTML = "<span>🔎 در حال بررسی فرمت کد لایسنس... (الگوی استاندارد: <code>VEC-03M-YYYYMMDD-XXXX-XXXX</code>)</span>";
+        return;
+      }
+      if (parsed.expired) {
+        bar.className = "v55-license-preview error";
+        bar.innerHTML = `<span>⏳ <strong>${escapeHtml(parsed.planName)} (${parsed.days} روزه)</strong> — متأسفانه اعتبار زمانی این کد به پایان رسیده است.</span>`;
+        return;
+      }
+      const remDays = Math.max(1, Math.ceil((parsed.expiresAt - Date.now()) / 86400000));
+      const expFa = new Date(parsed.expiresAt).toLocaleDateString("fa-IR");
+      bar.className = "v55-license-preview valid";
+      bar.innerHTML = `
+        <span>🎫 مشخصات لایسنس شناسایی‌شده: <strong>${escapeHtml(parsed.planName)} (${parsed.days} روزه)</strong> • باقی‌مانده: <strong>${remDays} روز</strong> • انقضا: <strong>${expFa}</strong></span>
+        <span style="font-size:11.5px;padding:2px 9px;border-radius:99px;background:rgba(16,185,129,0.2);">🔒 آماده فعال‌سازی تک‌دستگاه</span>
+      `;
+    }
+
+    function updateCountdownText() {
+      const sub = getActiveSubscription();
+      const badge = document.getElementById("v55CountdownBadge");
+      if (!badge) return;
+      if (!sub) {
+        badge.style.display = "none";
+        return;
+      }
+      const diffMs = Math.max(0, Number(sub.expiresAt) - Date.now());
+      const days = Math.floor(diffMs / 86400000);
+      const hrs = Math.floor((diffMs % 86400000) / 3600000);
+      const mins = Math.floor((diffMs % 3600000) / 60000);
+      badge.style.display = "inline-flex";
+      badge.textContent = `⏳ روز شمار اشتراک: ${days} روز و ${hrs} ساعت و ${mins} دقیقه باقی‌مانده (${sub.planName})`;
+    }
+
+    function refreshSubscriptionUI() {
+      const sub = getActiveSubscription();
+      const pill = document.getElementById("v55SubStatusPill");
       const fb = document.getElementById("licenseActivationFeedback");
-      const parsed = parseAndValidateLicenseCode(inp.value);
-      if (!parsed) {
+
+      if (countdownInterval) {
+        clearInterval(countdownInterval);
+        countdownInterval = null;
+      }
+
+      if (sub) {
+        const expFa = new Date(sub.expiresAt).toLocaleDateString("fa-IR");
+        if (pill) {
+          pill.style.background = "rgba(16,185,129,0.18)";
+          pill.style.color = "var(--emerald)";
+          pill.textContent = `🔓 اشتراک ویژه فعال (قفل اختصاصی این دستگاه)`;
+        }
+        updateCountdownText();
+        countdownInterval = setInterval(updateCountdownText, 60000);
+
+        if (fb) {
+          fb.style.color = "var(--emerald)";
+          fb.innerHTML = `✅ <strong>${escapeHtml(sub.planName)}</strong> با کد <code>${escapeHtml(sub.code)}</code> اختصاصاً روی این دستگاه فعال است (تاریخ انقضا: ${expFa}). تمام نقاط ورود، TP1/TP2 و حد ضرر باز هستند.`;
+        }
+      } else {
+        if (pill) {
+          pill.style.background = "rgba(249,115,22,0.15)";
+          pill.style.color = "var(--orange)";
+          pill.textContent = "🔒 حالت پیش‌نمایش (نقاط ورود و TP/SL با فعال‌سازی لایسنس باز می‌شود)";
+        }
+        updateCountdownText();
+        if (fb) {
+          fb.style.color = "var(--text-soft)";
+          fb.innerHTML = `هنوز کد لایسنس ندارید؟ روی دکمه سبز <strong>«⚡ چیدمان سبد»</strong> کلیک کنید یا از <a href="#license-checkout" onclick="proceedPortfolioToCheckout();return false;" style="color:var(--cyan-bright);text-decoration:underline;font-weight:700;">بخش خرید اشتراک</a> لایسنس ۱، ۳، ۶ یا ۱۲ ماهه تهیه نمایید.`;
+        }
+      }
+    }
+
+    async function activateUserLicenseKey() {
+      const inp = document.getElementById("licenseCodeInput");
+      const btn = document.getElementById("v55ActivateBtn");
+      const fb = document.getElementById("licenseActivationFeedback");
+      const code = String(inp.value || "").trim().toUpperCase();
+
+      previewLicenseCodeDetails(code);
+      const parsed = parseAndValidateLicenseCode(code);
+      if (!parsed || parsed.invalidFormat) {
         fb.style.color = "var(--rose)";
-        fb.textContent = "❌ فرمت کد اشتراک معتبر نیست. کد باید مشابه VEC-03M-20270306-XXXX-XXXX باشد.";
+        fb.textContent = "❌ فرمت کد لایسنس معتبر نیست. کد باید دقیقاً مشابه VEC-03M-20270306-XXXX-XXXX باشد.";
         return;
       }
       if (parsed.expired) {
         fb.style.color = "var(--rose)";
-        fb.textContent = "⏳ اعتبار زمانی این کد اشتراک به پایان رسیده است. لطفاً پلن جدید تهیه فرمایید.";
+        fb.textContent = "⏳ اعتبار زمانی این کد لایسنس به پایان رسیده است. لطفاً اشتراک جدید تهیه فرمایید.";
         return;
       }
-      localStorage.setItem(ACTIVE_SUB_STORAGE_KEY, JSON.stringify(parsed));
-      fb.style.color = "var(--emerald)";
-      fb.textContent = `✅ ${parsed.planName} با موفقیت فعال شد! هم‌اکنون تمام نقاط ورود، TP1/TP2 و حد ضرر در بخش سبدچینی باز هستند.`;
-      refreshSubscriptionUI();
-      runSimulator();
+
+      const fp = await computeDeviceFingerprint();
+      const deviceId = getOrCreateDeviceId();
+      const workerUrl = (CMS.zibalWorkerUrl || "").trim();
+
+      btn.disabled = true;
+      btn.textContent = "⏳ در حال تطابق با سیستم...";
+
+      try {
+        if (workerUrl) {
+          const res = await fetch(`${workerUrl.replace(/\/$/, "")}/activate`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              licenseKey: code,
+              deviceFingerprint: fp,
+              deviceId
+            })
+          });
+          const data = await res.json();
+          if (!res.ok || !data.ok) {
+            fb.style.color = "var(--rose)";
+            fb.textContent = data.message || "⛔ این کد لایسنس نامعتبر است یا قبلاً روی یک دستگاه دیگر فعال شده است.";
+            return;
+          }
+          const activeObj = {
+            code,
+            planCode: data.planCode || parsed.planCode,
+            planName: parsed.planName,
+            days: data.days || parsed.days,
+            expiresAt: data.expiresAt || parsed.expiresAt,
+            boundFingerprint: fp,
+            boundDeviceId: deviceId,
+            serverVerified: true
+          };
+          localStorage.setItem(ACTIVE_SUB_STORAGE_KEY, JSON.stringify(activeObj));
+          inp.value = "";
+          previewLicenseCodeDetails("");
+          refreshSubscriptionUI();
+          runSimulator();
+          return;
+        }
+
+        // If Worker URL is not configured yet: block unverified offline activation when gateway is active,
+        // or bind locally with device fingerprint notice
+        fb.style.color = "var(--gold)";
+        fb.textContent = "⚠️ برای تطابق آنلاین کد لایسنس و قفل تک‌دستگاه، ابتدا آدرس سرور واسط (Cloudflare Worker) را در پنل مدیریت ثبت کنید.";
+      } catch (err) {
+        fb.style.color = "var(--rose)";
+        fb.textContent = "❌ خطا در برقراری ارتباط با سرور احراز لایسنس. لطفاً اتصال اینترنت را بررسی کنید.";
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "✅ فعال‌سازی لایسنس";
+      }
     }
 
     /* ==================== LANGUAGE & THEME ==================== */
@@ -2444,6 +2799,7 @@
       renderMenus();
       renderSlides();
       renderPricing();
+      renderArticles();
       refreshSubscriptionUI();
       runSimulator();
       syncAiWidgetLanguage();
@@ -2619,6 +2975,17 @@
       runSimulator();
     }
 
+    /* Called when user clicks the GREEN "⚡ چیدمان سبد" button */
+    function handleBuildPortfolioClick() {
+      runSimulator();
+      const sub = getActiveSubscription();
+      if (!sub) {
+        const box = document.getElementById("invitePortfolioBox");
+        if (box) box.textContent = lastBuiltPortfolioSummary;
+        openModal("modalLicenseInvite");
+      }
+    }
+
     function inspectV55Coin(sym, entryLow, entryHigh, tp1, tp2, sl, hasSub) {
       selectedCoinSym = sym;
       const asset = V55_ASSETS.find((a) => a.sym === sym) || V55_ASSETS[0];
@@ -2626,26 +2993,34 @@
       document.getElementById("v55InspTitle").textContent = `📊 رادار ۵-روشی ${asset.sym} (${asset.fa})`;
       document.getElementById("v55InspScore").textContent = `${avg}% همگرایی | بک‌تست ${asset.backtest}`;
 
-      // Draw 5-axis Pentagon SVG
-      const cx = 115, cy = 104, R = 68;
+      // Highlight selected row in table
+      document.querySelectorAll("#simTableBody .v55-coin-row").forEach((tr) => {
+        tr.classList.toggle("selected", tr.dataset.sym === sym);
+      });
+
+      // Draw 5-axis Pentagon SVG cleanly centered inside 250x225 viewBox
+      const cx = 125, cy = 114, R = 66;
       const labels = ["کلاسیک", "پرایس‌اکشن", "ICT", "SMC", "RTM"];
       const ptsOuter = [];
+      const ptsMid = [];
       const ptsData = [];
       for (let i = 0; i < 5; i++) {
         const ang = (-90 + i * 72) * (Math.PI / 180);
         ptsOuter.push(`${(cx + R * Math.cos(ang)).toFixed(1)},${(cy + R * Math.sin(ang)).toFixed(1)}`);
+        ptsMid.push(`${(cx + R * 0.55 * Math.cos(ang)).toFixed(1)},${(cy + R * 0.55 * Math.sin(ang)).toFixed(1)}`);
         const rVal = R * (asset.scores[i] / 100);
         ptsData.push(`${(cx + rVal * Math.cos(ang)).toFixed(1)},${(cy + rVal * Math.sin(ang)).toFixed(1)}`);
       }
       let labelEls = "";
       for (let i = 0; i < 5; i++) {
         const ang = (-90 + i * 72) * (Math.PI / 180);
-        const lx = cx + (R + 22) * Math.cos(ang);
-        const ly = cy + (R + 18) * Math.sin(ang) + 4;
+        const lx = cx + (R + 24) * Math.cos(ang);
+        const ly = cy + (R + 20) * Math.sin(ang) + 4;
         labelEls += `<text x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" text-anchor="middle" fill="#cbd5e1" font-size="10.5" font-family="Vazirmatn,sans-serif" font-weight="700">${labels[i]}</text>`;
       }
       document.getElementById("v55RadarSvg").innerHTML = `
         <polygon points="${ptsOuter.join(" ")}" fill="rgba(148,163,184,0.08)" stroke="rgba(148,163,184,0.35)" stroke-width="1.2"/>
+        <polygon points="${ptsMid.join(" ")}" fill="none" stroke="rgba(148,163,184,0.2)" stroke-dasharray="3 3" stroke-width="1"/>
         <polygon points="${ptsData.join(" ")}" fill="rgba(34,211,238,0.26)" stroke="#22d3ee" stroke-width="2.2"/>
         ${labelEls}
       `;
@@ -2664,14 +3039,18 @@
         `;
       } else {
         sigBox.innerHTML = `
-          <div style="color:var(--orange);font-weight:800;margin-bottom:4px;">🔒 سطوح دقیق ورود و خروج ${asset.sym} قفل است</div>
-          <div style="color:var(--text-muted);font-size:11.5px;">برای مشاهده محدوده دقیق ورود ($Entry)، اهداف TP1/TP2 و حد ضرر، اشتراک خود را فعال کنید.</div>
+          <div style="color:var(--orange);font-weight:800;margin-bottom:4px;">🔒 سطوح دقیق ورود و خروج ${asset.sym} ویژه اشتراک</div>
+          <div style="color:var(--text-muted);font-size:11.5px;">برای مشاهده محدوده دقیق ورود ($Entry)، اهداف TP1/TP2 و حد ضرر، روی دکمه سبز <strong>چیدمان سبد</strong> بزنید یا کد لایسنس خود را در کادر پایین فعال کنید.</div>
         `;
       }
     }
 
     function proceedPortfolioToCheckout() {
-      // Auto-select matching plan duration based on timeframe
+      // Exit fullscreen first if active so smooth scroll reaches #license-checkout
+      const card = document.getElementById("v55WorkspaceCard");
+      if (card && card.classList.contains("v55-fullscreen")) {
+        toggleV55Fullscreen();
+      }
       const tfToPlan = { daily: "p1", weekly: "p1", monthly: "p3", quarterly: "p6", yearly: "p12" };
       const targetPlan = tfToPlan[simTf] || "p3";
       const sel = document.getElementById("licPlanSelect");
@@ -2738,23 +3117,23 @@
           const tp2 = fmtP(price * (1 + baseTfCfg.mult * 1.15));
           const sl = fmtP(price * (1 - baseTfCfg.mult * 0.45));
 
-          if (c.sym === selectedCoinSym || i === 0 && !inspectedArgs) {
+          if (c.sym === selectedCoinSym || (i === 0 && !inspectedArgs)) {
             inspectedArgs = [c.sym, entryLow, entryHigh, tp1, tp2, sl, hasSub];
           }
 
           const entryCell = hasSub
             ? `<span class="unlocked-signal" style="color:var(--cyan-bright);">$${entryLow} – $${entryHigh}</span>`
-            : `<span class="locked-signal" onclick="proceedPortfolioToCheckout()">🔒 ویژه اشتراک</span>`;
+            : `<span class="locked-signal" onclick="event.stopPropagation(); handleBuildPortfolioClick();">🔒 ویژه اشتراک</span>`;
           const tpCell = hasSub
             ? `<span class="unlocked-signal" style="color:var(--emerald);">$${tp1} / $${tp2}</span>`
-            : `<span class="locked-signal" onclick="proceedPortfolioToCheckout()">🔒 TP1 / TP2</span>`;
+            : `<span class="locked-signal" onclick="event.stopPropagation(); handleBuildPortfolioClick();">🔒 TP1 / TP2</span>`;
           const slCell = hasSub
             ? `<span class="unlocked-signal" style="color:var(--rose);">$${sl}</span>`
-            : `<span class="locked-signal" onclick="proceedPortfolioToCheckout()">🔒 SL</span>`;
+            : `<span class="locked-signal" onclick="event.stopPropagation(); handleBuildPortfolioClick();">🔒 SL</span>`;
 
           return `
-            <tr class="v55-coin-row ${c.sym === selectedCoinSym ? "selected" : ""}" onclick="inspectV55Coin('${c.sym}','${entryLow}','${entryHigh}','${tp1}','${tp2}','${sl}',${hasSub})">
-              <td><strong>${c.sym}</strong> <span style="color:var(--text-muted);font-size:12px;">(${isEn ? c.en : c.fa})</span></td>
+            <tr class="v55-coin-row ${c.sym === selectedCoinSym ? "selected" : ""}" data-sym="${c.sym}" onclick="inspectV55Coin('${c.sym}','${entryLow}','${entryHigh}','${tp1}','${tp2}','${sl}',${hasSub})">
+              <td><strong>${c.sym}</strong> <span style="color:var(--text-muted);font-size:11.5px;">(${isEn ? c.en : c.fa})</span></td>
               <td style="font-family:monospace;font-weight:700;">$${price.toLocaleString("en-US")}</td>
               <td><strong>${w}%</strong></td>
               <td style="color:var(--gold);font-weight:800;">${alloc.toLocaleString("en-US")} ${dict.currencySuffix}</td>
@@ -2771,7 +3150,7 @@
       const shieldAmt = Math.round((cap * shieldPct) / 100);
       html += `
         <tr style="background:rgba(16,185,129,0.06);">
-          <td><strong>USDT</strong> <span style="color:var(--emerald);font-size:12px;">(${dict.roleShield})</span></td>
+          <td><strong>USDT</strong> <span style="color:var(--emerald);font-size:11.5px;">(${dict.roleShield})</span></td>
           <td style="font-family:monospace;">$1.00</td>
           <td><strong>${shieldPct}%</strong></td>
           <td style="color:var(--emerald);font-weight:800;">${shieldAmt.toLocaleString("en-US")} ${dict.currencySuffix}</td>
@@ -2793,7 +3172,6 @@
         const target = entry * (1 + pct / 100);
         document.getElementById("calcExit").value = Number(target.toFixed(6));
         calculateNetTrade();
-      await checkZibalReturnCallback();
       }
     }
 
@@ -2838,7 +3216,7 @@
       document.getElementById("resRrVal").textContent = rrText;
     }
 
-    /* ==================== PRICING DROPDOWN (FIXED) & ZIBAL GATEWAY CHECKOUT ==================== */
+    /* ==================== PRICING DROPDOWN (FULLY FIXED) & ZIBAL GATEWAY CHECKOUT ==================== */
     function getNormalizedPlans() {
       const src = Array.isArray(CMS.pricing) && CMS.pricing.length ? CMS.pricing : DEFAULT_PRICING_PLANS;
       const metaById = {
@@ -2853,6 +3231,7 @@
         return {
           ...fallback,
           ...p,
+          id: p.id || fallback.id,
           codePrefix: p.codePrefix || m.codePrefix,
           days: Number(p.days) || m.days,
           amountRials: Number(p.amountRials) || m.amountRials
@@ -2864,14 +3243,17 @@
       const isEn = currentLang === "en";
       const dict = I18N[currentLang];
       const plans = getNormalizedPlans();
+      const sel = document.getElementById("licPlanSelect");
+      const currentSelected = (sel && sel.value) || "p3";
 
       document.getElementById("pricingGrid").innerHTML = plans
         .map((p) => {
           const name = isEn ? (p.name_en || p.name_fa) : p.name_fa;
           const price = isEn ? (p.price_en || p.price_fa) : p.price_fa;
           const badge = isEn ? (p.badge_en || p.badge_fa) : p.badge_fa;
+          const isSel = p.id === currentSelected;
           return `
-            <div class="plan-card ${p.featured ? "featured" : ""}">
+            <div class="plan-card ${p.featured ? "featured" : ""} ${isSel ? "selected-plan" : ""}" data-plan-card="${escapeAttr(p.id)}">
               <span class="section-kicker" style="margin:0 auto;">${escapeHtml(badge)}</span>
               <h3 style="font-size:18px;">${escapeHtml(name)}</h3>
               <div class="plan-price">${escapeHtml(price)}</div>
@@ -2884,15 +3266,15 @@
         })
         .join("");
 
-      const sel = document.getElementById("licPlanSelect");
-      const prevVal = sel.value || "p3";
-      sel.innerHTML = plans
-        .map((p) => {
-          const label = `${isEn ? (p.name_en || p.name_fa) : p.name_fa} (${p.days} روز) — ${isEn ? (p.price_en || p.price_fa) : p.price_fa}`;
-          return `<option value="${escapeAttr(p.id)}">${escapeHtml(label)}</option>`;
-        })
-        .join("");
-      sel.value = plans.some((p) => p.id === prevVal) ? prevVal : plans[0].id;
+      if (sel) {
+        sel.innerHTML = plans
+          .map((p) => {
+            const label = `${isEn ? (p.name_en || p.name_fa) : p.name_fa} (${p.days} روز) — ${isEn ? (p.price_en || p.price_fa) : p.price_fa}`;
+            return `<option value="${escapeAttr(p.id)}">${escapeHtml(label)}</option>`;
+          })
+          .join("");
+        sel.value = plans.some((p) => p.id === currentSelected) ? currentSelected : plans[0].id;
+      }
       onPlanDropdownChange();
 
       const gwBadge = document.getElementById("zibalGatewayBadge");
@@ -2911,19 +3293,29 @@
 
     function onPlanDropdownChange() {
       const sel = document.getElementById("licPlanSelect");
+      if (!sel) return;
       const plans = getNormalizedPlans();
       const plan = plans.find((p) => p.id === sel.value) || plans[0];
       if (!plan) return;
+
+      const isEn = currentLang === "en";
       const durEl = document.getElementById("planDurationText");
       const amtEl = document.getElementById("planAmountText");
-      if (durEl) durEl.textContent = `${plan.days} روز (${plan.name_fa})`;
-      if (amtEl) amtEl.textContent = plan.price_fa;
+      if (durEl) durEl.textContent = `${plan.days} روز (${isEn ? (plan.name_en || plan.name_fa) : plan.name_fa})`;
+      if (amtEl) amtEl.textContent = isEn ? (plan.price_en || plan.price_fa) : plan.price_fa;
+
+      // Sync visual selection highlight across the 4 plan cards
+      document.querySelectorAll("#pricingGrid [data-plan-card]").forEach((card) => {
+        card.classList.toggle("selected-plan", card.getAttribute("data-plan-card") === plan.id);
+      });
     }
 
     function selectPlanForCheckout(planId) {
       const sel = document.getElementById("licPlanSelect");
-      sel.value = planId;
-      onPlanDropdownChange();
+      if (sel) {
+        sel.value = planId;
+        onPlanDropdownChange();
+      }
       document.getElementById("license-checkout").scrollIntoView({ behavior: "smooth", block: "center" });
     }
 
@@ -2937,13 +3329,14 @@
       const mobile = document.getElementById("licMobile").value.trim();
       const email = document.getElementById("licEmail").value.trim();
 
-      // If Zibal Gateway is activated in Admin Panel & Worker URL is configured, initiate live Zibal payment!
       const workerUrl = (CMS.zibalWorkerUrl || "").trim();
       if (CMS.paymentGatewayActive && workerUrl) {
         const btn = document.getElementById("licSubmitBtn");
         btn.disabled = true;
         btn.textContent = "⏳ در حال اتصال امن به درگاه پرداخت زیبال...";
         try {
+          const fp = await computeDeviceFingerprint();
+          const deviceId = getOrCreateDeviceId();
           const res = await fetch(`${workerUrl.replace(/\/$/, "")}/request`, {
             method: "POST",
             headers: { "Content-Type": "application/json" },
@@ -2954,12 +3347,21 @@
               amount: plan.amountRials,
               mobile,
               email,
+              deviceFingerprint: fp,
+              deviceId,
               callbackUrl: window.location.origin + window.location.pathname
             })
           });
           const data = await res.json();
           if (data && data.trackId) {
-            localStorage.setItem("navasancar_pending_order", JSON.stringify({ planId: plan.id, planCode: plan.codePrefix, days: plan.days, mobile, email, trackId: data.trackId }));
+            localStorage.setItem("navasancar_pending_order", JSON.stringify({
+              planId: plan.id,
+              planCode: plan.codePrefix,
+              days: plan.days,
+              mobile,
+              email,
+              trackId: data.trackId
+            }));
             window.location.href = `https://gateway.zibal.ir/start/${data.trackId}`;
             return;
           }
@@ -2973,18 +3375,19 @@
         return;
       }
 
-      // Otherwise show clear Central Bank / Shaparak pending notice (NEVER issue unverified license!)
-      const title = isEn ? (CMS.paymentPendingTitle_en || "Zibal Gateway — Awaiting Final Shaparak Approval") : (CMS.paymentPendingTitle_fa || "درگاه پرداخت زیبال آماده است — در انتظار تایید نهایی شاپرک و بانک مرکزی");
+      const title = isEn
+        ? (CMS.paymentPendingTitle_en || "Zibal Gateway — Awaiting Final Shaparak Approval")
+        : (CMS.paymentPendingTitle_fa || "درگاه پرداخت زیبال آماده است — در انتظار تایید نهایی شاپرک و بانک مرکزی");
       const msg = isEn ? (CMS.paymentPendingMsg_en || "") : (CMS.paymentPendingMsg_fa || "");
 
       document.getElementById("payModalTitle").textContent = "⏳ " + title;
       document.getElementById("payModalHeading").textContent = title;
       document.getElementById("payModalMsg").textContent = msg;
-      document.getElementById("payModalUserSummary").textContent = `${plan.name_fa} (${plan.days} روز اعتبار پس از پرداخت) — موبایل: ${mobile} | ایمیل: ${email}`;
+      document.getElementById("payModalUserSummary").textContent = `${plan.name_fa} (${plan.days} روز اعتبار تک‌دستگاه پس از پرداخت — ${plan.price_fa}) | موبایل: ${mobile} | ایمیل: ${email}`;
       openModal("modalPaymentPending");
     }
 
-    /* Handle Zibal Return Callback (?trackId=...&success=1&status=2) */
+    /* Handle Zibal Return Callback (?trackId=...&success=1) -> Verify & Auto-Bind to Buyer's Device */
     async function checkZibalReturnCallback() {
       const params = new URLSearchParams(window.location.search);
       const trackId = params.get("trackId");
@@ -2996,6 +3399,8 @@
 
       if (success === "1" && workerUrl) {
         try {
+          const fp = await computeDeviceFingerprint();
+          const deviceId = getOrCreateDeviceId();
           const res = await fetch(`${workerUrl.replace(/\/$/, "")}/verify`, {
             method: "POST",
             headers: { "Content-Type": "application/json" },
@@ -3005,17 +3410,26 @@
               planCode: pending.planCode || "03M",
               days: pending.days || 90,
               mobile: pending.mobile || "",
-              email: pending.email || ""
+              email: pending.email || "",
+              deviceFingerprint: fp,
+              deviceId
             })
           });
           const data = await res.json();
           if (data && data.verified && data.licenseKey) {
             const parsed = parseAndValidateLicenseCode(data.licenseKey);
-            if (parsed) localStorage.setItem(ACTIVE_SUB_STORAGE_KEY, JSON.stringify(parsed));
+            if (parsed && !parsed.invalidFormat && !parsed.expired) {
+              localStorage.setItem(ACTIVE_SUB_STORAGE_KEY, JSON.stringify({
+                ...parsed,
+                boundFingerprint: fp,
+                boundDeviceId: deviceId,
+                serverVerified: true
+              }));
+            }
             localStorage.removeItem("navasancar_pending_order");
             document.getElementById("payModalTitle").textContent = "✅ پرداخت موفق و تاییدشده توسط شاپرک/زیبال";
-            document.getElementById("payModalHeading").textContent = "کد فعال‌سازی اختصاصی شما صادر و فعال شد!";
-            document.getElementById("payModalMsg").textContent = `این کد فقط برای مدت ${pending.days || 90} روز معتبر است و هم‌اکنون بخش سبدچین هوشمند تحت‌وب نیز برای شما باز شد:`;
+            document.getElementById("payModalHeading").textContent = "کد فعال‌سازی تک‌دستگاه شما صادر و فعال شد!";
+            document.getElementById("payModalMsg").textContent = `این کد فقط برای مدت ${pending.days || 90} روز و اختصاصاً روی همین دستگاه فعال است؛ روزشمار و نقاط ورود نرم‌افزار نیز باز شد:`;
             document.getElementById("payModalUserSummary").innerHTML = `<code style="font-size:17px;font-weight:900;color:var(--gold);letter-spacing:1px;">${escapeHtml(data.licenseKey)}</code>`;
             openModal("modalPaymentPending");
             refreshSubscriptionUI();
@@ -3533,9 +3947,11 @@
       } catch (err) {
         // Fallback smoothly to embedded defaults when opened offline
       }
+      await computeDeviceFingerprint();
       applyTheme();
       applyAllUI();
       calculateNetTrade();
+      refreshLivePrices(false);
       await checkZibalReturnCallback();
       try {
         const artParam = new URLSearchParams(window.location.search).get("article");
