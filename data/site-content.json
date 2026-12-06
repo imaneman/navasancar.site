@@ -4,10 +4,65 @@
   "downloads": {},
   "menus": [],
   "slides": [],
-  "pricing": [],
+  "pricing": [
+    {
+      "id": "p1",
+      "codePrefix": "01M",
+      "days": 30,
+      "amountRials": 8900000,
+      "name_fa": "اشتراک ۱ ماهه",
+      "name_en": "1-Month Plan",
+      "price_fa": "۸۹۰٬۰۰۰ تومان",
+      "price_en": "890,000 IRT (~$3)",
+      "badge_fa": "شروع سریع",
+      "badge_en": "Quick Start",
+      "featured": false
+    },
+    {
+      "id": "p3",
+      "codePrefix": "03M",
+      "days": 90,
+      "amountRials": 20000000,
+      "name_fa": "اشتراک ۳ ماهه",
+      "name_en": "3-Month Plan",
+      "price_fa": "۲٬۰۰۰٬۰۰۰ تومان",
+      "price_en": "2,000,000 IRT (~$7)",
+      "badge_fa": "محبوب‌ترین",
+      "badge_en": "Most Popular",
+      "featured": true
+    },
+    {
+      "id": "p6",
+      "codePrefix": "06M",
+      "days": 180,
+      "amountRials": 35000000,
+      "name_fa": "اشتراک ۶ ماهه",
+      "name_en": "6-Month Plan",
+      "price_fa": "۳٬۵۰۰٬۰۰۰ تومان",
+      "price_en": "3,500,000 IRT (~$12)",
+      "badge_fa": "به‌صرفه",
+      "badge_en": "Best Value",
+      "featured": false
+    },
+    {
+      "id": "p12",
+      "codePrefix": "12M",
+      "days": 365,
+      "amountRials": 60000000,
+      "name_fa": "اشتراک ۱۲ ماهه",
+      "name_en": "12-Month Plan",
+      "price_fa": "۶٬۰۰۰٬۰۰۰ تومان",
+      "price_en": "6,000,000 IRT (~$20)",
+      "badge_fa": "حرفه‌ای سالانه",
+      "badge_en": "Annual Pro",
+      "featured": false
+    }
+  ],
   "articles": [],
   "media": [],
   "ticketReplies": [],
   "supportEmail": "",
-  "supportWebhookUrl": ""
+  "supportWebhookUrl": "",
+  "zibalMerchantId": "6b13fdfa2a1b4111a8956474",
+  "zibalWorkerUrl": "https://zibal-pay.amr-8531.workers.dev"
 }
